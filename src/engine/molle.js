@@ -145,6 +145,8 @@ export function checkLayout(platform, pouches, placements, opts = {}) {
   for (const f of Object.values(platformSurface.fields)) {
     if (f.confidence === "needs_verification")
       add("warn", "field_unverified", `${platform.model} "${f.id}" grid is unverified: ${f.note ?? ""}`.trim());
+    if (f.confidence === "derived")
+      add("info", "field_derived", `${platform.model} "${f.id}" grid (${f.columns}x${f.rows}) was counted by us, not published as-is: ${f.note ?? ""}`.trim());
     if (f.user_override)
       add("info", "field_user_override", `"${f.id}" uses grid size you entered (${f.columns}x${f.rows}), not published data`);
   }

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T01:48:23.007Z",
+ "built": "2026-12-02T01:53:34.190Z",
  "taxonomy": {
   "$comment": "Controlled vocabularies. Records may only use values listed here; scripts/validate.mjs enforces it.",
   "categories": {
@@ -671,6 +671,12 @@
     "id": "hp_tq2",
     "type": "manufacturer",
     "url": "https://haleystrategic.com/tourniquet-and-trauma-shear-hanger-v2"
+   },
+   {
+    "id": "evike_thorax_placard",
+    "type": "retailer",
+    "url": "https://www.evike.com/products/105681/Haley-Strategic-MOLLE-Placard-for-Thorax-Plate-Carriers-Color-Multicam-Large/",
+    "note": "Medium and Large listings both give 6 columns x 3 rows (straps) of 1in MOLLE"
    }
   ],
   "High Speed Gear (HSGI)": [
@@ -782,6 +788,12 @@
     "id": "skd_arc_rig",
     "type": "retailer",
     "url": "https://skdtac.com/shaw-concepts-arc-chest-rig-v2/"
+   },
+   {
+    "id": "photo_shaw_v4",
+    "type": "measured",
+    "url": "https://skdtac.com/shaw-concepts-arc-placard-v4/",
+    "note": "Counted from the retailer's product photo, 2026-12-01: laser-cut slits"
    }
   ],
   "SORD": [
@@ -900,6 +912,24 @@
     "id": "p_40mm",
     "type": "manufacturer",
     "url": "https://www.sordaustralia.com/40mm-x2-horizontal"
+   },
+   {
+    "id": "photo_sord_cr_front",
+    "type": "measured",
+    "url": "https://www.sordaustralia.com/chest-rig-front",
+    "note": "Counted from the maker's product photo, 2026-12-01: bar tacks for columns (1.5in pitch), webbing straps for rows"
+   },
+   {
+    "id": "photo_sord_cr_back",
+    "type": "measured",
+    "url": "https://www.sordaustralia.com/chest-rig-back",
+    "note": "Counted from the maker's product photo, 2026-12-01"
+   },
+   {
+    "id": "photo_sord_scs_back",
+    "type": "measured",
+    "url": "https://www.sordaustralia.com/scs-chest-rig-back",
+    "note": "Counted from the maker's product photo, 2026-12-01"
    }
   ],
   "Spiritus Systems": [
@@ -3675,6 +3705,13 @@
     "Webbing type",
     "MOLLE row count conflict"
    ],
+   "molle_same_all_sizes": {
+    "src": [
+     "evike_thorax_placard"
+    ],
+    "confidence": "reported",
+    "note": "Retailer lists the same 6x3-strap grid for Medium and Large; sizes differ in overall width (9.25 vs 10.25in)"
+   },
    "brand": "Haley Strategic Partners",
    "as_of": "2026-11-30"
   },
@@ -3983,10 +4020,9 @@
     {
      "id": "front",
      "face": "front",
-     "webbing": "sewn_pals",
-     "columns": 3,
-     "rows": 8,
-     "rows_is_max": true,
+     "webbing": "laser_cut",
+     "columns": 6,
+     "rows": 5,
      "below": {
       "type": "open",
       "adjacent_face": "bottom",
@@ -3995,10 +4031,11 @@
      "src": [
       "shaw_v4",
       "skd_v4",
-      "geartown_v4"
+      "geartown_v4",
+      "photo_shaw_v4"
      ],
-     "confidence": "confirmed",
-     "note": "Shaw's own page: 'PALS Front (Up to 8 Rows x 3 Columns)'. Taller than the 5in hook backing - 'up to' likely means the front of the expandable pocket. Overall placard size not published."
+     "confidence": "derived",
+     "note": "Maker page: 'PALS Front (Up to 8 Rows x 3 Columns)'. Photo of the front panel: laser-cut, 6 slits per row (1.5in pitch) and 5 slit rows (1in pitch) = 6 columns x 5 rows. Maker figure doesn't describe this panel; it may refer to the expanded pocket."
     },
     {
      "id": "sides",
@@ -4558,17 +4595,19 @@
     {
      "id": "rear",
      "face": "rear",
-     "webbing": "unspecified",
+     "webbing": "sewn_pals",
      "columns": 6,
-     "rows": 8,
+     "rows": 15,
      "below": {
       "type": "open",
       "max_overhang_rows": 2
      },
      "src": [
-      "sord_scs_back"
+      "sord_scs_back",
+      "photo_sord_scs_back"
      ],
-     "confidence": "confirmed"
+     "confidence": "derived",
+     "note": "Maker: 6 x 8. Photo: 6 columns (confirms maker), 15 rows of 1in webbing. SORD counts webbing straps at ~2in pitch; we count 1in rows (the scale every other maker and the engine use), so n straps = 2n-1 rows"
     }
    ],
    "compatible": [
@@ -4682,25 +4721,26 @@
     {
      "id": "front_mid",
      "face": "front",
-     "webbing": "unspecified",
-     "columns": 16,
-     "rows": 3,
+     "webbing": "sewn_pals",
+     "columns": 8,
+     "rows": 5,
      "below": {
       "type": "open",
       "note": "Bottom of the bib"
      },
      "src": [
-      "sord_cr_front"
+      "sord_cr_front",
+      "photo_sord_cr_front"
      ],
-     "confidence": "confirmed",
-     "note": "Mid section"
+     "confidence": "derived",
+     "note": "Mid section, front-facing part. Maker: 16 columns x 3 rows for the whole band, which wraps around the sides. Photo: 8 columns face forward; the other 8 are split 4 per side (assumed even). 3 straps = 5 rows. SORD counts webbing straps at ~2in pitch; we count 1in rows (the scale every other maker and the engine use), so n straps = 2n-1 rows"
     },
     {
      "id": "front_top",
      "face": "front_top",
-     "webbing": "unspecified",
+     "webbing": "sewn_pals",
      "columns": 6,
-     "rows": 3,
+     "rows": 5,
      "below": {
       "type": "field",
       "field": "front_mid",
@@ -4708,10 +4748,43 @@
       "note": "Spacing between the two sections not published"
      },
      "src": [
-      "sord_cr_front"
+      "sord_cr_front",
+      "photo_sord_cr_front"
      ],
-     "confidence": "confirmed",
-     "note": "Top section"
+     "confidence": "derived",
+     "note": "Top section. Maker: 6 columns x 3 rows. Photo: 6 columns between bar tacks (confirms maker), 3 straps with 1in gaps = 5 rows. SORD counts webbing straps at ~2in pitch; we count 1in rows (the scale every other maker and the engine use), so n straps = 2n-1 rows"
+    },
+    {
+     "id": "mid_side_left",
+     "face": "left_side",
+     "webbing": "sewn_pals",
+     "columns": 4,
+     "rows": 5,
+     "below": {
+      "type": "open"
+     },
+     "src": [
+      "sord_cr_front",
+      "photo_sord_cr_front"
+     ],
+     "confidence": "derived",
+     "note": "Wrap-around part of the 16-column mid band (16 - 8 front = 8, assumed 4 per side). Not visible in the front photo."
+    },
+    {
+     "id": "mid_side_right",
+     "face": "right_side",
+     "webbing": "sewn_pals",
+     "columns": 4,
+     "rows": 5,
+     "below": {
+      "type": "open"
+     },
+     "src": [
+      "sord_cr_front",
+      "photo_sord_cr_front"
+     ],
+     "confidence": "derived",
+     "note": "Wrap-around part of the 16-column mid band (16 - 8 front = 8, assumed 4 per side). Not visible in the front photo."
     }
    ],
    "compatible": [
@@ -4804,17 +4877,19 @@
     {
      "id": "rear",
      "face": "rear",
-     "webbing": "unspecified",
+     "webbing": "sewn_pals",
      "columns": 6,
-     "rows": 7,
+     "rows": 13,
      "below": {
       "type": "open",
       "max_overhang_rows": 2
      },
      "src": [
-      "sord_cr_back"
+      "sord_cr_back",
+      "photo_sord_cr_back"
      ],
-     "confidence": "confirmed"
+     "confidence": "derived",
+     "note": "Maker: 6 x 7. Photo: 6 columns (confirms maker), 13 rows of 1in webbing. SORD counts webbing straps at ~2in pitch; we count 1in rows (the scale every other maker and the engine use), so n straps = 2n-1 rows"
     }
    ],
    "compatible": [
@@ -10877,13 +10952,13 @@
    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13478/images/63923/Screenshot_2025-08-05_204712__49480.1754441519.1280.1280.png?c=1",
    "grid": {
     "front": [
-     0.175,
-     0.33,
-     0.65,
-     0.33
+     0.22,
+     0.35,
+     0.59,
+     0.325
     ]
    },
-   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+   "grid_note": "Measured from zoomed photo: outer bar tacks / slits, 1% ticks"
   },
   "shaw-arc-chest-rig-v2": {
    "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13637/images/64839/CR_Parts_SLOK___41532.1782933109.386.513.png?c=1",
@@ -10929,13 +11004,13 @@
    ],
    "grid": {
     "rear": [
-     0.36,
-     0.37,
-     0.3,
-     0.49
+     0.365,
+     0.415,
+     0.283,
+     0.465
     ]
    },
-   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+   "grid_note": "Measured from zoomed photo: outer bar tacks / slits, 1% ticks"
   },
   "sord-chest-rig-front": {
    "url": "https://www.sordaustralia.com/assets/full/SAPF005.jpg?20260508164301",
@@ -10952,19 +11027,19 @@
    ],
    "grid": {
     "front_top": [
-     0.22,
-     0.275,
-     0.56,
-     0.28
+     0.249,
+     0.282,
+     0.502,
+     0.265
     ],
     "front_mid": [
-     0.135,
-     0.565,
-     0.73,
-     0.27
+     0.173,
+     0.598,
+     0.654,
+     0.248
     ]
    },
-   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+   "grid_note": "Measured from zoomed photo: outer bar tacks / slits, 1% ticks"
   },
   "sord-chest-rig-back": {
    "url": "https://www.sordaustralia.com/assets/full/SAPF004.jpg?20210309030329",
@@ -10981,13 +11056,13 @@
    ],
    "grid": {
     "rear": [
-     0.325,
-     0.37,
-     0.37,
-     0.5
+     0.343,
+     0.412,
+     0.338,
+     0.475
     ]
    },
-   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+   "grid_note": "Measured from zoomed photo: outer bar tacks / slits, 1% ticks"
   },
   "sord-apc": {
    "url": "https://www.sordaustralia.com/assets/full/SAPF143.jpg?20210309030315",

@@ -197,9 +197,10 @@ function renderBoard() {
   result = checkLayout(p, Object.fromEntries(Object.keys(POUCHES).map((id) => [id, pouchWith(id)])), state.placements, opts());
 
   // header: name + size
-  const sizes = Array.isArray(p.sizes) ? p.sizes.filter((s) => typeof s === "object" && s.molle_overrides) : [];
+  const sizes = sizesOf(p);
   $("#board-head").innerHTML = `<h1>${esc(p.brand)} ${esc(p.model)} ${esc(p.version ?? "")}</h1>
-    ${sizes.length ? `<label>Size <select id="size">${["", ...sizes.map((s) => s.name)].map((n) => `<option ${n === (state.size ?? "") ? "selected" : ""} value="${esc(n)}">${n || "choose…"}</option>`).join("")}</select></label>` : ""}
+    ${sizes.length > 1 ? `<label class="sizepick">Size <select id="size">${["", ...sizes.map((s) => s.name)].map((n) => `<option ${n === (state.size ?? "") ? "selected" : ""} value="${esc(n)}">${n || (sizeMatters(p) ? "choose…" : "any")}</option>`).join("")}</select></label>` : ""}
+    ${sizeInfoHtml(p)}
     <span class="muted small">Drag pouches from the right. Drop lower than flush to under-mount. Select a pouch for options; Delete removes it.</span>`;
 
   const parts = [];
@@ -382,6 +383,24 @@ function renderChecks() {
     (rest.length ? `<details class="more"><summary>${rest.length} notes and passes</summary>${rest.map(row).join("")}</details>` : "");
 }
 
+// ---------------------------------------------------------------- sizes
+/** Sizes as objects: data has either plain names ("Medium") or { name, plate_in, waist_in, dimensions_in, molle_overrides }. */
+const sizesOf = (p) => (Array.isArray(p.sizes) ? p.sizes.map((s) => (typeof s === "string" ? { name: s } : s)).filter((s) => s.name && !/^one size$/i.test(s.name)) : []);
+/** Does the MOLLE grid change with size? (only where the maker publishes per-size counts) */
+const sizeMatters = (p) => sizesOf(p).some((s) => s.molle_overrides) || (p.molle_fields ?? []).some((f) => f.columns_by_size);
+function sizeInfoHtml(p) {
+  const sizes = sizesOf(p);
+  if (sizes.length < 2) return "";
+  const s = sizes.find((x) => x.name === state.size);
+  const facts = s ? [s.plate_in && `plates ${s.plate_in}in`, s.waist_in && `waist ${s.waist_in}in`, s.dimensions_in && `${s.dimensions_in}in`].filter(Boolean) : [];
+  const grid = s?.molle_overrides ? Object.entries(s.molle_overrides).map(([f, o]) => `${f} ${o.columns ?? "?"} columns`).join(", ") : "";
+  const note = sizeMatters(p)
+    ? (s ? `MOLLE for ${s.name}: ${grid || "same as other sizes"}` : "MOLLE columns change with size — pick one")
+    : p.molle_same_all_sizes ? (s ? `same MOLLE grid in every size (${p.molle_same_all_sizes.confidence ?? "reported"})` : "")
+    : (s ? "maker doesn't publish a different MOLLE grid per size — showing the published grid" : "");
+  return `<span class="sizeinfo">${esc([...facts, note].filter(Boolean).join(" · "))}</span>`;
+}
+
 function renderSummary() {
   const p = platform();
   const items = [p, PLATFORMS[state.mountOn], ...chosenInserts(), ...state.placements.map((pl) => POUCHES[pl.pouch])].filter(Boolean);
@@ -390,7 +409,8 @@ function renderSummary() {
     const pr = priceOf(it);
     if (pr) totals[pr.currency] = (totals[pr.currency] ?? 0) + pr.amount;
     const w = grams(it.weight); if (w != null) g += w; else gUnknown++;
-    return `<tr><td>${esc(it.brand)} ${esc(it.model)}${it.version ? " " + esc(it.version) : ""}${pr?.url ? `<br><a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(pr.retailer)}</a>` : ""}</td><td>${pr ? money(pr.amount, pr.currency) : "—"}</td></tr>`;
+    const sz = it === p && state.size ? ` <b>(${esc(state.size)})</b>` : "";
+    return `<tr><td>${esc(it.brand)} ${esc(it.model)}${it.version ? " " + esc(it.version) : ""}${sz}${pr?.url ? `<br><a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(pr.retailer)}</a>` : ""}</td><td>${pr ? money(pr.amount, pr.currency) : "—"}</td></tr>`;
   }).join("");
   const sum = summaryCells();
   $("#summary").innerHTML = `<h2>3 · Build list</h2><table>${rows}</table>

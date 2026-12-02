@@ -2,161 +2,761 @@
   "brand": "Shaw Concepts",
   "as_of": "2026-11-30",
   "sources": [
-    { "id": "shaw", "type": "search_snippet", "url": "https://shaw-concepts.com/products/arc-placard-v4", "note": "Manufacturer page rate-limited (429); snippet only" },
-    { "id": "shaw_v4", "type": "manufacturer", "url": "https://shaw-concepts.com/products/arc-placard-v4", "note": "Read 2026-11-30 on retry" },
-    { "id": "shaw_arc_carrier", "type": "manufacturer", "url": "https://shaw-concepts.com/products/the-arc-carrier-v2-complete-preorder" },
-    { "id": "skd_v4", "type": "retailer", "url": "https://skdtac.com/shaw-concepts-arc-placard-v4/" },
-    { "id": "geartown_v4", "type": "retailer", "url": "https://geartown.eu/products/shaw-concepts-arc-placard-v4" },
-    { "id": "tacdist_v4", "type": "search_snippet", "url": "https://www.tacticaldistributors.com/products/shaw-concepts-arc-placard-v4-woodland" },
-    { "id": "skd_ram", "type": "retailer", "url": "https://skdtac.com/shaw-concepts-ram-elastic-inserts/" },
-    { "id": "skd_spctr", "type": "retailer", "url": "https://skdtac.com/shaw-concepts-spctr-insert/" },
-    { "id": "skd_omnisert", "type": "retailer", "url": "https://skdtac.com/shaw-concepts-omnisert/" },
-    { "id": "skd_arc_rig", "type": "retailer", "url": "https://skdtac.com/shaw-concepts-arc-chest-rig-v2/" }
+    {
+      "id": "shaw",
+      "type": "search_snippet",
+      "url": "https://shaw-concepts.com/products/arc-placard-v4",
+      "note": "Manufacturer page rate-limited (429); snippet only"
+    },
+    {
+      "id": "shaw_v4",
+      "type": "manufacturer",
+      "url": "https://shaw-concepts.com/products/arc-placard-v4",
+      "note": "Read 2026-11-30 on retry"
+    },
+    {
+      "id": "shaw_arc_carrier",
+      "type": "manufacturer",
+      "url": "https://shaw-concepts.com/products/the-arc-carrier-v2-complete-preorder"
+    },
+    {
+      "id": "skd_v4",
+      "type": "retailer",
+      "url": "https://skdtac.com/shaw-concepts-arc-placard-v4/"
+    },
+    {
+      "id": "geartown_v4",
+      "type": "retailer",
+      "url": "https://geartown.eu/products/shaw-concepts-arc-placard-v4"
+    },
+    {
+      "id": "tacdist_v4",
+      "type": "search_snippet",
+      "url": "https://www.tacticaldistributors.com/products/shaw-concepts-arc-placard-v4-woodland"
+    },
+    {
+      "id": "skd_ram",
+      "type": "retailer",
+      "url": "https://skdtac.com/shaw-concepts-ram-elastic-inserts/"
+    },
+    {
+      "id": "skd_spctr",
+      "type": "retailer",
+      "url": "https://skdtac.com/shaw-concepts-spctr-insert/"
+    },
+    {
+      "id": "skd_omnisert",
+      "type": "retailer",
+      "url": "https://skdtac.com/shaw-concepts-omnisert/"
+    },
+    {
+      "id": "skd_arc_rig",
+      "type": "retailer",
+      "url": "https://skdtac.com/shaw-concepts-arc-chest-rig-v2/"
+    },
+    {
+      "id": "photo_shaw_v4",
+      "type": "measured",
+      "url": "https://skdtac.com/shaw-concepts-arc-placard-v4/",
+      "note": "Counted from the retailer's product photo, 2026-12-01: laser-cut slits"
+    }
   ],
   "records": [
     {
       "id": "shaw-arc-placard-v4",
-      "model": "ARC Placard", "version": "V4", "category": "placard",
-      "sku": { "value": "SHA.210", "src": ["skd_v4"], "note": "Retailer SKU" },
-      "msrp": { "amount": 72.00, "currency": "USD", "src": ["skd_v4"] },
-      "weight": { "value": 6, "unit": "oz", "kind": "net", "src": ["shaw", "skd_v4", "geartown_v4"], "confidence": "confirmed" },
-      "colors": ["Multicam", "Ranger Green", "Black", "Coyote Brown", "Grey", "M81 Woodland"],
-      "materials": null, "dimensions": null, "sizes": null,
-      "origin": { "country": "USA", "berry_compliant": true, "src": ["skd_v4", "geartown_v4"] },
+      "model": "ARC Placard",
+      "version": "V4",
+      "category": "placard",
+      "sku": {
+        "value": "SHA.210",
+        "src": [
+          "skd_v4"
+        ],
+        "note": "Retailer SKU"
+      },
+      "msrp": {
+        "amount": 72,
+        "currency": "USD",
+        "src": [
+          "skd_v4"
+        ]
+      },
+      "weight": {
+        "value": 6,
+        "unit": "oz",
+        "kind": "net",
+        "src": [
+          "shaw",
+          "skd_v4",
+          "geartown_v4"
+        ],
+        "confidence": "confirmed"
+      },
+      "colors": [
+        "Multicam",
+        "Ranger Green",
+        "Black",
+        "Coyote Brown",
+        "Grey",
+        "M81 Woodland"
+      ],
+      "materials": null,
+      "dimensions": null,
+      "sizes": null,
+      "origin": {
+        "country": "USA",
+        "berry_compliant": true,
+        "src": [
+          "skd_v4",
+          "geartown_v4"
+        ]
+      },
       "mounting": {
-        "hook_backing": { "width_in": 9.25, "height_in": 5, "src": ["shaw", "skd_v4", "geartown_v4"], "confidence": "confirmed" },
+        "hook_backing": {
+          "width_in": 9.25,
+          "height_in": 5,
+          "src": [
+            "shaw",
+            "skd_v4",
+            "geartown_v4"
+          ],
+          "confidence": "confirmed"
+        },
         "connectors": [
-          { "interface": "buckle_1in", "count": 2, "swappable": true, "height_adjustable": true, "src": ["shaw", "skd_v4", "geartown_v4"], "confidence": "confirmed" },
-          { "interface": "firstspear_tubes", "count": null, "src": ["skd_v4", "geartown_v4"], "confidence": "confirmed", "note": "Side loops take split-bar FirstSpear Tubes or 1in hardware" }
+          {
+            "interface": "buckle_1in",
+            "count": 2,
+            "swappable": true,
+            "height_adjustable": true,
+            "src": [
+              "shaw",
+              "skd_v4",
+              "geartown_v4"
+            ],
+            "confidence": "confirmed"
+          },
+          {
+            "interface": "firstspear_tubes",
+            "count": null,
+            "src": [
+              "skd_v4",
+              "geartown_v4"
+            ],
+            "confidence": "confirmed",
+            "note": "Side loops take split-bar FirstSpear Tubes or 1in hardware"
+          }
         ]
       },
       "accepts": [],
       "storage": [
         {
-          "id": "main_pocket", "face": "inside", "expandable": true,
-          "expansion": { "interface": "shock_cord_expansion", "src": ["shaw", "skd_v4"] },
-          "insert_interfaces": ["shaw_insert_system", "loop_lined_pocket"],
+          "id": "main_pocket",
+          "face": "inside",
+          "expandable": true,
+          "expansion": {
+            "interface": "shock_cord_expansion",
+            "src": [
+              "shaw",
+              "skd_v4"
+            ]
+          },
+          "insert_interfaces": [
+            "shaw_insert_system",
+            "loop_lined_pocket"
+          ],
           "capacity": [
-            { "mag_format": "ar15_stanag", "count": 4, "arrangement": "single_row", "src": ["skd_v4", "geartown_v4"], "confidence": "confirmed" },
-            { "mag_format": "ar15_stanag", "count": 6, "arrangement": "double_stack", "src": ["skd_v4", "geartown_v4", "tacdist_v4"], "confidence": "confirmed", "note": "Expanded; per SPCTR page this is V4 + RAM + SPCTR" },
-            { "mag_format": "sr25_308", "count": 3, "arrangement": "unspecified", "src": ["skd_v4", "geartown_v4"], "confidence": "confirmed" }
+            {
+              "mag_format": "ar15_stanag",
+              "count": 4,
+              "arrangement": "single_row",
+              "src": [
+                "skd_v4",
+                "geartown_v4"
+              ],
+              "confidence": "confirmed"
+            },
+            {
+              "mag_format": "ar15_stanag",
+              "count": 6,
+              "arrangement": "double_stack",
+              "src": [
+                "skd_v4",
+                "geartown_v4",
+                "tacdist_v4"
+              ],
+              "confidence": "confirmed",
+              "note": "Expanded; per SPCTR page this is V4 + RAM + SPCTR"
+            },
+            {
+              "mag_format": "sr25_308",
+              "count": 3,
+              "arrangement": "unspecified",
+              "src": [
+                "skd_v4",
+                "geartown_v4"
+              ],
+              "confidence": "confirmed"
+            }
           ]
         }
       ],
       "molle_fields": [
-        { "id": "front", "face": "front", "webbing": "sewn_pals", "columns": 3, "rows": 8, "rows_is_max": true, "below": { "type": "open", "adjacent_face": "bottom", "note": "Pouches hang below the placard; bottom-face PALS sits under them" }, "src": ["shaw_v4", "skd_v4", "geartown_v4"], "confidence": "confirmed", "note": "Shaw's own page: 'PALS Front (Up to 8 Rows x 3 Columns)'. Taller than the 5in hook backing - 'up to' likely means the front of the expandable pocket. Overall placard size not published." },
-        { "id": "sides", "face": "sides", "webbing": "unspecified", "columns": null, "rows": null, "src": ["skd_v4"], "confidence": "confirmed" },
-        { "id": "bottom", "face": "bottom", "webbing": "unspecified", "columns": null, "rows": null, "src": ["skd_v4"], "confidence": "confirmed" }
+        {
+          "id": "front",
+          "face": "front",
+          "webbing": "laser_cut",
+          "columns": 6,
+          "rows": 5,
+          "below": {
+            "type": "open",
+            "adjacent_face": "bottom",
+            "note": "Pouches hang below the placard; bottom-face PALS sits under them"
+          },
+          "src": [
+            "shaw_v4",
+            "skd_v4",
+            "geartown_v4",
+            "photo_shaw_v4"
+          ],
+          "confidence": "derived",
+          "note": "Maker page: 'PALS Front (Up to 8 Rows x 3 Columns)'. Photo of the front panel: laser-cut, 6 slits per row (1.5in pitch) and 5 slit rows (1in pitch) = 6 columns x 5 rows. Maker figure doesn't describe this panel; it may refer to the expanded pocket."
+        },
+        {
+          "id": "sides",
+          "face": "sides",
+          "webbing": "unspecified",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "skd_v4"
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "id": "bottom",
+          "face": "bottom",
+          "webbing": "unspecified",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "skd_v4"
+          ],
+          "confidence": "confirmed"
+        }
       ],
-      "loop_fields": [ { "id": "front_id", "face": "front", "width_in": 9, "height_in": 3, "height_center_in": 4, "src": ["skd_v4", "geartown_v4"], "confidence": "confirmed" } ],
-      "features": [ { "id": "drop_down_flaps", "description": "Drop-down flaps for military radios (chest rig integration)", "src": ["skd_v4"] } ],
+      "loop_fields": [
+        {
+          "id": "front_id",
+          "face": "front",
+          "width_in": 9,
+          "height_in": 3,
+          "height_center_in": 4,
+          "src": [
+            "skd_v4",
+            "geartown_v4"
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "features": [
+        {
+          "id": "drop_down_flaps",
+          "description": "Drop-down flaps for military radios (chest rig integration)",
+          "src": [
+            "skd_v4"
+          ]
+        }
+      ],
       "compatible": [
-        { "ref": "shaw-ram-elastic-inserts", "relation": "accepts", "src": ["skd_v4"] },
-        { "ref": "shaw-spctr-insert", "relation": "accepts", "src": ["skd_v4"] },
-        { "ref": "shaw-omnisert", "relation": "accepts", "src": ["skd_v4"], "note": "Page names 'OmniStacker'; only 'OmniSert' found at retail - may differ" },
-        { "ref": "shaw-arc-chest-rig-v2", "relation": "mounts_on", "src": ["skd_arc_rig"] }
+        {
+          "ref": "shaw-ram-elastic-inserts",
+          "relation": "accepts",
+          "src": [
+            "skd_v4"
+          ]
+        },
+        {
+          "ref": "shaw-spctr-insert",
+          "relation": "accepts",
+          "src": [
+            "skd_v4"
+          ]
+        },
+        {
+          "ref": "shaw-omnisert",
+          "relation": "accepts",
+          "src": [
+            "skd_v4"
+          ],
+          "note": "Page names 'OmniStacker'; only 'OmniSert' found at retail - may differ"
+        },
+        {
+          "ref": "shaw-arc-chest-rig-v2",
+          "relation": "mounts_on",
+          "src": [
+            "skd_arc_rig"
+          ]
+        }
       ],
       "listings": [
-        { "retailer": "skdtac", "url": "https://skdtac.com/shaw-concepts-arc-placard-v4/", "price": 72.00, "currency": "USD", "in_stock": false }
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/shaw-concepts-arc-placard-v4/",
+          "price": 72,
+          "currency": "USD",
+          "in_stock": false
+        }
       ],
-      "unknowns": ["Overall dimensions", "Materials", "Side/bottom PALS counts", "Front PALS orientation", "Buckle center-to-center spacing"]
+      "unknowns": [
+        "Overall dimensions",
+        "Materials",
+        "Side/bottom PALS counts",
+        "Front PALS orientation",
+        "Buckle center-to-center spacing"
+      ]
     },
     {
       "id": "shaw-arc-chest-rig-v2",
-      "model": "ARC Chest Rig Kit", "version": "V2", "category": "chest_rig",
-      "sku": { "value": "SHA.224", "src": ["skd_arc_rig"] },
-      "msrp": { "amount": 225.00, "currency": "USD", "src": ["skd_arc_rig"] },
-      "weight": { "value": 17.5, "unit": "oz", "kind": "net", "src": ["skd_arc_rig"], "note": "Kit, placard not included" },
-      "materials": "StratusFit molded foam padding", "dimensions": null, "sizes": null,
-      "mounting": { "connectors": [] },
+      "model": "ARC Chest Rig Kit",
+      "version": "V2",
+      "category": "chest_rig",
+      "sku": {
+        "value": "SHA.224",
+        "src": [
+          "skd_arc_rig"
+        ]
+      },
+      "msrp": {
+        "amount": 225,
+        "currency": "USD",
+        "src": [
+          "skd_arc_rig"
+        ]
+      },
+      "weight": {
+        "value": 17.5,
+        "unit": "oz",
+        "kind": "net",
+        "src": [
+          "skd_arc_rig"
+        ],
+        "note": "Kit, placard not included"
+      },
+      "materials": "StratusFit molded foam padding",
+      "dimensions": null,
+      "sizes": null,
+      "mounting": {
+        "connectors": []
+      },
       "accepts": [
-        { "interface": "firstspear_tubes", "note": "Converts FirstSpear Tube-enabled placards into a chest rig; S-LOK wings", "src": ["skd_arc_rig"] }
-      ],
-      "storage": [],
-      "molle_fields": [ { "id": "harness", "face": "harness_straps", "webbing": "unspecified", "columns": null, "rows": null, "src": ["skd_arc_rig"], "note": "'Vertical MOLLE slots' on front straps" } ],
-      "compatible": [
-        { "ref": "shaw-arc-placard-v4", "relation": "accepts", "src": ["skd_arc_rig"] },
-        { "name": "Shaw ARC MOLLE Placard", "relation": "accepts", "src": ["skd_arc_rig"] },
-        { "name": "Shaw Elastic Placard V2", "relation": "accepts", "src": ["skd_arc_rig"] }
-      ],
-      "listings": [ { "retailer": "skdtac", "url": "https://skdtac.com/shaw-concepts-arc-chest-rig-v2/", "price": 225.00, "currency": "USD", "in_stock": true } ],
-      "unknowns": ["Dimensions", "Strap MOLLE counts", "Colour variants"]
-    },
-    {
-      "id": "shaw-arc-carrier-v2",
-      "model": "ARC Carrier - Complete", "version": "V2", "category": "plate_carrier",
-      "sku": null,
-      "msrp": { "amount": 605.00, "currency": "USD", "src": ["shaw_arc_carrier"], "note": "Homepage says 'From $590'; sold out / preorder" },
-      "weight": { "value": 2.25, "unit": "lb", "kind": "net", "src": ["shaw_arc_carrier"], "note": "Bags, cummerbund, pontoons, pads, straps" },
-      "materials": "Tegris in cummerbund; StratusFit pads", "dimensions": null,
-      "sizes": ["Small/Medium", "Large/XL"],
-      "armor": { "plate_sizes": ["SAPI S/M", "SAPI L/XL"], "src": ["shaw_arc_carrier"], "note": "Inch dimensions not stated" },
-      "mounting": { "connectors": [] },
-      "accepts": [
-        { "interface": "loop_field", "note": "'Velcro Loop Field for Industry Standard Placards' on front", "src": ["shaw_arc_carrier"] },
-        { "interface": "buckle_1in", "note": "Shoulder-strap 1in buckle points (placard / pack)", "src": ["shaw_arc_carrier"] },
-        { "interface": "firstspear_tubes", "note": "Tube + metal oval ring on each shoulder", "src": ["shaw_arc_carrier"] }
+        {
+          "interface": "firstspear_tubes",
+          "note": "Converts FirstSpear Tube-enabled placards into a chest rig; S-LOK wings",
+          "src": [
+            "skd_arc_rig"
+          ]
+        }
       ],
       "storage": [],
       "molle_fields": [
-        { "id": "rear", "face": "rear", "webbing": "unspecified", "columns": 6, "rows": 6, "below": { "type": "open", "max_overhang_rows": 2, "note": "Rear bag bottom edge; long overhang meets the belt line" }, "src": ["shaw_arc_carrier"], "confidence": "confirmed" },
-        { "id": "front", "face": "front", "webbing": "unspecified", "columns": null, "rows": null, "src": ["shaw_arc_carrier"], "note": "Front + bottom flap have PALS; counts not stated" }
+        {
+          "id": "harness",
+          "face": "harness_straps",
+          "webbing": "unspecified",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "skd_arc_rig"
+          ],
+          "note": "'Vertical MOLLE slots' on front straps"
+        }
       ],
-      "compatible": [ { "ref": "shaw-arc-placard-v4", "relation": "accepts", "src": ["shaw_arc_carrier"], "note": "Inferred from 'industry standard placards' wording" } ],
+      "compatible": [
+        {
+          "ref": "shaw-arc-placard-v4",
+          "relation": "accepts",
+          "src": [
+            "skd_arc_rig"
+          ]
+        },
+        {
+          "name": "Shaw ARC MOLLE Placard",
+          "relation": "accepts",
+          "src": [
+            "skd_arc_rig"
+          ]
+        },
+        {
+          "name": "Shaw Elastic Placard V2",
+          "relation": "accepts",
+          "src": [
+            "skd_arc_rig"
+          ]
+        }
+      ],
+      "listings": [
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/shaw-concepts-arc-chest-rig-v2/",
+          "price": 225,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Strap MOLLE counts",
+        "Colour variants"
+      ]
+    },
+    {
+      "id": "shaw-arc-carrier-v2",
+      "model": "ARC Carrier - Complete",
+      "version": "V2",
+      "category": "plate_carrier",
+      "sku": null,
+      "msrp": {
+        "amount": 605,
+        "currency": "USD",
+        "src": [
+          "shaw_arc_carrier"
+        ],
+        "note": "Homepage says 'From $590'; sold out / preorder"
+      },
+      "weight": {
+        "value": 2.25,
+        "unit": "lb",
+        "kind": "net",
+        "src": [
+          "shaw_arc_carrier"
+        ],
+        "note": "Bags, cummerbund, pontoons, pads, straps"
+      },
+      "materials": "Tegris in cummerbund; StratusFit pads",
+      "dimensions": null,
+      "sizes": [
+        "Small/Medium",
+        "Large/XL"
+      ],
+      "armor": {
+        "plate_sizes": [
+          "SAPI S/M",
+          "SAPI L/XL"
+        ],
+        "src": [
+          "shaw_arc_carrier"
+        ],
+        "note": "Inch dimensions not stated"
+      },
+      "mounting": {
+        "connectors": []
+      },
+      "accepts": [
+        {
+          "interface": "loop_field",
+          "note": "'Velcro Loop Field for Industry Standard Placards' on front",
+          "src": [
+            "shaw_arc_carrier"
+          ]
+        },
+        {
+          "interface": "buckle_1in",
+          "note": "Shoulder-strap 1in buckle points (placard / pack)",
+          "src": [
+            "shaw_arc_carrier"
+          ]
+        },
+        {
+          "interface": "firstspear_tubes",
+          "note": "Tube + metal oval ring on each shoulder",
+          "src": [
+            "shaw_arc_carrier"
+          ]
+        }
+      ],
+      "storage": [],
+      "molle_fields": [
+        {
+          "id": "rear",
+          "face": "rear",
+          "webbing": "unspecified",
+          "columns": 6,
+          "rows": 6,
+          "below": {
+            "type": "open",
+            "max_overhang_rows": 2,
+            "note": "Rear bag bottom edge; long overhang meets the belt line"
+          },
+          "src": [
+            "shaw_arc_carrier"
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "id": "front",
+          "face": "front",
+          "webbing": "unspecified",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "shaw_arc_carrier"
+          ],
+          "note": "Front + bottom flap have PALS; counts not stated"
+        }
+      ],
+      "compatible": [
+        {
+          "ref": "shaw-arc-placard-v4",
+          "relation": "accepts",
+          "src": [
+            "shaw_arc_carrier"
+          ],
+          "note": "Inferred from 'industry standard placards' wording"
+        }
+      ],
       "listings": [],
-      "unknowns": ["SKU", "Plate pocket inch dimensions", "Front PALS counts", "Loop field size"]
+      "unknowns": [
+        "SKU",
+        "Plate pocket inch dimensions",
+        "Front PALS counts",
+        "Loop field size"
+      ]
     }
   ],
   "inserts": [
     {
       "id": "shaw-ram-elastic-inserts",
-      "model": "RAM Elastic Inserts", "category": "insert",
-      "sku": { "value": "SHA.155", "src": ["skd_ram"] },
-      "msrp": { "amount": 42.00, "currency": "USD", "src": ["skd_ram"], "note": "Range $42-52 across variants" },
-      "weight": { "value": 4, "unit": "oz", "kind": "max", "src": ["skd_ram"] },
+      "model": "RAM Elastic Inserts",
+      "category": "insert",
+      "sku": {
+        "value": "SHA.155",
+        "src": [
+          "skd_ram"
+        ]
+      },
+      "msrp": {
+        "amount": 42,
+        "currency": "USD",
+        "src": [
+          "skd_ram"
+        ],
+        "note": "Range $42-52 across variants"
+      },
+      "weight": {
+        "value": 4,
+        "unit": "oz",
+        "kind": "max",
+        "src": [
+          "skd_ram"
+        ]
+      },
       "materials": "Tegris side walls, 4in elastic, hook backing",
-      "backing": "hook", "fits_interfaces": ["loop_lined_pocket", "shaw_insert_system"],
+      "backing": "hook",
+      "fits_interfaces": [
+        "loop_lined_pocket",
+        "shaw_insert_system"
+      ],
       "variants": [
-        { "id": "triple-556", "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row" } ], "note": "USGI + Gen3 PMAG" },
-        { "id": "quad-556", "capacity": [ { "mag_format": "ar15_stanag", "count": 4, "arrangement": "single_row" } ] },
-        { "id": "triple-ak", "capacity": [ { "mag_format": "ak", "count": 3, "arrangement": "single_row" } ], "note": "7.62x39 and 5.45x39" },
-        { "id": "triple-308", "capacity": [ { "mag_format": "sr25_308", "count": 3, "arrangement": "single_row" } ], "note": "M110 / SCAR-H" },
-        { "id": "smg-large", "capacity": [ { "mag_format": "smg_large", "count": 5, "arrangement": "single_row" } ], "note": "Scorpion, MP7, UMP; not most pistol mags" }
+        {
+          "id": "triple-556",
+          "capacity": [
+            {
+              "mag_format": "ar15_stanag",
+              "count": 3,
+              "arrangement": "single_row"
+            }
+          ],
+          "note": "USGI + Gen3 PMAG"
+        },
+        {
+          "id": "quad-556",
+          "capacity": [
+            {
+              "mag_format": "ar15_stanag",
+              "count": 4,
+              "arrangement": "single_row"
+            }
+          ]
+        },
+        {
+          "id": "triple-ak",
+          "capacity": [
+            {
+              "mag_format": "ak",
+              "count": 3,
+              "arrangement": "single_row"
+            }
+          ],
+          "note": "7.62x39 and 5.45x39"
+        },
+        {
+          "id": "triple-308",
+          "capacity": [
+            {
+              "mag_format": "sr25_308",
+              "count": 3,
+              "arrangement": "single_row"
+            }
+          ],
+          "note": "M110 / SCAR-H"
+        },
+        {
+          "id": "smg-large",
+          "capacity": [
+            {
+              "mag_format": "smg_large",
+              "count": 5,
+              "arrangement": "single_row"
+            }
+          ],
+          "note": "Scorpion, MP7, UMP; not most pistol mags"
+        }
       ],
       "compatible": [
-        { "ref": "shaw-arc-placard-v4", "relation": "fits_inside", "src": ["skd_ram"] },
-        { "ref": "spiritus-micro-fight-chassis-mk6", "relation": "not_compatible", "src": ["skd_ram"], "note": "Page: not compatible with Spiritus Microfight (generation not stated)" },
-        { "ref": "haley-d3crm", "relation": "not_compatible", "src": ["skd_ram"], "note": "Page: not compatible with Haley Micro Rig" }
+        {
+          "ref": "shaw-arc-placard-v4",
+          "relation": "fits_inside",
+          "src": [
+            "skd_ram"
+          ]
+        },
+        {
+          "ref": "spiritus-micro-fight-chassis-mk6",
+          "relation": "not_compatible",
+          "src": [
+            "skd_ram"
+          ],
+          "note": "Page: not compatible with Spiritus Microfight (generation not stated)"
+        },
+        {
+          "ref": "haley-d3crm",
+          "relation": "not_compatible",
+          "src": [
+            "skd_ram"
+          ],
+          "note": "Page: not compatible with Haley Micro Rig"
+        }
       ],
-      "src": ["skd_ram"],
-      "listings": [ { "retailer": "skdtac", "url": "https://skdtac.com/shaw-concepts-ram-elastic-inserts/", "price": 42.00, "currency": "USD", "in_stock": true } ],
-      "unknowns": ["Dimensions", "Per-variant price"]
+      "src": [
+        "skd_ram"
+      ],
+      "listings": [
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/shaw-concepts-ram-elastic-inserts/",
+          "price": 42,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Per-variant price"
+      ]
     },
     {
       "id": "shaw-spctr-insert",
-      "model": "SPCTR Insert", "category": "insert",
-      "sku": { "value": "SHA.212", "src": ["skd_spctr"] },
+      "model": "SPCTR Insert",
+      "category": "insert",
+      "sku": {
+        "value": "SHA.212",
+        "src": [
+          "skd_spctr"
+        ]
+      },
       "msrp": null,
       "materials": "4in elastic, hook backing, shock cord retention loops",
-      "backing": "hook", "fits_interfaces": ["shaw_insert_system", "loop_lined_pocket"],
-      "variants": [ { "id": "tri-556", "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "unspecified" } ] } ],
-      "compatible": [ { "ref": "shaw-arc-placard-v4", "relation": "fits_inside", "src": ["skd_spctr"] } ],
-      "src": ["skd_spctr"],
-      "listings": [ { "retailer": "skdtac", "url": "https://skdtac.com/shaw-concepts-spctr-insert/", "price": null, "currency": "USD", "in_stock": true, "note": "Listed at $0.00 - placeholder" } ],
-      "unknowns": ["Price", "Dimensions", "Weight"]
+      "backing": "hook",
+      "fits_interfaces": [
+        "shaw_insert_system",
+        "loop_lined_pocket"
+      ],
+      "variants": [
+        {
+          "id": "tri-556",
+          "capacity": [
+            {
+              "mag_format": "ar15_stanag",
+              "count": 3,
+              "arrangement": "unspecified"
+            }
+          ]
+        }
+      ],
+      "compatible": [
+        {
+          "ref": "shaw-arc-placard-v4",
+          "relation": "fits_inside",
+          "src": [
+            "skd_spctr"
+          ]
+        }
+      ],
+      "src": [
+        "skd_spctr"
+      ],
+      "listings": [
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/shaw-concepts-spctr-insert/",
+          "price": null,
+          "currency": "USD",
+          "in_stock": true,
+          "note": "Listed at $0.00 - placeholder"
+        }
+      ],
+      "unknowns": [
+        "Price",
+        "Dimensions",
+        "Weight"
+      ]
     },
     {
       "id": "shaw-omnisert",
-      "model": "OmniSert", "category": "insert",
-      "sku": { "value": "SHA.185", "src": ["skd_omnisert"] },
-      "msrp": { "amount": 20.00, "currency": "USD", "src": ["skd_omnisert"] },
+      "model": "OmniSert",
+      "category": "insert",
+      "sku": {
+        "value": "SHA.185",
+        "src": [
+          "skd_omnisert"
+        ]
+      },
+      "msrp": {
+        "amount": 20,
+        "currency": "USD",
+        "src": [
+          "skd_omnisert"
+        ]
+      },
       "materials": "1in elastic, hook backing; 22 organiser slots",
-      "backing": "hook", "fits_interfaces": ["loop_lined_pocket"],
-      "variants": [ { "id": "standard", "capacity": [], "note": "General organiser, no mag spec" } ],
+      "backing": "hook",
+      "fits_interfaces": [
+        "loop_lined_pocket"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "capacity": [],
+          "note": "General organiser, no mag spec"
+        }
+      ],
       "compatible": [],
-      "src": ["skd_omnisert"],
-      "listings": [ { "retailer": "skdtac", "url": "https://skdtac.com/shaw-concepts-omnisert/", "price": 20.00, "currency": "USD", "in_stock": true } ],
-      "unknowns": ["Dimensions", "Whether this is the 'OmniStacker' named on the V4 page"]
+      "src": [
+        "skd_omnisert"
+      ],
+      "listings": [
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/shaw-concepts-omnisert/",
+          "price": 20,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Whether this is the 'OmniStacker' named on the V4 page"
+      ]
     }
   ]
 }

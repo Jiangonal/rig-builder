@@ -159,14 +159,15 @@ test("SORD SCS front: needs a size, then uses the size's column count", () => {
 });
 
 test("SORD Chest Rig Front: top-section overhang onto mid-section with unknown spacing warns", () => {
-  const r = checkLayout(P["sord-chest-rig-front"], T, [at("mag2x4", "front_top", 0, 0)]);
+  // front_top is 5 rows (re-counted from the photo); a 4-row pouch from row 3 hangs 2 rows onto front_mid
+  const r = checkLayout(P["sord-chest-rig-front"], T, [at("mag2x4", "front_top", 0, 3)]);
   assert.equal(lvl(r, "overhang_gap_unknown"), "warn");
 });
 
-test("Shaw ARC V4 front grid (8 rows x 3 cols) is confirmed by Shaw, not flagged", () => {
+test("Shaw ARC V4 front grid re-counted from the photo (6 x 5 laser-cut), flagged as not maker-confirmed", () => {
   const r = checkLayout(P["shaw-arc-placard-v4"], T, [at("mag2x4", "front", 0, 0)]);
-  assert.equal(lvl(r, "field_unverified"), undefined);
-  assert.equal(r.summary.front.cells, 24);
+  assert.equal(lvl(r, "field_derived"), "info");
+  assert.equal(r.summary.front.cells, 30);
 });
 
 test("unverified grids are flagged (synthetic)", () => {
@@ -226,7 +227,7 @@ test("Belt-only pouch refused on PALS", () => {
 });
 
 test("SORD folding knife: 1 strap row on a 6-row body", () => {
-  const r = checkLayout(P["sord-chest-rig-back"], T, [at("sord-folding-knife", "rear", 0, 6)]);
+  const r = checkLayout(P["sord-chest-rig-back"], T, [at("sord-folding-knife", "rear", 0, 12)]); // rear is 13 rows
   assert.ok(!codes(r).includes("undermount_low_retention")); // its only strap row is engaged
   assert.equal(lvl(r, "overhang_open"), "ok");
 });
