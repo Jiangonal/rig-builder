@@ -2,7 +2,7 @@
 // Usage: node scripts/build.mjs            (validate + build)
 //        node scripts/build.mjs --check    (validate only)
 // No dependencies.
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -118,6 +118,7 @@ if (!process.argv.includes("--check")) {
   writeFileSync(join(root, "dist/db.json"), JSON.stringify({
     built: new Date().toISOString(), taxonomy: tax, retailers, sources: sourcesByBrand,
     platforms: platforms.map(strip), inserts: inserts.map(strip), pouches: pouches.map(strip),
+    images: existsSync(join(root, "data/images.json")) ? read("data/images.json") : {},
   }, null, 1));
   console.log("\nWrote dist/db.json");
 }

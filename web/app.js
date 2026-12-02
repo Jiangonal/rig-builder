@@ -20,6 +20,24 @@ const POUCHES = Object.fromEntries(db.pouches.map((p) => [p.id, p]));
 const RETAILERS = Object.fromEntries(db.retailers.map((r) => [r.id, r]));
 const ALL = { ...PLATFORMS, ...POUCHES, ...Object.fromEntries(db.inserts.map((i) => [i.id, i])) };
 
+// ---------------------------------------------------------------- images
+// Product photos are hotlinked from the maker / retailer page recorded in data/images.json.
+// `trim` = box around the product (fractions), `grid` = where each MOLLE field sits on a platform photo.
+const IMAGES = db.images ?? {};
+const FRONT_FACES = new Set(["front", "front_top", "front_bottom"]);
+const cssUrl = (u) => `url("${String(u).replace(/["\\\n]/g, encodeURIComponent)}")`;
+/** Photo cropped to the product and fitted (contain) inside a box of aspect `boxAspect` (w/h). */
+function photoHtml(id, boxAspect = 1, cls = "") {
+  const im = IMAGES[id];
+  if (!im?.url) return `<div class="photo none ${cls}"></div>`;
+  const [tx, ty, tw, th] = im.crop ?? im.trim ?? [0, 0, 1, 1];   // crop = manual, trim = auto
+  const a = im.size ? (tw * im.size[0]) / (th * im.size[1]) : 1;
+  const w = a >= boxAspect ? 100 : (a / boxAspect) * 100, h = a >= boxAspect ? (boxAspect / a) * 100 : 100;
+  const pos = (t, sz) => (sz >= 1 ? 0 : (t / (1 - sz)) * 100);
+  return `<div class="photo ${cls}"><div class="crop" style="left:${(100 - w) / 2}%;top:${(100 - h) / 2}%;width:${w}%;height:${h}%;background-image:${esc(cssUrl(im.url))};background-size:${100 / tw}% ${100 / th}%;background-position:${pos(tx, tw)}% ${pos(ty, th)}%"></div></div>`;
+}
+const thumb = (id) => photoHtml(id, 1, "thumb");
+
 // ---------------------------------------------------------------- state
 const EXAMPLE = {
   platformId: "haley-mod-placard", size: null, overrides: {}, pouchOverrides: {}, seq: 4,
@@ -31,6 +49,7 @@ const EXAMPLE = {
 };
 let state = load() ?? structuredClone(EXAMPLE);
 let selected = null;
+let aligning = false;
 let catFilter = "";
 
 function load() {
@@ -98,8 +117,8 @@ function renderPlatforms() {
     .sort((a, b) => hasGrid(b) - hasGrid(a) || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model));
   $("#platform-list").innerHTML = items.map((p) => {
     const known = (p.molle_fields ?? []).some((f) => f.columns != null && (f.rows != null));
-    return `<li data-id="${p.id}" class="${p.id === state.platformId ? "active" : ""}"><div class="t">${esc(p.model)}${p.version ? ` ${esc(p.version)}` : ""}</div>
-      <div class="s">${esc(p.brand)} · ${esc(CAT_LABEL[p.category] ?? p.category)}${known ? "" : " · grid not published"}</div></li>`;
+    return `<li data-id="${p.id}" class="with-thumb ${p.id === state.platformId ? "active" : ""}">${thumb(p.id)}<div><div class="t">${esc(p.model)}${p.version ? ` ${esc(p.version)}` : ""}</div>
+      <div class="s">${esc(p.brand)} · ${esc(CAT_LABEL[p.category] ?? p.category)}${known ? "" : " · grid not published"}</div></div></li>`;
   }).join("") || `<li class="s">No matches</li>`;
 }
 
@@ -149,7 +168,7 @@ function renderCatalog() {
     .sort((a, b) => (footprintBadge(a)[0] === "unk") - (footprintBadge(b)[0] === "unk") || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model));
   $("#pouch-list").innerHTML = items.map((p) => {
     const [cls, label] = footprintBadge(p), price = priceOf(p), cap = capacityText(p);
-    return `<li data-pouch="${p.id}"><div class="t">${esc(p.model)}</div><span class="fp ${cls}" title="PALS footprint (columns × rows)${cls === "est" ? " — estimated from dimensions" : ""}">${label}</span>
+    return `<li data-pouch="${p.id}">${thumb(p.id)}<div class="t">${esc(p.model)}</div><span class="fp ${cls}" title="PALS footprint (columns × rows)${cls === "est" ? " — estimated from dimensions" : ""}">${label}</span>
       <div class="s">${esc(p.brand)}${cap ? ` · ${esc(cap)}` : ""}</div><div class="s">${price ? money(price.amount, price.currency) : ""}</div></li>`;
   }).join("") || `<li class="s">No matches</li>`;
 }
@@ -171,7 +190,14 @@ function renderBoard() {
     <span class="muted small">Drag pouches from the right. Drop lower than flush to under-mount. Select a pouch for options; Delete removes it.</span>`;
 
   const parts = [];
-  parts.push(surfaceHtml({ key: "platform", label: `${p.model}`, fields: resolveFields(p, opts()), loops: p.loop_fields ?? [], host: false }));
+  const allFields = resolveFields(p, opts());
+  if (IMAGES[p.id]?.url) {
+    const st = stageHtml(p, allFields);
+    parts.push(st.html);
+    parts.push(surfaceHtml({ key: "platform", label: "Other faces (not on the photo)", fields: allFields.filter((f) => !st.on.has(f.id)), loops: p.loop_fields ?? [], host: false }));
+  } else {
+    parts.push(surfaceHtml({ key: "platform", label: `${p.model} · no photo yet`, fields: allFields, loops: p.loop_fields ?? [], host: false }));
+  }
   // Every placed pouch with its own MOLLE / loop becomes a drop surface (pouch-on-pouch)
   for (const pl of state.placements) {
     const hp = pouchWith(pl.pouch);
@@ -202,43 +228,93 @@ function fieldHtml(s, f, placed) {
     return `<div class="field-card">${head}<div class="unknown-field">The maker doesn't publish this grid. Count it on your gear and enter it:
       <div class="row"><input type="number" min="1" max="40" placeholder="cols" data-ov="${f.id}" data-k="columns" value="${f.columns ?? ""}">×<input type="number" min="1" max="20" placeholder="rows" data-ov="${f.id}" data-k="rows" value="${f.rows ?? ""}"><button data-ovsave="${f.id}">Use</button></div></div></div>`;
   }
-  const k = f.webbing === "half_inch" ? 2 : 1, rowH = IN / k;
+  const k = kOf(f), rowH = IN / k;
   const W = f.columns * COL, H = f.rows * rowH;
-  // room below for under-mounted / tall pouches
   const geo = placed.map((pl) => drawGeom(pl, k));
   const extraRows = Math.max(3 * k, ...geo.map((g) => (g ? g.row + g.h - f.rows + k : 0)));
-  const below = f.below?.type ?? "unknown";
-  const belowTxt = below === "field" ? `continues onto ${f.below.field}` : below === "open" ? "open edge — pouches may hang below" : below === "blocked" ? `blocked${f.below.note ? `: ${f.below.note}` : ""}` : "unknown below";
-  const pouches = placed.map((pl, i) => pouchEl(pl, geo[i], f, rowH)).join("");
   return `<div class="field-card">${head}
-    <div class="grid" data-surface="${s.key}" data-field="${f.id}" data-cols="${f.columns}" data-rows="${f.rows}" data-k="${k}" style="width:${W + 2}px;height:${H + extraRows * rowH}px;--rowh:${rowH}px">
-      <div class="pals" style="width:${W}px;height:${H}px"></div>
-      <div class="below ${below === "blocked" ? "blocked" : ""}" style="top:${H + 2}px;width:${W}px">${esc(belowTxt)}</div>
-      ${pouches}
+    <div class="gridwrap" style="width:${W + 2}px;height:${H + extraRows * rowH}px">
+      ${gridHtml(s, f, placed, geo, `width:${W}px;height:${H}px`)}
+      <div class="below ${f.below?.type === "blocked" ? "blocked" : ""}" style="top:${H + 2}px;width:${W}px">${esc(belowText(f))}</div>
     </div></div>`;
+}
+const kOf = (f) => (f.webbing === "half_inch" ? 2 : 1);
+function belowText(f) {
+  const below = f.below?.type ?? "unknown";
+  return below === "field" ? `continues onto ${f.below.field}` : below === "open" ? "open edge — pouches may hang below" : below === "blocked" ? `blocked${f.below.note ? `: ${f.below.note}` : ""}` : "unknown below";
+}
+/** The PALS grid + its pouches. Everything inside is laid out in % of the grid, so it scales onto any photo. */
+function gridHtml(s, f, placed, geo, sizeStyle) {
+  const pouches = placed.map((pl, i) => pouchEl(pl, geo[i], f)).join("");
+  return `<div class="grid" data-surface="${s.key}" data-field="${f.id}" data-cols="${f.columns}" data-rows="${f.rows}" data-k="${kOf(f)}" style="${sizeStyle};--cols:${f.columns};--rows:${f.rows}">
+      <div class="pals"></div>${pouches}</div>`;
+}
+
+/** Default spot for an un-aligned field on the photo: centred, stacked, at a plausible physical scale. */
+function defaultRect(f, i, aspect) {
+  const w = Math.min(0.6, 0.075 * f.columns);
+  const h = Math.min(0.5, (w * aspect * (f.rows / kOf(f))) / (f.columns * 1.5));
+  return [(1 - w) / 2, Math.min(0.9 - h, 0.3 + i * (h + 0.04)), w, h];
+}
+/** The part of the platform photo the stage shows: the product plus a small margin (fractions of the photo). */
+function viewOf(p) {
+  const t = IMAGES[p.id]?.trim ?? [0, 0, 1, 1], pad = 0.04;
+  const vx = Math.max(0, t[0] - pad), vy = Math.max(0, t[1] - pad);
+  return [vx, vy, Math.min(1 - vx, t[2] + 2 * pad), Math.min(1 - vy, t[3] + 2 * pad)];
+}
+const toView = (r, v) => [(r[0] - v[0]) / v[2], (r[1] - v[1]) / v[3], r[2] / v[2], r[3] / v[3]];
+const fromView = (r, v) => [v[0] + r[0] * v[2], v[1] + r[1] * v[3], r[2] * v[2], r[3] * v[3]].map((x) => +x.toFixed(4));
+function calibOf(p) { return { ...(IMAGES[p.id]?.grid ?? {}), ...(state.calib?.[p.id] ?? {}) }; }
+function stageHtml(p, fields) {
+  const im = IMAGES[p.id], aspect = im.size ? im.size[0] / im.size[1] : 1.25;
+  const v = viewOf(p), viewAspect = (aspect * v[2]) / v[3];
+  const cal = calibOf(p);
+  const anyCal = Object.keys(cal).length > 0;   // once a photo is aligned, only aligned fields go on it
+  const on = fields.filter((f) => f.columns != null && f.rows != null && !f.needs_size && (anyCal ? cal[f.id] : FRONT_FACES.has(f.face)));
+  const s = { key: "platform" };
+  let guessed = 0;
+  const overlays = on.map((f, i) => {
+    const r = toView(cal[f.id] ?? (guessed++, defaultRect(f, i, aspect)), v);
+    const placed = state.placements.filter((pl) => (pl.host ?? "platform") === "platform" && pl.field === f.id);
+    const geo = placed.map((pl) => drawGeom(pl, kOf(f)));
+    return `<div class="ov ${cal[f.id] ? "" : "guess"}" data-ovf="${f.id}" style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${r[2] * 100}%;height:${r[3] * 100}%">
+      ${gridHtml(s, f, placed, geo, "width:100%;height:100%")}
+      <span class="ovlabel">${esc(f.id)} · ${f.columns}×${f.rows}${f.webbing === "half_inch" ? " (½in)" : ""}</span>
+      ${aligning ? `<i class="hdl" data-h="se"></i><i class="hdl nw" data-h="nw"></i>` : ""}</div>`;
+  }).join("");
+  const tools = on.length ? `<div class="stage-tools">
+      <button class="ghost small-btn ${aligning ? "on" : ""}" data-align="toggle">${aligning ? "Done aligning" : "Align grid to photo"}</button>
+      ${state.calib?.[p.id] ? `<button class="ghost small-btn" data-align="reset">Reset</button><button class="ghost small-btn" data-align="copy">Copy alignment</button>` : ""}
+      <span class="muted small">${aligning ? "Drag a grid to move it, drag its corners to resize. Match the outer edge of the webbing." : guessed ? `${guessed === on.length ? "Grid position is estimated" : "Some grids are estimated"} — align it to the photo for an accurate preview.` : ""}</span></div>` : "";
+  const src = im.page ? `<a class="photo-credit" href="${esc(im.page)}" target="_blank" rel="noopener">Photo: ${esc(new URL(im.page).host.replace(/^www\./, ""))}</a>` : "";
+  return { on: new Set(on.map((f) => f.id)), html: `<div class="surface photo-surface">${tools}
+    <div class="stage ${aligning ? "aligning" : ""}" style="aspect-ratio:${viewAspect}"><div class="stage-clip"><img src="${esc(im.full ?? im.url)}" alt="${esc(p.brand + " " + p.model)}" draggable="false" referrerpolicy="no-referrer"
+      style="left:${(-v[0] / v[2]) * 100}%;top:${(-v[1] / v[3]) * 100}%;width:${100 / v[2]}%;height:${100 / v[3]}%"></div>${overlays}</div>${src}</div>` };
 }
 
 function drawGeom(pl, k) {
   const pouch = pouchWith(pl.pouch);
   if (!pouch) return null;
   const fp = footprint(pouch, pl.orientation, pl.columns ?? null);
-  if (fp.error || fp.w == null || fp.h == null) return { col: pl.col, row: pl.row, w: 1, h: 2 * k, unknown: true };
+  if (fp.error || fp.w == null || fp.h == null) return { col: pl.col, row: pl.row, w: 1, h: 2 * k, k, unknown: true };
   const strapRows = (fp.strapRows ?? Math.min(fp.h, 3)) * k;
-  return { col: pl.col, row: pl.row, w: fp.w, h: fp.h * k, strapTop: pl.row + fp.strapOffset * k, strapRows, est: fp.derived || !!state.pouchOverrides[pl.pouch] };
+  return { col: pl.col, row: pl.row, w: fp.w, h: fp.h * k, k, strapTop: pl.row + fp.strapOffset * k, strapRows, est: fp.derived || !!state.pouchOverrides[pl.pouch] };
 }
 
-function pouchEl(pl, g, f, rowH) {
+function pouchEl(pl, g, f) {
   const pouch = pouchWith(pl.pouch);
-  const lvl = levelOf(pl.id);
   if (!g) return "";
+  const lvl = levelOf(pl.id), C = f.columns, R = f.rows;
+  const hasImg = !!IMAGES[pl.pouch]?.url;
   let straps = "";
   if (!g.unknown) for (let i = 0; i < g.strapRows; i++) {
-    const r = g.strapTop + i;
-    straps += `<div class="strap ${r < f.rows ? "" : "miss"}" style="top:${(r - g.row) * rowH + rowH / 2 - 1.5}px"></div>`;
+    const r = g.strapTop + i, top = ((r - g.row + 0.5) / g.h) * 100;
+    straps += `<div class="strap ${r < R ? "" : "miss"}" style="top:${top}%"></div>`;
   }
-  return `<div class="pouch lvl-${lvl} ${g.est || g.unknown ? "est" : ""} ${selected === pl.id ? "sel" : ""}" data-pid="${pl.id}"
-    style="left:${g.col * COL + 1}px;top:${g.row * rowH + 1}px;width:${g.w * COL - 2}px;height:${g.h * rowH - 2}px" title="${esc(pouch.model)}">
-    ${straps}<div class="pl">${esc(pl.id)}</div><div class="pm">${esc(pouch.model)}</div>${g.unknown ? "<div><b>? size</b></div>" : ""}</div>`;
+  const aspect = (g.w * 1.5) / (g.h / g.k);
+  return `<div class="pouch lvl-${lvl} ${hasImg ? "has-img" : ""} ${g.est || g.unknown ? "est" : ""} ${selected === pl.id ? "sel" : ""}" data-pid="${pl.id}" data-w="${g.w}" data-h="${g.h}"
+    style="left:${(g.col / C) * 100}%;top:${(g.row / R) * 100}%;width:${(g.w / C) * 100}%;height:${(g.h / R) * 100}%" title="${esc(pl.id + " · " + pouch.model)}">
+    ${hasImg ? photoHtml(pl.pouch, aspect) : ""}${straps}<div class="pl">${esc(pl.id)}</div><div class="pm">${esc(pouch.model)}</div>${g.unknown ? "<div><b>? size</b></div>" : ""}</div>`;
 }
 
 function loopHtml(s, l, placed) {
@@ -366,32 +442,36 @@ function startDrag(e, kind, pouchId, pid) {
   const fp = footprint(p);
   const w = (fp.w ?? 1) * COL, h = (fp.h ?? 2) * IN;
   const ghost = document.createElement("div");
-  ghost.className = "pouch lvl-info ghost-drag";
+  ghost.className = `pouch lvl-info ghost-drag ${IMAGES[pouchId]?.url ? "has-img" : ""}`;
   ghost.style.width = `${w}px`; ghost.style.height = `${h}px`;
-  ghost.innerHTML = `<div class="pl">${esc(p.model)}</div>`;
+  ghost.innerHTML = `${IMAGES[pouchId]?.url ? photoHtml(pouchId, w / h) : ""}<div class="pl">${esc(p.model)}</div>`;
   document.body.appendChild(ghost);
-  let grabCol = 0, grabRow = 0;
+  let grabCol = 0, grabRow = 0, gx = 8, gy = 8;
   if (kind === "move") {
     const el = e.target.closest(".pouch");
-    if (el) { const r = el.getBoundingClientRect(); grabCol = Math.floor((e.clientX - r.left) / COL); grabRow = Math.floor((e.clientY - r.top) / IN); }
+    if (el?.dataset.w) {
+      const r = el.getBoundingClientRect();
+      grabCol = Math.floor((e.clientX - r.left) / (r.width / Number(el.dataset.w)));
+      grabRow = Math.floor((e.clientY - r.top) / (r.height / Number(el.dataset.h)));
+      gx = (e.clientX - r.left) * (w / r.width); gy = (e.clientY - r.top) * (h / r.height);
+    }
   }
-  drag = { kind, pouch: pouchId, pid, ghost, grabCol, grabRow, moved: false, x0: e.clientX, y0: e.clientY };
+  drag = { kind, pouch: pouchId, pid, ghost, grabCol, grabRow, gx, gy, moved: false, x0: e.clientX, y0: e.clientY };
   moveGhost(e);
 }
 function moveGhost(e) {
   if (!drag) return;
   if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) > 4) drag.moved = true;
-  drag.ghost.style.left = `${e.clientX - drag.grabCol * COL - 8}px`;
-  drag.ghost.style.top = `${e.clientY - drag.grabRow * IN - 8}px`;
+  drag.ghost.style.left = `${e.clientX - drag.gx}px`;
+  drag.ghost.style.top = `${e.clientY - drag.gy}px`;
   document.querySelectorAll(".drop-hint").forEach((n) => n.remove());
   document.querySelectorAll(".loopzone.over").forEach((n) => n.classList.remove("over"));
   const t = target(e);
   if (t?.grid) {
     const fp = footprint(pouchWith(drag.pouch));
-    const k = t.k, hint = document.createElement("div");
-    const w = (fp.w ?? 1), h = (fp.h ?? 2) * k;
+    const w = fp.w ?? 1, h = (fp.h ?? 2) * t.k, hint = document.createElement("div");
     hint.className = `drop-hint ${t.col + w > t.cols ? "bad" : ""}`;
-    Object.assign(hint.style, { left: `${t.col * COL}px`, top: `${t.row * (IN / k)}px`, width: `${w * COL}px`, height: `${h * (IN / k)}px` });
+    Object.assign(hint.style, { left: `${(t.col / t.cols) * 100}%`, top: `${(t.row / t.rows) * 100}%`, width: `${(w / t.cols) * 100}%`, height: `${(h / t.rows) * 100}%` });
     t.grid.appendChild(hint);
   } else if (t?.loop) t.loop.classList.add("over");
 }
@@ -401,14 +481,14 @@ function target(e) {
   drag.ghost.style.display = "";
   const loop = el?.closest(".loopzone");
   if (loop) return { loop, surface: loop.dataset.surface, field: loop.dataset.loop };
-  const grid = el?.closest(".grid");
+  const grid = el?.closest(".grid") ?? el?.closest(".gridwrap, .ov")?.querySelector(".grid");
   if (!grid) return null;
   if (drag.kind === "move" && grid.dataset.surface === drag.pid) return null; // can't drop a pouch on itself
-  const r = grid.getBoundingClientRect(), k = Number(grid.dataset.k), rowH = IN / k;
+  const r = grid.getBoundingClientRect(), k = Number(grid.dataset.k);
   const cols = Number(grid.dataset.cols), rows = Number(grid.dataset.rows);
-  const col = Math.max(0, Math.min(cols - 1, Math.floor((e.clientX - r.left) / COL) - drag.grabCol));
-  const row = Math.max(0, Math.min(rows - 1, Math.floor((e.clientY - r.top) / rowH) - drag.grabRow * k));
-  return { grid, surface: grid.dataset.surface, field: grid.dataset.field, col, row, cols, k };
+  const col = Math.max(0, Math.min(cols - 1, Math.floor((e.clientX - r.left) / (r.width / cols)) - drag.grabCol));
+  const row = Math.max(0, Math.min(rows - 1, Math.floor((e.clientY - r.top) / (r.height / rows)) - drag.grabRow));
+  return { grid, surface: grid.dataset.surface, field: grid.dataset.field, col, row, cols, rows, k };
 }
 function endDrag(e) {
   if (!drag) return;
@@ -465,11 +545,50 @@ function switchPlatform(id) {
   if (id === state.platformId) return;
   if (state.placements.length && !confirm("Switch platform? Pouches on the current one will be cleared.")) return;
   state = { ...state, platformId: id, size: null, overrides: {}, placements: [], mountOn: null, inserts: {} };
+  aligning = false;
   selected = null; render();
 }
 for (const id of ["#pouch-search", "#pouch-brand", "#pouch-type", "#placeable-only"]) $(id).addEventListener("input", renderCatalog);
 
 $("#pouch-list").addEventListener("pointerdown", (e) => { const li = e.target.closest("[data-pouch]"); if (!li) return; e.preventDefault(); startDrag(e, "new", li.dataset.pouch); });
+// Align mode: move / resize a grid overlay on the photo; saved per platform in state.calib (fractions of the photo).
+let align = null;
+$("#board").addEventListener("pointerdown", (e) => {
+  if (!aligning) return;
+  const ov = e.target.closest(".stage .ov"); if (!ov) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const st = ov.parentElement.getBoundingClientRect(), r = ov.getBoundingClientRect();
+  align = { ov, fid: ov.dataset.ovf, mode: e.target.dataset.h ?? "move", x0: e.clientX, y0: e.clientY, st,
+    r0: [(r.left - st.left) / st.width, (r.top - st.top) / st.height, r.width / st.width, r.height / st.height] };
+}, true);
+window.addEventListener("pointermove", (e) => {
+  if (!align) return;
+  const dx = (e.clientX - align.x0) / align.st.width, dy = (e.clientY - align.y0) / align.st.height;
+  let [x, y, w, h] = align.r0;
+  if (align.mode === "move") { x += dx; y += dy; }
+  if (align.mode === "se") { w += dx; h += dy; }
+  if (align.mode === "nw") { x += dx; y += dy; w -= dx; h -= dy; }
+  w = Math.max(0.03, w); h = Math.max(0.03, h);
+  align.rect = [x, y, w, h].map((v) => +v.toFixed(4));
+  Object.assign(align.ov.style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
+});
+window.addEventListener("pointerup", () => {
+  if (!align) return;
+  if (align.rect) { state.calib ??= {}; (state.calib[state.platformId] ??= {})[align.fid] = fromView(align.rect, viewOf(platform())); }
+  align = null; render();
+});
+$("#board").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-align]"); if (!b) return;
+  const act = b.dataset.align;
+  if (act === "toggle") { aligning = !aligning; selected = null; }
+  if (act === "reset") { delete state.calib?.[state.platformId]; }
+  if (act === "copy") {
+    const txt = JSON.stringify({ [state.platformId]: { grid: calibOf(platform()) } });
+    try { await navigator.clipboard.writeText(txt); toast("Alignment copied — paste it to add it to the database"); } catch { prompt("Alignment:", txt); }
+    return;
+  }
+  render();
+});
 $("#board").addEventListener("pointerdown", (e) => {
   const el = e.target.closest(".pouch, .tag-pouch"); if (!el) return;
   e.preventDefault();

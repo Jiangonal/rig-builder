@@ -47,6 +47,22 @@ ITW QASM only counts when the host's note says those points are for placards or 
 insert system, loop lining, width vs pocket length, and mag count vs the pocket's published rating.
 `mountCandidates` / `mountableOnto` / `insertCandidates` rank every option for the UI.
 
+## Photos (`data/images.json`)
+Each item has a product photo **hotlinked** from the maker or retailer page it came from (`url`, plus `full` for the
+large platform photo, and `page` for credit). Photos are never copied into the repo.
+- `trim`: box around the product (fractions of the photo), measured by `scripts/trim-images.py`. `crop` is a
+  manual override, e.g. to pick one pouch out of a colour lineup.
+- `grid`: where each MOLLE field sits on a platform photo, as `{ fieldId: [x, y, w, h] }` fractions of the full photo.
+  The builder draws the PALS grid over the photo there, and pouches are drawn as their photos at true footprint scale.
+  Near-white is keyed out with an SVG filter so they sit on the rig.
+- Fields without a `grid` entry go on the photo at an estimated spot (front faces only). Use **Align grid to photo**
+  in the builder, then **Copy alignment** and paste the JSON into `images.json`.
+
+```
+node scripts/fetch-images.mjs      # find og:image for items missing a photo (keeps existing entries)
+python scripts/trim-images.py      # measure size + trim box (needs Pillow; downloads to a temp dir only)
+```
+
 ## Build, test, render
 ```
 npm run build    # validate data + write dist/db.json (warnings grouped; add --verbose for every line)

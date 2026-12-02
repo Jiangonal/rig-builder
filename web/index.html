@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Turns near-white photo backgrounds transparent so pouch photos sit on the rig photo (works on hotlinked images). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="knockout-white" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 8.7 0"/></filter></svg>
   <header class="topbar">
     <div class="brand"><span class="logo">▦</span> Rig Builder <span class="tag">beta</span></div>
     <div class="topactions">

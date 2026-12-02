@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T01:17:15.406Z",
+ "built": "2026-12-02T01:34:59.692Z",
  "taxonomy": {
   "$comment": "Controlled vocabularies. Records may only use values listed here; scripts/validate.mjs enforces it.",
   "categories": {
@@ -10516,5 +10516,1669 @@
    "brand": "Spiritus Systems",
    "as_of": "2026-11-30"
   }
- ]
+ ],
+ "images": {
+  "atg-tcr-placard-v2": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_1770-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/tcr-placard-v2",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0,
+    0.09,
+    0.9975,
+    0.89
+   ]
+  },
+  "atg-tcr-3-panel": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06534-2-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/tcr-3-panel",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0,
+    0.245,
+    1,
+    0.755
+   ]
+  },
+  "atg-tcr-2-panel": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06536-2-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/tcr-2-panel",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.0125,
+    0.1925,
+    0.9825,
+    0.7875
+   ]
+  },
+  "atg-tcr-harness": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06502-2-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/tcr-harness",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.0125,
+    0.1,
+    0.975,
+    0.88
+   ]
+  },
+  "atg-mod-belt-static": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_4453-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/mod-belt-static",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.0125,
+    0.44,
+    0.98,
+    0.54
+   ]
+  },
+  "crye-jpc-2-0": {
+   "url": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
+   "page": "https://www.cryeprecision.com/JPC-2-0",
+   "size": [
+    687,
+    687
+   ],
+   "trim": [
+    0.1375,
+    0.03,
+    0.7275,
+    0.88
+   ],
+   "full": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+  },
+  "crye-avs-harness": {
+   "url": "https://www.cryeprecision.com/site/crye/items/AVSHA1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
+   "page": "https://www.cryeprecision.com/AVS-Harness",
+   "size": [
+    687,
+    687
+   ],
+   "trim": [
+    0.1025,
+    0.0475,
+    0.795,
+    0.8525
+   ],
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSHA1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+  },
+  "crye-avs-plate-pouch-standard": {
+   "url": "https://www.cryeprecision.com/site/crye/items/AVSPS4_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
+   "page": "https://www.cryeprecision.com/AVS-Standard-Plate-Pouch-Set",
+   "size": [
+    687,
+    687
+   ],
+   "trim": [
+    0.065,
+    0.03,
+    0.8275,
+    0.8725
+   ],
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSPS4_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+  },
+  "crye-avs-plate-pouch-mbav": {
+   "url": "https://www.cryeprecision.com/site/crye/items/AVSPS3_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
+   "page": "https://www.cryeprecision.com/AVS-MBAV-Plate-Pouch-Set",
+   "size": [
+    687,
+    687
+   ],
+   "trim": [
+    0.1,
+    0.03,
+    0.8025,
+    0.88
+   ],
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSPS3_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+  },
+  "crye-avs-flap-molle": {
+   "url": "https://www.cryeprecision.com/site/crye/items/AVSDF1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
+   "page": "https://www.cryeprecision.com/AVS-Detachable-Flap-MOLLE",
+   "size": [
+    687,
+    687
+   ],
+   "trim": [
+    0.03,
+    0.065,
+    0.94,
+    0.87
+   ],
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSDF1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+  },
+  "crye-avs-flap-m4": {
+   "url": "https://www.cryeprecision.com/site/crye/items/AVSDF2_110-90-MULTICAMBLACK-01.png?resizeid=5&resizeh=687&resizew=687",
+   "page": "https://www.cryeprecision.com/AVS-Detachable-Flap-M4",
+   "size": [
+    687,
+    687
+   ],
+   "trim": [
+    0.0325,
+    0.06,
+    0.935,
+    0.88
+   ],
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSDF2_110-90-MULTICAMBLACK-01.png?resizeid=5&resizeh=1200&resizew=1200"
+  },
+  "crye-avs-flap-762": {
+   "url": "https://www.cryeprecision.com/site/crye/items/AVSDF3_140-90-MULTICAMBLACK.png?resizeid=5&resizeh=687&resizew=687",
+   "page": "https://www.cryeprecision.com/AVS-Detachable-Flap-7-62",
+   "size": [
+    687,
+    687
+   ],
+   "trim": [
+    0.035,
+    0.0675,
+    0.935,
+    0.835
+   ],
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSDF3_140-90-MULTICAMBLACK.png?resizeid=5&resizeh=1200&resizew=1200"
+  },
+  "crye-avs-detachable-chest-rig": {
+   "url": "https://www.cryeprecision.com/site/crye/items/AVSCR1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
+   "page": "https://www.cryeprecision.com/AVS-Detachable-Chest-Rig",
+   "size": [
+    687,
+    687
+   ],
+   "trim": [
+    0.1275,
+    0.0475,
+    0.7425,
+    0.8625
+   ],
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSCR1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+  },
+  "ferro-fcpc-v6-base": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13642/images/65028/ferro-FCPC-V6-Multicam-shadow-product-web__87041.1790794644.386.513.png?c=1",
+   "page": "https://skdtac.com/ferro-concepts-plate-carrier-fcpc-v6-base/",
+   "size": [
+    386,
+    386
+   ],
+   "trim": [
+    0.0625,
+    0.0315,
+    0.8516,
+    0.9086
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13642/images/65028/ferro-FCPC-V6-Multicam-shadow-product-web__87041.1790794644.1280.1280.png?c=1"
+  },
+  "ferro-fcpc-v5-base": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11027/images/58722/FER.180-7__23175.1732118241.386.513.jpg?c=1",
+   "page": "https://skdtac.com/ferro-concepts-fcpc-v5-base/",
+   "size": [
+    386,
+    386
+   ],
+   "trim": [
+    0.0392,
+    0.1377,
+    0.9241,
+    0.7247
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11027/images/58722/FER.180-7__23175.1732118241.1280.1280.jpg?c=1"
+  },
+  "ferro-slickster": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10922/images/58530/FER.121-5__53845.1611094785.386.513.jpg?c=1",
+   "page": "https://skdtac.com/ferro-concepts-the-slickster",
+   "size": [
+    386,
+    348
+   ],
+   "trim": [
+    0.0755,
+    0.0618,
+    0.8646,
+    0.8677
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10922/images/58530/FER.121-5__53845.1611094785.1280.1280.jpg?c=1"
+  },
+  "ferro-chesty-rig-wide-v2": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13282/images/62453/Screenshot_2024-03-03_134307__18450.1726257229.386.513.png?c=1",
+   "page": "https://skdtac.com/ferro-concepts-chesty-rig-wide-v2/",
+   "size": [
+    386,
+    274
+   ],
+   "trim": [
+    0.0625,
+    0.0776,
+    0.8956,
+    0.7864
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13282/images/62453/Screenshot_2024-03-03_134307__18450.1726257229.1280.1280.png?c=1"
+  },
+  "haley-d3crx": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_d3crx-1-1-00-base-2000x2000.png",
+   "page": "https://haleystrategic.com/x-chest-rig",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.0277,
+    0.2428,
+    0.9445,
+    0.5143
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_d3crx-1-1-00-base-2000x2000.png"
+  },
+  "haley-d3crm": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_d3crm-1-1-00-base-2000x2000.png",
+   "page": "https://haleystrategic.com/micro-chest-rig",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.0428,
+    0.1787,
+    0.9143,
+    0.6049
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_d3crm-1-1-00-base-2000x2000.png"
+  },
+  "haley-thorax-incog": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_tpc_ic-1-1-blk-base-2000x2000.png",
+   "page": "https://haleystrategic.com/thorax-incog-plate-carrier-black",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.19,
+    0.0881,
+    0.62,
+    0.8238
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_tpc_ic-1-1-blk-base-2000x2000.png"
+  },
+  "haley-thorax-molle-placard": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/t/p/tpc_mp-1-base-2000x2000.png",
+   "page": "https://haleystrategic.com/thorax-molle-placard",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.1258,
+    0.1447,
+    0.7445,
+    0.6238
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/t/p/tpc_mp-1-base-2000x2000.png",
+   "grid": {
+    "front": [
+     0.2,
+     0.35,
+     0.6,
+     0.355
+    ]
+   },
+   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+  },
+  "haley-mod-placard": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_d3cr_mod1-1-3-blk-base-2000x2000.png",
+   "page": "https://haleystrategic.com/mod-placard-black",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.1145,
+    0.2391,
+    0.7709,
+    0.5219
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_d3cr_mod1-1-3-blk-base-2000x2000.png",
+   "grid": {
+    "front": [
+     0.225,
+     0.44,
+     0.54,
+     0.305
+    ]
+   },
+   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+  },
+  "shaw-arc-placard-v4": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13478/images/63923/Screenshot_2025-08-05_204712__49480.1754441519.386.513.png?c=1",
+   "page": "https://skdtac.com/shaw-concepts-arc-placard-v4/",
+   "size": [
+    386,
+    398
+   ],
+   "trim": [
+    0.1299,
+    0.1784,
+    0.7713,
+    0.7763
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13478/images/63923/Screenshot_2025-08-05_204712__49480.1754441519.1280.1280.png?c=1",
+   "grid": {
+    "front": [
+     0.175,
+     0.33,
+     0.65,
+     0.33
+    ]
+   },
+   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+  },
+  "shaw-arc-chest-rig-v2": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13637/images/64839/CR_Parts_SLOK___41532.1782933109.386.513.png?c=1",
+   "page": "https://skdtac.com/shaw-concepts-arc-chest-rig-v2/",
+   "size": [
+    386,
+    386
+   ],
+   "trim": [
+    0.0522,
+    0.0444,
+    0.9267,
+    0.9216
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13637/images/64839/CR_Parts_SLOK___41532.1782933109.1280.1280.png?c=1"
+  },
+  "sord-scs-chest-rig-front": {
+   "url": "https://www.sordaustralia.com/assets/full/SAPF024.jpg?20210309030325",
+   "page": "https://www.sordaustralia.com/scs-chest-rig-front",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.085,
+    0.11,
+    0.8375,
+    0.7925
+   ]
+  },
+  "sord-scs-chest-rig-back": {
+   "url": "https://www.sordaustralia.com/assets/full/SAPF017.jpg?20210309030320",
+   "page": "https://www.sordaustralia.com/scs-chest-rig-back",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.2025,
+    0.05,
+    0.595,
+    0.875
+   ],
+   "grid": {
+    "rear": [
+     0.36,
+     0.37,
+     0.3,
+     0.49
+    ]
+   },
+   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+  },
+  "sord-chest-rig-front": {
+   "url": "https://www.sordaustralia.com/assets/full/SAPF005.jpg?20260508164301",
+   "page": "https://www.sordaustralia.com/chest-rig-front",
+   "size": [
+    1080,
+    1080
+   ],
+   "trim": [
+    0.1175,
+    0.07,
+    0.7775,
+    0.8875
+   ],
+   "grid": {
+    "front_top": [
+     0.22,
+     0.275,
+     0.56,
+     0.28
+    ],
+    "front_mid": [
+     0.135,
+     0.565,
+     0.73,
+     0.27
+    ]
+   },
+   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+  },
+  "sord-chest-rig-back": {
+   "url": "https://www.sordaustralia.com/assets/full/SAPF004.jpg?20210309030329",
+   "page": "https://www.sordaustralia.com/chest-rig-back",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.0425,
+    0.045,
+    0.905,
+    0.875
+   ],
+   "grid": {
+    "rear": [
+     0.325,
+     0.37,
+     0.37,
+     0.5
+    ]
+   },
+   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+  },
+  "sord-apc": {
+   "url": "https://www.sordaustralia.com/assets/full/SAPF143.jpg?20210309030315",
+   "page": "https://www.sordaustralia.com/adaptable-plate-carrier-apc",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.15,
+    0.085,
+    0.6875,
+    0.85
+   ],
+   "grid": {
+    "front_panel": [
+     0.205,
+     0.315,
+     0.43,
+     0.19
+    ]
+   },
+   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+  },
+  "spiritus-micro-fight-chassis-mk6": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13610/images/64703/MC__64128__94682.1775181337.386.513.jpg?c=1",
+   "page": "https://skdtac.com/spiritus-systems-micro-fight-chassis-mk6/",
+   "size": [
+    386,
+    386
+   ],
+   "trim": [
+    0.1558,
+    0.2698,
+    0.6754,
+    0.4604
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13610/images/64703/MC__64128__94682.1775181337.1280.1280.jpg?c=1"
+  },
+  "spiritus-micro-fight-chassis-mk5": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13065/images/60473/12336_source_1645759186__16650.1645810652.386.513.jpg?c=1",
+   "page": "https://skdtac.com/spiritus-systems-micro-fight-chassis-mk5/",
+   "size": [
+    386,
+    386
+   ],
+   "trim": [
+    0.1273,
+    0.2568,
+    0.7558,
+    0.4708
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13065/images/60473/12336_source_1645759186__16650.1645810652.1280.1280.jpg?c=1"
+  },
+  "spiritus-lv119-overt-rear": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11342/images/47662/SPI.141-2__58264.1698251564.386.513.jpg?c=1",
+   "page": "https://skdtac.com/spiritus-systems-overt-rear-plate-bag/",
+   "size": [
+    331,
+    431
+   ],
+   "trim": [
+    0.1496,
+    0.01,
+    0.6617,
+    0.95
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11342/images/47662/SPI.141-2__58264.1698251564.1280.1280.jpg?c=1"
+  },
+  "atg-modsaw": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06471-2-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/modsaw-pouch",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.02,
+    0.1525,
+    0.76,
+    0.8275
+   ]
+  },
+  "atg-modsaw-zip": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_6828-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/modsaw-zip",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.02,
+    0.065,
+    0.93,
+    0.915
+   ]
+  },
+  "atg-stacked-gp-zip": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_6890-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/stacked-gp-zip-pouch",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.02,
+    0.1125,
+    0.7725,
+    0.8675
+   ]
+  },
+  "atg-stacked-modgp": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06563-2-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/stacked-modgp-pouch",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.02,
+    0.0575,
+    0.7925,
+    0.9225
+   ]
+  },
+  "atg-gpc": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_1573-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/gpc-general-purpose-canteen-pouch",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.02,
+    0.0625,
+    0.9325,
+    0.9175
+   ]
+  },
+  "atg-tamp": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_5744-a408bcdf-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/tamp-tech-admin-med-pouch",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.0025,
+    0.04,
+    0.975,
+    0.94
+   ]
+  },
+  "atg-hybrid-nalgene-v2": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_3882-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/hybrid-nalgene-pouch-v2",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.02,
+    0,
+    0.825,
+    0.9825
+   ]
+  },
+  "atg-hmp-v2": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_8525-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/hmp-v2",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.02,
+    0.2175,
+    0.9025,
+    0.7625
+   ]
+  },
+  "atg-tq-pouch-v3": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_1659-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/tq-pouch-v3",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.02,
+    0.205,
+    0.865,
+    0.775
+   ]
+  },
+  "atg-m67-frag": {
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_1436-1920w.jpg",
+   "page": "https://www.arctictechnicalgear.com/product/m67-frag-pouch",
+   "size": [
+    1920,
+    1920
+   ],
+   "trim": [
+    0.02,
+    0.1975,
+    0.76,
+    0.7825
+   ]
+  },
+  "bfg-ten-speed-m4-single": {
+   "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/176/images/1470/m4-1-mc-angle-w-mag__89809.1772829424.386.513.jpg?c=1",
+   "page": "https://blueforcegear.com/ten-speed-single-m4-mag-pouch-html",
+   "size": [
+    386,
+    257
+   ],
+   "trim": [
+    0.1428,
+    0.1962,
+    0.7324,
+    0.6893
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/176/images/1470/m4-1-mc-angle-w-mag__89809.1772829424.1280.1280.jpg?c=1"
+  },
+  "bfg-ten-speed-m4-double": {
+   "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/179/images/1487/m42-mc-angle__91728.1772828139.386.513.jpg?c=1",
+   "page": "https://blueforcegear.com/ten-speed-double-m4-mag-pouch-html",
+   "size": [
+    386,
+    257
+   ],
+   "trim": [
+    0.0729,
+    0.0561,
+    0.8853,
+    0.8721
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/179/images/1487/m42-mc-angle__91728.1772828139.1280.1280.jpg?c=1"
+  },
+  "bfg-ten-speed-m4-triple": {
+   "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/163/images/1349/m43-mc-angle_2__95159.1785595610.386.513.jpg?c=1",
+   "page": "https://blueforcegear.com/ten-speed-triple-m4-mag-pouch",
+   "size": [
+    386,
+    257
+   ],
+   "trim": [
+    0.091,
+    0.134,
+    0.8231,
+    0.7437
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/163/images/1349/m43-mc-angle_2__95159.1785595610.1280.1280.jpg?c=1"
+  },
+  "bfg-ten-speed-pistol-single": {
+   "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/161/images/1338/pistol-1-mc-angle-w-mag_2__02213.1769157883.386.513.jpg?c=1",
+   "page": "https://blueforcegear.com/ten-speed-single-pistol-mag-pouch-html",
+   "size": [
+    386,
+    257
+   ],
+   "trim": [
+    0.1066,
+    0.169,
+    0.7713,
+    0.6737
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/161/images/1338/pistol-1-mc-angle-w-mag_2__02213.1769157883.1280.1280.jpg?c=1"
+  },
+  "bfg-ten-speed-dump-ultralight": {
+   "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/164/images/1369/ten-speed-ultralight-dump-pouch-in-use_2__31588.1772055541.386.513.jpg?c=1",
+   "page": "https://blueforcegear.com/ten-speed-ultralight-dump-pouch",
+   "size": [
+    386,
+    257
+   ],
+   "trim": [
+    0.3346,
+    0.0133,
+    0.3024,
+    0.9811
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/164/images/1369/ten-speed-ultralight-dump-pouch-in-use_2__31588.1772055541.1280.1280.jpg?c=1"
+  },
+  "bfg-micro-trauma-kit-now": {
+   "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/213/images/3653/HW-M-TKN-003_Frontgood__16932.1784232813.386.513.jpg?c=1",
+   "page": "https://blueforcegear.com/micro-trauma-kit",
+   "size": [
+    386,
+    258
+   ],
+   "trim": [
+    0.0185,
+    0.1683,
+    0.963,
+    0.6673
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/213/images/3653/HW-M-TKN-003_Frontgood__16932.1784232813.1280.1280.jpg?c=1"
+  },
+  "esstac-kywi-single-shorty": {
+   "url": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/112/images/376/26fc5f_1204ca94d03f47eaa9a5d98ab7406733__51019.1594345371.386.513.jpg?c=1",
+   "page": "https://esstac.com/single-5-56-shorty-kywi-pouch/",
+   "size": [
+    386,
+    432
+   ],
+   "trim": [
+    0.2729,
+    0.025,
+    0.4794,
+    0.94
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/112/images/376/26fc5f_1204ca94d03f47eaa9a5d98ab7406733__51019.1594345371.1280.1280.jpg?c=1"
+  },
+  "esstac-kywi-single-midlength": {
+   "url": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/402/images/922/IMG_0046_-_Fake_single__50623.1639424361.386.513.jpg?c=1",
+   "page": "https://esstac.com/single-5-56-midlength-kywi-pouch/",
+   "size": [
+    386,
+    472
+   ],
+   "trim": [
+    0.1307,
+    0.1,
+    0.4971,
+    0.8875
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/402/images/922/IMG_0046_-_Fake_single__50623.1639424361.1280.1280.jpg?c=1"
+  },
+  "esstac-kywi-double-shorty": {
+   "url": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/137/images/396/26fc5f_54360c7ee80c4aa49d2a291b33a32bab__81172.1594355154.386.513.jpg?c=1",
+   "page": "https://esstac.com/double-5-56-shorty-kywi-pouch/",
+   "size": [
+    386,
+    400
+   ],
+   "trim": [
+    0.1144,
+    0.0225,
+    0.7609,
+    0.955
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/137/images/396/26fc5f_54360c7ee80c4aa49d2a291b33a32bab__81172.1594355154.1280.1280.jpg?c=1"
+  },
+  "esstac-pistol-kywi-single": {
+   "url": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/119/images/382/26fc5f_e80bfb6b2c75419e92e1f24768ff9eb9__98633.1594349900.386.513.jpg?c=1",
+   "page": "https://esstac.com/single-pistol-kywi/",
+   "size": [
+    386,
+    379
+   ],
+   "trim": [
+    0.319,
+    0.0507,
+    0.3594,
+    0.9171
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/119/images/382/26fc5f_e80bfb6b2c75419e92e1f24768ff9eb9__98633.1594349900.1280.1280.jpg?c=1"
+  },
+  "esstac-pistol-kywi-double": {
+   "url": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/116/images/379/26fc5f_0ab709205ddd4cda9892ca81f78ca551__17151.1594349249.386.513.jpg?c=1",
+   "page": "https://esstac.com/double-pistol-kywi-pouch/",
+   "size": [
+    386,
+    396
+   ],
+   "trim": [
+    0.1843,
+    0.0153,
+    0.5899,
+    0.972
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/116/images/379/26fc5f_0ab709205ddd4cda9892ca81f78ca551__17151.1594349249.1280.1280.jpg?c=1"
+  },
+  "esstac-pistol-kywi-double-gap": {
+   "url": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/115/images/378/26fc5f_d3c125cf6f8a49c1a420e1eae4cbe78emv2__40699.1594348996.386.513.jpg?c=1",
+   "page": "https://esstac.com/double-pistol-gap-kywi-pouch/",
+   "size": [
+    386,
+    324
+   ],
+   "trim": [
+    0.2594,
+    0.0548,
+    0.4837,
+    0.8441
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/115/images/378/26fc5f_d3c125cf6f8a49c1a420e1eae4cbe78emv2__40699.1594348996.1280.1280.jpg?c=1"
+  },
+  "ferro-roll-1-trauma": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/12938/images/59352/Roll_1_pouch__99326.1612742126.386.513.png?c=1",
+   "page": "https://skdtac.com/ferro-concepts-roll-1-trauma-pouch/",
+   "size": [
+    386,
+    386
+   ],
+   "trim": [
+    0,
+    0.319,
+    1,
+    0.3594
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/12938/images/59352/Roll_1_pouch__99326.1612742126.1280.1280.png?c=1"
+  },
+  "haley-baseline-556": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_pouch_bl_556_mp2-1-1-00-base-2000x2000.png",
+   "page": "https://haleystrategic.com/baseline-556-mag-pouch",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.0164,
+    0.2504,
+    0.9672,
+    0.4691
+   ],
+   "crop": [
+    0.0164,
+    0.2504,
+    0.2418,
+    0.4691
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_pouch_bl_556_mp2-1-1-00-base-2000x2000.png"
+  },
+  "haley-single-rifle-mag": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_rm_mp2-2-1-base-2000x2000.png",
+   "page": "https://haleystrategic.com/single-rifle-mag-pouch",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.2919,
+    0.107,
+    0.4162,
+    0.8238
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_rm_mp2-2-1-base-2000x2000.png"
+  },
+  "haley-single-pistol-mag-v2": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_pm-2-1-base-2000x2000.png",
+   "page": "https://haleystrategic.com/single-pistol-mag-pouch-v2",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.0617,
+    0.0617,
+    0.8917,
+    0.8766
+   ],
+   "crop": [
+    0.0617,
+    0.4123,
+    0.1605,
+    0.526
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_pm-2-1-base-2000x2000.png"
+  },
+  "haley-gp-flap-small": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_gpflap-1-sm-ws01-2000x2000_1.png",
+   "page": "https://haleystrategic.com/gp-flap-pouch-small",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.0843,
+    0.0428,
+    0.8125,
+    0.9143
+   ],
+   "crop": [
+    0.0843,
+    0.0428,
+    0.2762,
+    0.4572
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_gpflap-1-sm-ws01-2000x2000_1.png"
+  },
+  "haley-padded-prc": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_prcp_padded-1-1-base-2000x2000.png",
+   "page": "https://haleystrategic.com/padded-prc-pouch-portable-radio-comm",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.3862,
+    0.0957,
+    0.3974,
+    0.7747
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_prcp_padded-1-1-base-2000x2000.png"
+  },
+  "haley-multi-mission-hanger": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_hang_multi-1-1-00-base-2000x2000.png",
+   "page": "https://haleystrategic.com/multi-mission-hanger",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.1749,
+    0.1108,
+    0.6766,
+    0.7785
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_hang_multi-1-1-00-base-2000x2000.png"
+  },
+  "haley-double-rifle-mag-wedge": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/w/e/wedge_mag-2-2-blk-base-2000x2000.png",
+   "page": "https://haleystrategic.com/double-rifle-mag-wedge",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.2277,
+    0.0843,
+    0.5596,
+    0.7898
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/w/e/wedge_mag-2-2-blk-base-2000x2000.png"
+  },
+  "haley-tq-shear-hanger-v2": {
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_med_hang_tqs-2-1-00-ws01-2000x2000.png",
+   "page": "https://haleystrategic.com/tourniquet-and-trauma-shear-hanger-v2",
+   "size": [
+    265,
+    265
+   ],
+   "trim": [
+    0.1787,
+    0.2579,
+    0.6879,
+    0.4804
+   ],
+   "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_med_hang_tqs-2-1-00-ws01-2000x2000.png"
+  },
+  "hsgi-taco-single-rifle-molle": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/12530/images/47769/HSG.227-2__23886.1602711636.386.513.jpg?c=1",
+   "page": "https://skdtac.com/hsgi-taco-modular-single-rifle-magazine-pouch-molle/",
+   "size": [
+    382,
+    509
+   ],
+   "trim": [
+    0,
+    0.035,
+    1,
+    0.93
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/12530/images/47769/HSG.227-2__23886.1602711636.1280.1280.jpg?c=1"
+  },
+  "hsgi-x2r-taco-molle": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10755/images/57013/HSG.314-2__33130.1602711773.386.513.jpg?c=1",
+   "page": "https://skdtac.com/hsgi-x2r-taco-double-rifle-magazine-pouch-molle/",
+   "size": [
+    319,
+    513
+   ],
+   "trim": [
+    0.0382,
+    0.025,
+    0.9116,
+    0.945
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10755/images/57013/HSG.314-2__33130.1602711773.1280.1280.jpg?c=1"
+  },
+  "hsgi-gen2-x2rp-taco-molle": {
+   "url": "http://www.highspeedgear.com/cdn/shop/files/242RP0OD_e570dea6-852c-4987-b944-6022b123b660.png?crop=center&height=1200&v=1756157789&width=1200",
+   "page": "https://www.highspeedgear.com/products/gen2-x2rp-rifle-taco",
+   "size": [
+    796,
+    1200
+   ],
+   "trim": [
+    0.356,
+    0.0775,
+    0.5181,
+    0.73
+   ]
+  },
+  "hsgi-double-decker-taco-molle": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11643/images/54361/HSG.312-2__90543.1602711734.386.513.jpg?c=1",
+   "page": "https://skdtac.com/hsgi-double-decker-taco",
+   "size": [
+    303,
+    513
+   ],
+   "trim": [
+    0.0197,
+    0.0325,
+    0.931,
+    0.9425
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11643/images/54361/HSG.312-2__90543.1602711734.1280.1280.jpg?c=1"
+  },
+  "hsgi-pistol-taco-single-molle": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/12387/images/48918/HSG.313-2__23009.1602711653.386.513.jpg?c=1",
+   "page": "https://skdtac.com/hsgi-pistol-taco-single-universal-pistol-mag-pouch-molle/",
+   "size": [
+    382,
+    458
+   ],
+   "trim": [
+    0,
+    0.06,
+    1,
+    0.9325
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/12387/images/48918/HSG.313-2__23009.1602711653.1280.1280.jpg?c=1"
+  },
+  "hsgi-gen2-rifle-taco": {
+   "url": "https://www.opticsplanet.com/i/400-400-ffffff/opplanet-high-speed-gear-gen-2-rifle-taco-24ta00bk-main.jpg",
+   "page": "https://www.opticsplanet.com/high-speed-gear-gen-2-rifle-taco.html",
+   "size": [
+    200,
+    200
+   ],
+   "trim": [
+    0.28,
+    0,
+    0.44,
+    1
+   ]
+  },
+  "hsgi-gen2-x2r-taco": {
+   "url": "https://www.opticsplanet.com/i/400-400-ffffff/opplanet-high-speed-gear-gen-2-x2r-taco-242r00od-main.jpg",
+   "page": "https://www.opticsplanet.com/high-speed-gear-gen-2-x2r-taco.html",
+   "size": [
+    200,
+    200
+   ],
+   "trim": [
+    0.28,
+    0,
+    0.49,
+    0.995
+   ]
+  },
+  "hsgi-gen2-pistol-taco": {
+   "url": "https://www.opticsplanet.com/i/400-400-ffffff/opplanet-high-speed-gear-gen-2-pistol-taco-24pt00od-main.jpg",
+   "page": "https://www.opticsplanet.com/high-speed-gear-gen-2-pistol-taco.html",
+   "size": [
+    200,
+    200
+   ],
+   "trim": [
+    0.3,
+    0,
+    0.43,
+    1
+   ]
+  },
+  "hsgi-double-pistol-taco-molle": {
+   "url": "https://www.opticsplanet.com/i/400-400-ffffff/opplanet-high-speed-gear-hsgi-double-pistol-pouch-taco-molle-wolf-gray-11pt02wg-main.jpg",
+   "page": "https://www.opticsplanet.com/high-speed-gear-double-pistol-taco-molle-mag-pouch.html",
+   "size": [
+    200,
+    200
+   ],
+   "trim": [
+    0.255,
+    0,
+    0.495,
+    1
+   ]
+  },
+  "sord-da-30rd-short": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAM132.jpg?20250615211241",
+   "page": "https://www.sordaustralia.com/d-a-30rd-short",
+   "size": [
+    1080,
+    1080
+   ],
+   "trim": [
+    0.0375,
+    0.0125,
+    0.9225,
+    0.9725
+   ],
+   "crop": [
+    0.0375,
+    0.0125,
+    0.4612,
+    0.9725
+   ]
+  },
+  "sord-da-30rd-shingle-m4": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAM011.jpg?20260512110715",
+   "page": "https://www.sordaustralia.com/d-a-30rd-shingle-m4",
+   "size": [
+    1080,
+    1080
+   ],
+   "trim": [
+    0.14,
+    0.0425,
+    0.6775,
+    0.9225
+   ],
+   "crop": [
+    0.14,
+    0.0425,
+    0.4065,
+    0.9225
+   ]
+  },
+  "sord-da-carbine-stack": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAM066.jpg?20210309030320",
+   "page": "https://www.sordaustralia.com/d-a-carbine-stack",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.0775,
+    0.155,
+    0.82,
+    0.6875
+   ],
+   "crop": [
+    0.0775,
+    0.155,
+    0.533,
+    0.6875
+   ]
+  },
+  "sord-hk417-triple-shingle": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAM078.jpg?20210309030320",
+   "page": "https://www.sordaustralia.com/hk417-triple-shingle",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.0525,
+    0.2625,
+    0.8525,
+    0.485
+   ],
+   "crop": [
+    0.0525,
+    0.2625,
+    0.682,
+    0.485
+   ]
+  },
+  "sord-60rd-f88": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAM008.jpg?20240415155739",
+   "page": "https://www.sordaustralia.com/60rd-f88",
+   "size": [
+    1000,
+    1000
+   ],
+   "trim": [
+    0.2425,
+    0,
+    0.525,
+    1
+   ]
+  },
+  "sord-da-pistol-mag": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAM003.jpg?20210309030320",
+   "page": "https://www.sordaustralia.com/d-a-pistol-mag~755",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.22,
+    0.16,
+    0.5625,
+    0.68
+   ],
+   "crop": [
+    0.22,
+    0.16,
+    0.2812,
+    0.68
+   ]
+  },
+  "sord-commander-panel-large": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC019.jpg?20240415100704",
+   "page": "https://www.sordaustralia.com/commander-panel-large",
+   "size": [
+    1000,
+    1000
+   ],
+   "trim": [
+    0,
+    0.1875,
+    0.9925,
+    0.625
+   ]
+  },
+  "sord-admin-panel": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC016.jpg?20210309030325",
+   "page": "https://www.sordaustralia.com/admin-panel",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.0325,
+    0.285,
+    0.9325,
+    0.44
+   ],
+   "crop": [
+    0.0325,
+    0.285,
+    0.6061,
+    0.44
+   ]
+  },
+  "sord-utility-large": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC034.jpg?20210309030320",
+   "page": "https://www.sordaustralia.com/utility-large",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.0975,
+    0.185,
+    0.8075,
+    0.6675
+   ],
+   "crop": [
+    0.0975,
+    0.185,
+    0.4441,
+    0.6675
+   ]
+  },
+  "sord-ifak-small": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC100.jpg?20240507141613",
+   "page": "https://www.sordaustralia.com/ifak-small",
+   "size": [
+    1000,
+    1000
+   ],
+   "trim": [
+    0.26,
+    0.0025,
+    0.5125,
+    0.995
+   ]
+  },
+  "sord-prc152-radio": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC069.jpg?20210309030329",
+   "page": "https://www.sordaustralia.com/prc-152-light-assault-radio-pouch",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.16,
+    0.0175,
+    0.77,
+    0.9775
+   ],
+   "crop": [
+    0.16,
+    0.0175,
+    0.385,
+    0.9775
+   ]
+  },
+  "sord-folding-knife": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC042.jpg?20210309030325",
+   "page": "https://www.sordaustralia.com/folding-knife-pouch",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.25,
+    0.14,
+    0.5,
+    0.72
+   ],
+   "crop": [
+    0.25,
+    0.14,
+    0.25,
+    0.72
+   ]
+  },
+  "sord-40mm-x2-horizontal": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAM019.jpg?20210309030329",
+   "page": "https://www.sordaustralia.com/40mm-x2-horizontal",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.1125,
+    0.245,
+    0.7825,
+    0.5525
+   ],
+   "crop": [
+    0.1125,
+    0.245,
+    0.4695,
+    0.5525
+   ]
+  },
+  "sord-tourniquet-cover": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC086.jpg?20210309030320",
+   "page": "https://www.sordaustralia.com/tourniquet-cover",
+   "size": [
+    800,
+    800
+   ],
+   "trim": [
+    0.1725,
+    0.1,
+    0.625,
+    0.8
+   ],
+   "crop": [
+    0.1725,
+    0.1,
+    0.4062,
+    0.8
+   ]
+  },
+  "sord-ted-dump": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC101.jpg?20240415160237",
+   "page": "https://www.sordaustralia.com/tactical-exploitation-dump",
+   "size": [
+    1000,
+    1000
+   ],
+   "trim": [
+    0.035,
+    0.2625,
+    0.95,
+    0.5675
+   ]
+  },
+  "sord-on-the-man-full": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC059.jpg?20240415161048",
+   "page": "https://www.sordaustralia.com/on-the-man-full",
+   "size": [
+    1000,
+    1000
+   ],
+   "trim": [
+    0.115,
+    0.245,
+    0.82,
+    0.6
+   ]
+  },
+  "sord-drop-gas-bag": {
+   "url": "https://www.sordaustralia.com/assets/full/SAAC057.webp?20261117113253",
+   "page": "https://www.sordaustralia.com/drop-gas-bag",
+   "size": [
+    474,
+    474
+   ],
+   "trim": [
+    0.0225,
+    0.11,
+    0.9625,
+    0.75
+   ],
+   "crop": [
+    0.0225,
+    0.11,
+    0.5294,
+    0.75
+   ]
+  },
+  "spiritus-jsta": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/413/images/5227/DSC02924__05809.1753817865.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/jsta-pouch/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.2675,
+    0.16,
+    0.4675,
+    0.68
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/413/images/5227/DSC02924__05809.1753817865.1280.1280.jpg?c=2"
+  },
+  "spiritus-small-gp": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/340/images/5232/SSP_626__30029.1715959176.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/small-gp-pouch/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.23,
+    0.315,
+    0.5025,
+    0.37
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/340/images/5232/SSP_626__30029.1715959176.1280.1280.jpg?c=2"
+  },
+  "spiritus-medium-gp-mk3": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/301/images/5259/SSP_943__43528.1718292468.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/medium-gp-pouch-mk3/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.1675,
+    0.2575,
+    0.745,
+    0.485
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/301/images/5259/SSP_943__43528.1718292468.1280.1280.jpg?c=2"
+  },
+  "spiritus-spud": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/497/images/5789/spud_1_1__44445.1755617962.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/spud-pouch/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.2875,
+    0.15,
+    0.4175,
+    0.73
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/497/images/5789/spud_1_1__44445.1755617962.1280.1280.jpg?c=2"
+  },
+  "spiritus-tko": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/499/images/4882/MicrosoftTeams-image_164__42139.1677180589.1280.1280__62102.1677180922.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/tko-pouch-all-colors/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.3675,
+    0.135,
+    0.27,
+    0.7325
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/499/images/4882/MicrosoftTeams-image_164__42139.1677180589.1280.1280__62102.1677180922.1280.1280.jpg?c=2"
+  },
+  "spiritus-emp": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/617/images/5667/mc_emp_front_2__66352.1747928865.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/elastic-magazine-pouch-emp/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.2625,
+    0.12,
+    0.475,
+    0.76
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/617/images/5667/mc_emp_front_2__66352.1747928865.1280.1280.jpg?c=2"
+  },
+  "spiritus-temp": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/616/images/5661/MC_front_11__67519.1747857240.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/triple-elastic-magazine-pouch-temp/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.095,
+    0.2625,
+    0.81,
+    0.475
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/616/images/5661/MC_front_11__67519.1747857240.1280.1280.jpg?c=2"
+  },
+  "spiritus-esc-single": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/675/images/6252/Multicam__45529.1779817269.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/esc-single-pouch/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.295,
+    0.21,
+    0.415,
+    0.615
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/675/images/6252/Multicam__45529.1779817269.1280.1280.jpg?c=2"
+  },
+  "spiritus-elastic-pistol-mag": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/522/images/5003/MicrosoftTeams-image_867__91797.1695322922.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/elastic-pistol-magazine-pouch/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.4125,
+    0.2725,
+    0.205,
+    0.455
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/522/images/5003/MicrosoftTeams-image_867__91797.1695322922.1280.1280.jpg?c=2"
+  },
+  "spiritus-sack-mk3": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11107/images/54012/SPI.110-2__21370.1602711729.386.513.jpg?c=1",
+   "page": "https://skdtac.com/spiritus-systems-sub-abdominal-carrying-kit-sack/",
+   "size": [
+    386,
+    257
+   ],
+   "trim": [
+    0.2672,
+    0.0795,
+    0.4941,
+    0.9149
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11107/images/54012/SPI.110-2__21370.1602711729.1280.1280.jpg?c=1"
+  },
+  "shaw-ram-elastic-inserts": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13223/images/61980/Screenshot_2023-10-05_120105__85409.1696525508.386.513.png?c=1",
+   "page": "https://skdtac.com/shaw-concepts-ram-elastic-inserts/",
+   "size": [
+    386,
+    319
+   ],
+   "trim": [
+    0.1791,
+    0.1593,
+    0.6858,
+    0.8407
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13223/images/61980/Screenshot_2023-10-05_120105__85409.1696525508.1280.1280.png?c=1"
+  },
+  "shaw-spctr-insert": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13479/images/64228/Screenshot_2025-11-05_115129__25989.1762361565.386.513.png?c=1",
+   "page": "https://skdtac.com/shaw-concepts-spctr-insert/",
+   "size": [
+    386,
+    241
+   ],
+   "trim": [
+    0.0729,
+    0.156,
+    0.8542,
+    0.7378
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13479/images/64228/Screenshot_2025-11-05_115129__25989.1762361565.1280.1280.png?c=1"
+  },
+  "shaw-omnisert": {
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13331/images/62762/Screenshot_2024-07-07_164036__27209.1720384957.386.513.png?c=1",
+   "page": "https://skdtac.com/shaw-concepts-omnisert/",
+   "size": [
+    386,
+    340
+   ],
+   "trim": [
+    0.1377,
+    0.2224,
+    0.6832,
+    0.5906
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13331/images/62762/Screenshot_2024-07-07_164036__27209.1720384957.1280.1280.png?c=1"
+  },
+  "spiritus-mag-inserts": {
+   "url": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/117/images/6415/3_56__70108.1789395295.500.750.jpg?c=2",
+   "page": "https://www.spiritussystems.com/rifle-magazine-insert/",
+   "size": [
+    500,
+    500
+   ],
+   "trim": [
+    0.1575,
+    0.21,
+    0.6475,
+    0.5425
+   ],
+   "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/117/images/6415/3_56__70108.1789395295.1280.1280.jpg?c=2"
+  }
+ }
 }
