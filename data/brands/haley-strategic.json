@@ -72,6 +72,12 @@
       "type": "retailer",
       "url": "https://www.evike.com/products/105681/Haley-Strategic-MOLLE-Placard-for-Thorax-Plate-Carriers-Color-Multicam-Large/",
       "note": "Medium and Large listings both give 6 columns x 3 rows (straps) of 1in MOLLE"
+    },
+    {
+      "id": "photo_haley-thorax-incog",
+      "type": "measured",
+      "url": "https://haleystrategic.com/thorax-incog-plate-carrier-black",
+      "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
     }
   ],
   "$pouch_note": "HSP lists 'Mounting Platform: N Columns with M Rows of 1\" (or 1/2\") MOLLE'. Dimension labels are (L)(H)(W) but not used consistently - each record notes how they were read.",
@@ -635,6 +641,30 @@
       "unknowns": [
         "Carrier weight",
         "Carrier sizing chart (image only)"
+      ],
+      "loop_fields": [
+        {
+          "id": "chest",
+          "face": "front",
+          "width_in": null,
+          "height_in": null,
+          "src": [
+            "photo_haley-thorax-incog"
+          ],
+          "confidence": "derived",
+          "note": "Chest loop panel (size not published)"
+        },
+        {
+          "id": "front_flap",
+          "face": "front",
+          "width_in": null,
+          "height_in": null,
+          "src": [
+            "photo_haley-thorax-incog"
+          ],
+          "confidence": "derived",
+          "note": "Lower front loop for placards / flaps (size not published)"
+        }
       ]
     },
     {

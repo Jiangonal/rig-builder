@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T02:21:56.883Z",
+ "built": "2026-12-02T03:23:04.815Z",
  "taxonomy": {
   "$comment": "Controlled vocabularies. Records may only use values listed here; scripts/validate.mjs enforces it.",
   "categories": {
@@ -430,6 +430,12 @@
     "id": "ssd_modsawz",
     "type": "review",
     "url": "https://soldiersystems.net/2025/07/24/arctic-technical-gear-modsaw-zip-pouch/"
+   },
+   {
+    "id": "photo_atg-mod-belt-static",
+    "type": "measured",
+    "url": "https://www.arctictechnicalgear.com/product/mod-belt-static",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
    }
   ],
   "Blue Force Gear": [
@@ -504,6 +510,30 @@
     "id": "crye_avs_cr",
     "type": "manufacturer",
     "url": "https://www.cryeprecision.com/AVS-Detachable-Chest-Rig"
+   },
+   {
+    "id": "photo_crye-avs-flap-molle",
+    "type": "measured",
+    "url": "https://www.cryeprecision.com/AVS-Detachable-Flap-MOLLE",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "photo_crye-jpc-2-0",
+    "type": "measured",
+    "url": "https://www.cryeprecision.com/JPC-2-0",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "photo_crye-avs-plate-pouch-standard",
+    "type": "measured",
+    "url": "https://www.cryeprecision.com/AVS-Standard-Plate-Pouch-Set",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "photo_crye-avs-plate-pouch-mbav",
+    "type": "measured",
+    "url": "https://www.cryeprecision.com/AVS-MBAV-Plate-Pouch-Set",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
    }
   ],
   "Esstac": [
@@ -604,6 +634,30 @@
     "id": "srs_carriers",
     "type": "search_snippet",
     "url": "https://srstactical.ca/brands/ferro-concepts/carriers.html"
+   },
+   {
+    "id": "photo_ferro-fcpc-v5-base",
+    "type": "measured",
+    "url": "https://skdtac.com/ferro-concepts-fcpc-v5-base/",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "photo_ferro-chesty-rig-wide-v2",
+    "type": "measured",
+    "url": "https://skdtac.com/ferro-concepts-chesty-rig-wide-v2/",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "photo_ferro-fcpc-v6-base",
+    "type": "measured",
+    "url": "https://skdtac.com/ferro-concepts-plate-carrier-fcpc-v6-base/",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "photo_ferro-slickster",
+    "type": "measured",
+    "url": "https://skdtac.com/ferro-concepts-the-slickster",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
    }
   ],
   "Haley Strategic Partners": [
@@ -677,6 +731,12 @@
     "type": "retailer",
     "url": "https://www.evike.com/products/105681/Haley-Strategic-MOLLE-Placard-for-Thorax-Plate-Carriers-Color-Multicam-Large/",
     "note": "Medium and Large listings both give 6 columns x 3 rows (straps) of 1in MOLLE"
+   },
+   {
+    "id": "photo_haley-thorax-incog",
+    "type": "measured",
+    "url": "https://haleystrategic.com/thorax-incog-plate-carrier-black",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
    }
   ],
   "High Speed Gear (HSGI)": [
@@ -930,6 +990,12 @@
     "type": "measured",
     "url": "https://www.sordaustralia.com/scs-chest-rig-back",
     "note": "Counted from the maker's product photo, 2026-12-01"
+   },
+   {
+    "id": "photo_sord-scs-chest-rig-front",
+    "type": "measured",
+    "url": "https://www.sordaustralia.com/scs-chest-rig-front",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
    }
   ],
   "Spiritus Systems": [
@@ -1032,6 +1098,18 @@
     "id": "skd_ram",
     "type": "retailer",
     "url": "https://skdtac.com/shaw-concepts-ram-elastic-inserts/"
+   },
+   {
+    "id": "photo_spiritus-micro-fight-chassis-mk6",
+    "type": "measured",
+    "url": "https://skdtac.com/spiritus-systems-micro-fight-chassis-mk6/",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "photo_spiritus-micro-fight-chassis-mk5",
+    "type": "measured",
+    "url": "https://skdtac.com/spiritus-systems-micro-fight-chassis-mk5/",
+    "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
    }
   ]
  },
@@ -1606,15 +1684,16 @@
      "webbing": "laser_cut",
      "columns": null,
      "columns_by_size": true,
-     "rows": null,
+     "rows": 2,
      "below": {
       "type": "open"
      },
      "src": [
-      "a_belt"
+      "a_belt",
+      "photo_atg-mod-belt-static"
      ],
      "confidence": "confirmed",
-     "note": "S18 / M20 / L22 / XL24 columns; 2in tall belt - rows not stated"
+     "note": "S18 / M20 / L22 / XL24 columns; 2in tall belt - rows not stated Rows: 2 (2in belt). Photo shows about 20 columns (Medium)."
     }
    ],
    "compatible": [],
@@ -1730,6 +1809,21 @@
       "crye_jpc"
      ],
      "note": "Skeletal cummerbund, pouches mount inside and out"
+    },
+    {
+     "id": "front_upper",
+     "face": "front_top",
+     "webbing": "sewn_pals",
+     "columns": 4,
+     "rows": 3,
+     "below": {
+      "type": "unknown"
+     },
+     "src": [
+      "photo_crye-jpc-2-0"
+     ],
+     "confidence": "derived",
+     "note": "Loop-faced MOLLE on the upper front: 4 columns x 3 rows"
     }
    ],
    "compatible": [
@@ -1775,6 +1869,19 @@
     "Exact weight",
     "Front loop panel size",
     "Front/rear MOLLE grid"
+   ],
+   "loop_fields": [
+    {
+     "id": "front_flap",
+     "face": "front",
+     "width_in": 12.3,
+     "height_in": 9.5,
+     "src": [
+      "photo_crye-jpc-2-0"
+     ],
+     "confidence": "derived",
+     "note": "Front loop panel for AVS detachable flaps (size scaled from the PALS columns in the same photo)"
+    }
    ],
    "brand": "Crye Precision",
    "as_of": "2026-11-30"
@@ -1911,7 +2018,23 @@
     }
    ],
    "storage": [],
-   "molle_fields": [],
+   "molle_fields": [
+    {
+     "id": "front_upper",
+     "face": "front_top",
+     "webbing": "sewn_pals",
+     "columns": 4,
+     "rows": 3,
+     "below": {
+      "type": "unknown"
+     },
+     "src": [
+      "photo_crye-avs-plate-pouch-standard"
+     ],
+     "confidence": "derived",
+     "note": "Loop-faced MOLLE on the upper front: 4 columns x 3 rows"
+    }
+   ],
    "compatible": [
     {
      "ref": "crye-avs-harness",
@@ -1955,6 +2078,19 @@
     "Plate dims per size",
     "Weight",
     "MOLLE grid"
+   ],
+   "loop_fields": [
+    {
+     "id": "front_flap",
+     "face": "front",
+     "width_in": 9.9,
+     "height_in": 7.4,
+     "src": [
+      "photo_crye-avs-plate-pouch-standard"
+     ],
+     "confidence": "derived",
+     "note": "Front loop panel for AVS detachable flaps (size scaled from the PALS columns in the same photo)"
+    }
    ],
    "brand": "Crye Precision",
    "as_of": "2026-11-30"
@@ -2005,7 +2141,23 @@
     }
    ],
    "storage": [],
-   "molle_fields": [],
+   "molle_fields": [
+    {
+     "id": "front_upper",
+     "face": "front_top",
+     "webbing": "sewn_pals",
+     "columns": 4,
+     "rows": 3,
+     "below": {
+      "type": "unknown"
+     },
+     "src": [
+      "photo_crye-avs-plate-pouch-mbav"
+     ],
+     "confidence": "derived",
+     "note": "Loop-faced MOLLE on the upper front: 4 columns x 3 rows"
+    }
+   ],
    "compatible": [
     {
      "ref": "crye-avs-harness",
@@ -2041,6 +2193,19 @@
    "unknowns": [
     "Plate dims per size",
     "Weight"
+   ],
+   "loop_fields": [
+    {
+     "id": "front_flap",
+     "face": "front",
+     "width_in": 9.9,
+     "height_in": 6.4,
+     "src": [
+      "photo_crye-avs-plate-pouch-mbav"
+     ],
+     "confidence": "derived",
+     "note": "Front loop panel for AVS detachable flaps (size scaled from the PALS columns in the same photo)"
+    }
    ],
    "brand": "Crye Precision",
    "as_of": "2026-11-30"
@@ -2079,16 +2244,17 @@
     {
      "id": "front",
      "face": "front",
-     "webbing": "unspecified",
-     "columns": null,
-     "rows": 3,
+     "webbing": "sewn_pals",
+     "columns": 6,
+     "rows": 5,
      "below": {
-      "type": "open"
+      "type": "unknown"
      },
      "src": [
-      "crye_df_molle"
+      "photo_crye-avs-flap-molle"
      ],
-     "confidence": "confirmed"
+     "confidence": "derived",
+     "note": "Crye: 3 rows (straps). Photo: 6 columns; 3 straps with 1in gaps = 5 one-inch rows"
     }
    ],
    "compatible": [
@@ -2579,6 +2745,30 @@
     "Buckle sizes",
     "Cummerbund (sold separately)"
    ],
+   "loop_fields": [
+    {
+     "id": "chest",
+     "face": "front",
+     "width_in": null,
+     "height_in": null,
+     "src": [
+      "photo_ferro-fcpc-v6-base"
+     ],
+     "confidence": "derived",
+     "note": "Chest loop panel (size not published)"
+    },
+    {
+     "id": "front_flap",
+     "face": "front",
+     "width_in": null,
+     "height_in": null,
+     "src": [
+      "photo_ferro-fcpc-v6-base"
+     ],
+     "confidence": "derived",
+     "note": "Lower front loop for ADAPT / industry flaps (size not published)"
+    }
+   ],
    "brand": "Ferro Concepts",
    "as_of": "2026-11-30"
   },
@@ -2677,21 +2867,31 @@
      "id": "front",
      "face": "front",
      "webbing": "laser_cut",
-     "columns": null,
-     "rows": null,
+     "columns": 4,
+     "rows": 3,
      "src": [
-      "skd_v5"
-     ]
+      "photo_ferro-fcpc-v5-base"
+     ],
+     "below": {
+      "type": "unknown"
+     },
+     "confidence": "derived",
+     "note": "Loop-faced laser-cut chest panel: 4 columns x 3 slit rows"
     },
     {
      "id": "rear",
      "face": "rear",
      "webbing": "laser_cut",
-     "columns": null,
-     "rows": null,
+     "columns": 6,
+     "rows": 11,
      "src": [
-      "skd_v5"
-     ]
+      "photo_ferro-fcpc-v5-base"
+     ],
+     "below": {
+      "type": "unknown"
+     },
+     "confidence": "derived",
+     "note": "Back panel: 6 columns x 11 slit rows"
     },
     {
      "id": "admin",
@@ -2774,6 +2974,19 @@
     "MOLLE counts",
     "Mini Cobra size",
     "Loop field size"
+   ],
+   "loop_fields": [
+    {
+     "id": "front_flap",
+     "face": "front",
+     "width_in": 10.3,
+     "height_in": 5.7,
+     "src": [
+      "photo_ferro-fcpc-v5-base"
+     ],
+     "confidence": "derived",
+     "note": "Lower front loop for ADAPT / industry flaps (size scaled from the PALS columns in the same photo)"
+    }
    ],
    "brand": "Ferro Concepts",
    "as_of": "2026-11-30"
@@ -2928,6 +3141,30 @@
     "Slot counts",
     "QASM buckle size"
    ],
+   "loop_fields": [
+    {
+     "id": "chest",
+     "face": "front",
+     "width_in": null,
+     "height_in": null,
+     "src": [
+      "photo_ferro-slickster"
+     ],
+     "confidence": "derived",
+     "note": "Chest loop panel (size not published)"
+    },
+    {
+     "id": "cummerbund_front",
+     "face": "front",
+     "width_in": null,
+     "height_in": null,
+     "src": [
+      "photo_ferro-slickster"
+     ],
+     "confidence": "derived",
+     "note": "Cummerbund front loop (flap / placard area) (size not published)"
+    }
+   ],
    "brand": "Ferro Concepts",
    "as_of": "2026-11-30"
   },
@@ -2976,17 +3213,34 @@
    "storage": [],
    "molle_fields": [
     {
-     "id": "sides",
-     "face": "sides",
-     "webbing": "unspecified",
+     "id": "sides_left",
+     "face": "left_side",
+     "webbing": "laser_cut",
      "columns": 3,
-     "rows": null,
+     "rows": 4,
+     "below": {
+      "type": "unknown"
+     },
      "src": [
-      "skd_chesty",
-      "rdsc_chesty"
+      "photo_ferro-chesty-rig-wide-v2"
      ],
-     "confidence": "confirmed",
-     "note": "Ferro copy on two retailers: 'adding a third column of MOLLE, making them ideal for our 6x5 or 12x5 General Purpose Pockets'. Rigid side panels. Rows not published"
+     "confidence": "derived",
+     "note": "Laser-cut wing: 3 large-window columns; 4 one-inch rows from the wing height (Ferro publishes 3 columns)"
+    },
+    {
+     "id": "sides_right",
+     "face": "right_side",
+     "webbing": "laser_cut",
+     "columns": 3,
+     "rows": 4,
+     "below": {
+      "type": "unknown"
+     },
+     "src": [
+      "photo_ferro-chesty-rig-wide-v2"
+     ],
+     "confidence": "derived",
+     "note": "Laser-cut wing: 3 large-window columns; 4 one-inch rows from the wing height (Ferro publishes 3 columns)"
     }
    ],
    "compatible": [],
@@ -3019,6 +3273,19 @@
     "Dimensions",
     "Front attachment buckle type for flaps",
     "MOLLE rows"
+   ],
+   "loop_fields": [
+    {
+     "id": "center",
+     "face": "front",
+     "width_in": 8.6,
+     "height_in": 5.4,
+     "src": [
+      "photo_ferro-chesty-rig-wide-v2"
+     ],
+     "confidence": "derived",
+     "note": "Centre loop panel (ADAPT flaps) (size scaled from the PALS columns in the same photo)"
+    }
    ],
    "brand": "Ferro Concepts",
    "as_of": "2026-11-30"
@@ -3585,6 +3852,30 @@
    "unknowns": [
     "Carrier weight",
     "Carrier sizing chart (image only)"
+   ],
+   "loop_fields": [
+    {
+     "id": "chest",
+     "face": "front",
+     "width_in": null,
+     "height_in": null,
+     "src": [
+      "photo_haley-thorax-incog"
+     ],
+     "confidence": "derived",
+     "note": "Chest loop panel (size not published)"
+    },
+    {
+     "id": "front_flap",
+     "face": "front",
+     "width_in": null,
+     "height_in": null,
+     "src": [
+      "photo_haley-thorax-incog"
+     ],
+     "confidence": "derived",
+     "note": "Lower front loop for placards / flaps (size not published)"
+    }
    ],
    "brand": "Haley Strategic Partners",
    "as_of": "2026-11-30"
@@ -4459,16 +4750,32 @@
      "webbing": "sewn_pals",
      "columns": null,
      "columns_by_size": true,
-     "rows": null,
+     "rows": 6,
      "below": {
       "type": "open",
       "note": "Bottom of the bib"
      },
      "src": [
-      "sord_scs_front"
+      "sord_scs_front",
+      "photo_sord-scs-chest-rig-front"
      ],
      "confidence": "confirmed",
-     "note": "S14/M16/L18 columns; rows not published. Wide bib fits Commander Panel, 4x40mm horizontal"
+     "note": "S14/M16/L18 columns; rows not published. Wide bib fits Commander Panel, 4x40mm horizontal Rows: 6 one-inch rows counted on the photo (SORD doesn't publish rows)."
+    },
+    {
+     "id": "front_upper",
+     "face": "front_top",
+     "webbing": "sewn_pals",
+     "columns": 8,
+     "rows": 8,
+     "below": {
+      "type": "unknown"
+     },
+     "src": [
+      "photo_sord-scs-chest-rig-front"
+     ],
+     "confidence": "derived",
+     "note": "Upper bib: 8 columns x 8 rows of 1in webbing"
     }
    ],
    "compatible": [
@@ -5151,16 +5458,17 @@
     {
      "id": "front",
      "face": "front",
-     "webbing": "unspecified",
-     "columns": null,
-     "rows": null,
+     "webbing": "laser_cut",
+     "columns": 6,
+     "rows": 4,
      "below": {
-      "type": "open"
+      "type": "unknown"
      },
      "src": [
-      "spi_mk6"
+      "photo_spiritus-micro-fight-chassis-mk6"
      ],
-     "note": "'MOLLE on the front and sides' - counts not published"
+     "note": "Loop-faced laser-cut front: 6 columns x 4 slit rows",
+     "confidence": "derived"
     },
     {
      "id": "sides",
@@ -5258,7 +5566,23 @@
    },
    "accepts": [],
    "storage": [],
-   "molle_fields": [],
+   "molle_fields": [
+    {
+     "id": "front",
+     "face": "front",
+     "webbing": "laser_cut",
+     "columns": 6,
+     "rows": 4,
+     "below": {
+      "type": "unknown"
+     },
+     "src": [
+      "photo_spiritus-micro-fight-chassis-mk5"
+     ],
+     "confidence": "derived",
+     "note": "Loop-faced laser-cut front: 6 columns x 4 slit rows"
+    }
+   ],
    "compatible": [
     {
      "ref": "spiritus-micro-fight-chassis-mk6",
@@ -10650,18 +10974,29 @@
    ]
   },
   "atg-mod-belt-static": {
-   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_4453-1920w.jpg",
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_4442-640w.jpg",
    "page": "https://www.arctictechnicalgear.com/product/mod-belt-static",
    "size": [
     1920,
     1920
    ],
    "trim": [
-    0.0125,
-    0.44,
-    0.98,
-    0.54
-   ]
+    0.0075,
+    0.4825,
+    0.9775,
+    0.4975
+   ],
+   "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_4442-1920w.jpg",
+   "front_pick": "straight-on platform photo chosen from the product gallery (2026-12-01)",
+   "grid": {
+    "outer": [
+     0.088,
+     0.495,
+     0.866,
+     0.057
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "crye-jpc-2-0": {
    "url": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -10676,7 +11011,24 @@
     0.7275,
     0.88
    ],
-   "full": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+   "full": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200",
+   "grid": {
+    "front_upper": [
+     0.29,
+     0.32,
+     0.24,
+     0.145
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks",
+   "loops": {
+    "front_flap": [
+     0.155,
+     0.51,
+     0.49,
+     0.38
+    ]
+   }
   },
   "crye-avs-harness": {
    "url": "https://www.cryeprecision.com/site/crye/items/AVSHA1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -10706,7 +11058,24 @@
     0.8275,
     0.8725
    ],
-   "full": "https://www.cryeprecision.com/site/crye/items/AVSPS4_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSPS4_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200",
+   "grid": {
+    "front_upper": [
+     0.5,
+     0.26,
+     0.29,
+     0.165
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks",
+   "loops": {
+    "front_flap": [
+     0.41,
+     0.53,
+     0.48,
+     0.36
+    ]
+   }
   },
   "crye-avs-plate-pouch-mbav": {
    "url": "https://www.cryeprecision.com/site/crye/items/AVSPS3_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -10721,7 +11090,24 @@
     0.8025,
     0.88
    ],
-   "full": "https://www.cryeprecision.com/site/crye/items/AVSPS3_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSPS3_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200",
+   "grid": {
+    "front_upper": [
+     0.44,
+     0.27,
+     0.32,
+     0.18
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks",
+   "loops": {
+    "front_flap": [
+     0.32,
+     0.555,
+     0.53,
+     0.34
+    ]
+   }
   },
   "crye-avs-flap-molle": {
    "url": "https://www.cryeprecision.com/site/crye/items/AVSDF1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -10736,7 +11122,16 @@
     0.94,
     0.87
    ],
-   "full": "https://www.cryeprecision.com/site/crye/items/AVSDF1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+   "full": "https://www.cryeprecision.com/site/crye/items/AVSDF1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200",
+   "grid": {
+    "front": [
+     0.136,
+     0.247,
+     0.716,
+     0.397
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "crye-avs-flap-m4": {
    "url": "https://www.cryeprecision.com/site/crye/items/AVSDF2_110-90-MULTICAMBLACK-01.png?resizeid=5&resizeh=687&resizew=687",
@@ -10796,7 +11191,21 @@
     0.8516,
     0.9086
    ],
-   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13642/images/65028/ferro-FCPC-V6-Multicam-shadow-product-web__87041.1790794644.1280.1280.png?c=1"
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13642/images/65028/ferro-FCPC-V6-Multicam-shadow-product-web__87041.1790794644.1280.1280.png?c=1",
+   "loops": {
+    "chest": [
+     0.19,
+     0.33,
+     0.31,
+     0.19
+    ],
+    "front_flap": [
+     0.1,
+     0.6,
+     0.48,
+     0.28
+    ]
+   }
   },
   "ferro-fcpc-v5-base": {
    "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11027/images/58722/FER.180-7__23175.1732118241.386.513.jpg?c=1",
@@ -10811,7 +11220,30 @@
     0.9241,
     0.7247
    ],
-   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11027/images/58722/FER.180-7__23175.1732118241.1280.1280.jpg?c=1"
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11027/images/58722/FER.180-7__23175.1732118241.1280.1280.jpg?c=1",
+   "grid": {
+    "front": [
+     0.152,
+     0.4,
+     0.229,
+     0.137
+    ],
+    "rear": [
+     0.573,
+     0.367,
+     0.323,
+     0.433
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks",
+   "loops": {
+    "front_flap": [
+     0.058,
+     0.613,
+     0.393,
+     0.219
+    ]
+   }
   },
   "ferro-slickster": {
    "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10922/images/58530/FER.121-5__53845.1611094785.386.513.jpg?c=1",
@@ -10826,7 +11258,21 @@
     0.8646,
     0.8677
    ],
-   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10922/images/58530/FER.121-5__53845.1611094785.1280.1280.jpg?c=1"
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10922/images/58530/FER.121-5__53845.1611094785.1280.1280.jpg?c=1",
+   "loops": {
+    "chest": [
+     0.37,
+     0.36,
+     0.28,
+     0.175
+    ],
+    "cummerbund_front": [
+     0.28,
+     0.635,
+     0.46,
+     0.27
+    ]
+   }
   },
   "ferro-chesty-rig-wide-v2": {
    "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13282/images/62453/Screenshot_2024-03-03_134307__18450.1726257229.386.513.png?c=1",
@@ -10841,7 +11287,30 @@
     0.8956,
     0.7864
    ],
-   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13282/images/62453/Screenshot_2024-03-03_134307__18450.1726257229.1280.1280.png?c=1"
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13282/images/62453/Screenshot_2024-03-03_134307__18450.1726257229.1280.1280.png?c=1",
+   "grid": {
+    "sides_left": [
+     0.16,
+     0.6,
+     0.175,
+     0.22
+    ],
+    "sides_right": [
+     0.685,
+     0.6,
+     0.175,
+     0.22
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks",
+   "loops": {
+    "center": [
+     0.345,
+     0.555,
+     0.335,
+     0.295
+    ]
+   }
   },
   "haley-d3crx": {
    "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_d3crx-1-1-00-base-2000x2000.png",
@@ -10886,7 +11355,21 @@
     0.62,
     0.8238
    ],
-   "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_tpc_ic-1-1-blk-base-2000x2000.png"
+   "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_tpc_ic-1-1-blk-base-2000x2000.png",
+   "loops": {
+    "chest": [
+     0.31,
+     0.26,
+     0.31,
+     0.15
+    ],
+    "front_flap": [
+     0.21,
+     0.53,
+     0.52,
+     0.34
+    ]
+   }
   },
   "haley-thorax-molle-placard": {
    "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/t/p/tpc_mp-1-base-2000x2000.png",
@@ -10987,7 +11470,22 @@
     0.11,
     0.8375,
     0.7925
-   ]
+   ],
+   "grid": {
+    "front_upper": [
+     0.282,
+     0.365,
+     0.44,
+     0.271
+    ],
+    "front": [
+     0.11,
+     0.64,
+     0.771,
+     0.222
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "sord-scs-chest-rig-back": {
    "url": "https://www.sordaustralia.com/assets/full/SAPF017.jpg?20210309030320",
@@ -11100,7 +11598,16 @@
     0.6754,
     0.4604
    ],
-   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13610/images/64703/MC__64128__94682.1775181337.1280.1280.jpg?c=1"
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13610/images/64703/MC__64128__94682.1775181337.1280.1280.jpg?c=1",
+   "grid": {
+    "front": [
+     0.231,
+     0.409,
+     0.54,
+     0.241
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "spiritus-micro-fight-chassis-mk5": {
    "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13065/images/60473/12336_source_1645759186__16650.1645810652.386.513.jpg?c=1",
@@ -11115,7 +11622,16 @@
     0.7558,
     0.4708
    ],
-   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13065/images/60473/12336_source_1645759186__16650.1645810652.1280.1280.jpg?c=1"
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13065/images/60473/12336_source_1645759186__16650.1645810652.1280.1280.jpg?c=1",
+   "grid": {
+    "front": [
+     0.256,
+     0.462,
+     0.501,
+     0.224
+    ]
+   },
+   "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "spiritus-lv119-overt-rear": {
    "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11342/images/47662/SPI.141-2__58264.1698251564.386.513.jpg?c=1",
@@ -11255,7 +11771,7 @@
    "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo; the browser perspective-corrects the face onto the footprint"
   },
   "atg-stacked-modgp": {
-   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06566-2-640w.jpg",
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06563-2-640w.jpg",
    "page": "https://www.arctictechnicalgear.com/product/stacked-modgp-pouch",
    "size": [
     1920,
@@ -11267,20 +11783,39 @@
     0.7925,
     0.9225
    ],
-   "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06566-2-1920w.jpg",
+   "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06563-2-1920w.jpg",
    "body": [
+    0.34,
     0.24,
-    0.22,
-    0.55,
-    0.61
+    0.41,
+    0.62
    ],
    "show": [
+    0.34,
     0.24,
-    0.12,
-    0.55,
-    0.71
+    0.41,
+    0.62
    ],
-   "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+   "front_pick": "straight-on front view (audit 2026-12-01: previous pick showed the back or clutter); boxes measured by eye",
+   "quad": [
+    [
+     0.34,
+     0.24
+    ],
+    [
+     0.74,
+     0.3
+    ],
+    [
+     0.75,
+     0.77
+    ],
+    [
+     0.39,
+     0.86
+    ]
+   ],
+   "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo"
   },
   "atg-gpc": {
    "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_1576-640w.jpg",
@@ -11395,16 +11930,16 @@
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye",
    "quad": [
     [
-     0.66,
-     0.29
+     0.63,
+     0.3
     ],
     [
-     0.8,
+     0.71,
      0.45
     ],
     [
-     0.27,
-     0.69
+     0.34,
+     0.63
     ],
     [
      0.17,
@@ -11938,7 +12473,7 @@
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
   "haley-single-rifle-mag": {
-   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_rm_mp2-2-1-ws02-2000x2000.png",
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_rm_mp2-2-1-ws03-2000x2000.png",
    "page": "https://haleystrategic.com/single-rifle-mag-pouch",
    "size": [
     2000,
@@ -11950,20 +12485,20 @@
     0.4162,
     0.8238
    ],
-   "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_rm_mp2-2-1-ws02-2000x2000.png",
+   "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_rm_mp2-2-1-ws03-2000x2000.png",
    "body": [
-    0.38,
-    0.47,
-    0.24,
-    0.42
+    0.3,
+    0.45,
+    0.3,
+    0.41
    ],
    "show": [
-    0.38,
-    0.08,
-    0.24,
-    0.81
+    0.3,
+    0.1,
+    0.3,
+    0.76
    ],
-   "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+   "front_pick": "straight-on front view (audit 2026-12-01: previous pick showed the back or clutter); boxes measured by eye"
   },
   "haley-single-pistol-mag-v2": {
    "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_pm-2-1-ws11-2000x2000.png",
@@ -11994,11 +12529,11 @@
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
   "haley-gp-flap-small": {
-   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_gpflap-1-sm-ws02-2000x2000.png",
+   "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_gpflap-1-sm-ws01-2000x2000_1.png",
    "page": "https://haleystrategic.com/gp-flap-pouch-small",
    "size": [
-    2000,
-    2000
+    1200,
+    1200
    ],
    "trim": [
     0.0843,
@@ -12006,20 +12541,20 @@
     0.8125,
     0.9143
    ],
-   "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_gpflap-1-sm-ws02-2000x2000.png",
+   "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_gpflap-1-sm-ws01-2000x2000_1.png",
    "body": [
+    0.11,
+    0.06,
     0.24,
-    0.47,
-    0.25,
-    0.45
+    0.41
    ],
    "show": [
+    0.11,
+    0.06,
     0.24,
-    0.07,
-    0.25,
-    0.85
+    0.41
    ],
-   "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+   "front_pick": "straight-on front view (audit 2026-12-01: previous pick showed the back or clutter); boxes measured by eye"
   },
   "haley-padded-prc": {
    "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_prcp_padded-1-1-base-2000x2000.png",

@@ -268,14 +268,14 @@ function renderBoard() {
     ${sizes.length > 1 ? `<label class="sizepick">Size <select id="size">${["", ...sizes.map((s) => s.name)].map((n) => `<option ${n === (state.size ?? "") ? "selected" : ""} value="${esc(n)}">${n || (sizeMatters(p) ? "choose…" : "any")}</option>`).join("")}</select></label>` : ""}
     ${sizeInfoHtml(p)}
     <label class="magtoggle"><input type="checkbox" id="showmags" ${state.showMags === false ? "" : "checked"}> Show mags</label>
-    <span class="muted small">Drag pouches from the right. Drop lower than flush to under-mount. Select a pouch for options; Delete removes it.</span>`;
+    ${IMAGES[p.id]?.url ? "" : `<span class="muted small">Drag pouches from the right onto a grid · click a pouch for options · Delete removes it</span>`}`;
 
   const parts = [];
   const allFields = resolveFields(p, opts());
   if (IMAGES[p.id]?.url) {
     const st = stageHtml(p, allFields);
     parts.push(st.html);
-    parts.push(surfaceHtml({ key: "platform", label: "Other faces (not on the photo)", fields: allFields.filter((f) => !st.on.has(f.id)), loops: p.loop_fields ?? [], host: false }));
+    parts.push(surfaceHtml({ key: "platform", label: "Other faces (not on the photo)", fields: allFields.filter((f) => !st.on.has(f.id)), loops: (p.loop_fields ?? []).filter((l) => !st.loopsOn.has(l.id)), host: false }));
   } else {
     parts.push(surfaceHtml({ key: "platform", label: `${p.model} · no photo yet`, fields: allFields, loops: p.loop_fields ?? [], host: false }));
   }
@@ -375,14 +375,24 @@ function stageHtml(p, fields) {
       <span class="ovlabel">${esc(f.id)} · ${f.columns}×${f.rows}${f.webbing === "half_inch" ? " (½in)" : ""}</span>
       ${aligning ? `<i class="hdl" data-h="se"></i><i class="hdl nw" data-h="nw"></i>` : ""}</div>`;
   }).join("");
+  const loopsOn = (p.loop_fields ?? []).filter((l) => im.loops?.[l.id]);
+  const loopOverlays = loopsOn.map((l) => {
+    const r = toView(im.loops[l.id], v);
+    const placed = state.placements.filter((pl) => (pl.host ?? "platform") === "platform" && pl.field === l.id);
+    const chips = placed.map((pl) => `<span class="tag-pouch chip-photo" data-pid="${pl.id}" style="border-color:${LEVEL_COLOR[levelOf(pl.id)]}">${thumb(pl.pouch)}<b>${esc(pl.id)}</b> ${esc(POUCHES[pl.pouch]?.model)}</span>`).join("");
+    const size = l.width_in && l.height_in ? ` · ${l.width_in}×${l.height_in}in` : "";
+    return `<div class="ov-loop loopzone" data-surface="platform" data-loop="${l.id}" style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${r[2] * 100}%;height:${r[3] * 100}%">
+      <span class="ovlabel loop">Velcro · ${esc(l.id.replaceAll("_", " "))}${size}</span>${chips || `<span class="drop-msg">Drop hook-backed pouches or flaps here</span>`}</div>`;
+  }).join("");
   const tools = on.length ? `<div class="stage-tools">
       <button class="ghost small-btn ${aligning ? "on" : ""}" data-align="toggle">${aligning ? "Done aligning" : "Align grid to photo"}</button>
       ${state.calib?.[p.id] ? `<button class="ghost small-btn" data-align="reset">Reset</button><button class="ghost small-btn" data-align="copy">Copy alignment</button>` : ""}
       <span class="muted small">${aligning ? "Drag a grid to move it, drag its corners to resize. Match the outer edge of the webbing." : guessed ? `${guessed === on.length ? "Grid position is estimated" : "Some grids are estimated"} — align it to the photo for an accurate preview.` : ""}</span></div>` : "";
   const src = im.page ? `<a class="photo-credit" href="${esc(im.page)}" target="_blank" rel="noopener">Photo: ${esc(new URL(im.page).host.replace(/^www\./, ""))}</a>` : "";
-  return { on: new Set(on.map((f) => f.id)), html: `<div class="surface photo-surface">${tools}
+  const legend = `<div class="legend"><span><i class="lg-pals"></i>MOLLE / PALS grid</span>${loopsOn.length ? `<span><i class="lg-loop"></i>Velcro loop zone</span>` : ""}${guessed ? `<span><i class="lg-guess"></i>estimated position</span>` : ""}<span class="muted">Drag pouches from the right onto the photo · drop lower to under-mount · click a pouch for options</span></div>`;
+  return { on: new Set(on.map((f) => f.id)), loopsOn: new Set(loopsOn.map((l) => l.id)), html: `<div class="surface photo-surface">${tools}
     <div class="stage ${aligning ? "aligning" : ""}" style="aspect-ratio:${viewAspect}"><div class="stage-clip"><img src="${esc(im.full ?? im.url)}" alt="${esc(p.brand + " " + p.model)}" draggable="false" referrerpolicy="no-referrer"
-      style="left:${(-v[0] / v[2]) * 100}%;top:${(-v[1] / v[3]) * 100}%;width:${100 / v[2]}%;height:${100 / v[3]}%"></div>${overlays}</div>${src}</div>` };
+      style="left:${(-v[0] / v[2]) * 100}%;top:${(-v[1] / v[3]) * 100}%;width:${100 / v[2]}%;height:${100 / v[3]}%"></div>${loopOverlays}${overlays}</div>${legend}${src}</div>` };
 }
 
 function drawGeom(pl, k) {
@@ -481,7 +491,7 @@ function renderSummary() {
     return `<tr><td>${esc(it.brand)} ${esc(it.model)}${it.version ? " " + esc(it.version) : ""}${sz}${pr?.url ? `<br><a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(pr.retailer)}</a>` : ""}</td><td>${pr ? money(pr.amount, pr.currency) : "—"}</td></tr>`;
   }).join("");
   const sum = summaryCells();
-  $("#summary").innerHTML = `<h2>3 · Build list</h2><table>${rows}</table>
+  $("#summary").innerHTML = `<h2 class="step"><span class="num">3</span> Your build</h2><table>${rows}</table>
     <div class="totals">${Object.entries(totals).map(([c, n]) => money(n, c)).join(" + ") || "—"}</div>
     <div class="muted small">Weight: ${g ? `${Math.round(g)} g` : "—"}${gUnknown ? ` (+ ${gUnknown} item${gUnknown > 1 ? "s" : ""} unpublished)` : ""}${sum ? ` · MOLLE used: ${sum}` : ""}</div>
     <div class="muted small">Prices are the cheapest US/Canada listing we have, else MSRP; currencies are not converted.</div>`;

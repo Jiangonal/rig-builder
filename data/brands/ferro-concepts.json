@@ -2,157 +2,834 @@
   "brand": "Ferro Concepts",
   "as_of": "2026-11-30",
   "sources": [
-    { "id": "ferro_home", "type": "manufacturer", "url": "https://ferroconcepts.com/", "note": "'From' prices only; product pages rate-limited (429)" },
-    { "id": "ferro_v6", "type": "manufacturer", "url": "https://ferroconcepts.com/products/fcpc-v6-base" },
-    { "id": "skd_v6", "type": "retailer", "url": "https://skdtac.com/ferro-concepts-plate-carrier-fcpc-v6-base/" },
-    { "id": "skd_v5", "type": "retailer", "url": "https://skdtac.com/ferro-concepts-fcpc-v5-base/" },
-    { "id": "skd_slick", "type": "retailer", "url": "https://skdtac.com/ferro-concepts-the-slickster" },
-    { "id": "skd_chesty", "type": "retailer", "url": "https://skdtac.com/ferro-concepts-chesty-rig-wide-v2/" },
-    { "id": "rdsc_chesty", "type": "retailer", "url": "https://rdsc.ca/gear-kit/ferro-concepts/ferro-concepts-chesty-rig-wide-v2.html" },
-    { "id": "skd_roll1", "type": "retailer", "url": "https://skdtac.com/ferro-concepts-roll-1-trauma-pouch/" },
-    { "id": "rdsc_v5", "type": "search_snippet", "url": "https://rdsc.ca/gear-kit/ferro-concepts-fcpc-v5-plate-carrier-medium-10x12-plates.html" },
-    { "id": "srs_v5", "type": "search_snippet", "url": "https://srstactical.ca/ferro-concepts-fcpc-v5-base-plate-carrier.html" },
-    { "id": "srs_carriers", "type": "search_snippet", "url": "https://srstactical.ca/brands/ferro-concepts/carriers.html" }
+    {
+      "id": "ferro_home",
+      "type": "manufacturer",
+      "url": "https://ferroconcepts.com/",
+      "note": "'From' prices only; product pages rate-limited (429)"
+    },
+    {
+      "id": "ferro_v6",
+      "type": "manufacturer",
+      "url": "https://ferroconcepts.com/products/fcpc-v6-base"
+    },
+    {
+      "id": "skd_v6",
+      "type": "retailer",
+      "url": "https://skdtac.com/ferro-concepts-plate-carrier-fcpc-v6-base/"
+    },
+    {
+      "id": "skd_v5",
+      "type": "retailer",
+      "url": "https://skdtac.com/ferro-concepts-fcpc-v5-base/"
+    },
+    {
+      "id": "skd_slick",
+      "type": "retailer",
+      "url": "https://skdtac.com/ferro-concepts-the-slickster"
+    },
+    {
+      "id": "skd_chesty",
+      "type": "retailer",
+      "url": "https://skdtac.com/ferro-concepts-chesty-rig-wide-v2/"
+    },
+    {
+      "id": "rdsc_chesty",
+      "type": "retailer",
+      "url": "https://rdsc.ca/gear-kit/ferro-concepts/ferro-concepts-chesty-rig-wide-v2.html"
+    },
+    {
+      "id": "skd_roll1",
+      "type": "retailer",
+      "url": "https://skdtac.com/ferro-concepts-roll-1-trauma-pouch/"
+    },
+    {
+      "id": "rdsc_v5",
+      "type": "search_snippet",
+      "url": "https://rdsc.ca/gear-kit/ferro-concepts-fcpc-v5-plate-carrier-medium-10x12-plates.html"
+    },
+    {
+      "id": "srs_v5",
+      "type": "search_snippet",
+      "url": "https://srstactical.ca/ferro-concepts-fcpc-v5-base-plate-carrier.html"
+    },
+    {
+      "id": "srs_carriers",
+      "type": "search_snippet",
+      "url": "https://srstactical.ca/brands/ferro-concepts/carriers.html"
+    },
+    {
+      "id": "photo_ferro-fcpc-v5-base",
+      "type": "measured",
+      "url": "https://skdtac.com/ferro-concepts-fcpc-v5-base/",
+      "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+    },
+    {
+      "id": "photo_ferro-chesty-rig-wide-v2",
+      "type": "measured",
+      "url": "https://skdtac.com/ferro-concepts-chesty-rig-wide-v2/",
+      "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+    },
+    {
+      "id": "photo_ferro-fcpc-v6-base",
+      "type": "measured",
+      "url": "https://skdtac.com/ferro-concepts-plate-carrier-fcpc-v6-base/",
+      "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+    },
+    {
+      "id": "photo_ferro-slickster",
+      "type": "measured",
+      "url": "https://skdtac.com/ferro-concepts-the-slickster",
+      "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+    }
   ],
   "$note": "Specs come from SKD Tactical pages that reproduce Ferro's own copy; treat as retailer-sourced until checked on ferroconcepts.com.",
   "records": [
     {
       "id": "ferro-fcpc-v6-base",
-      "model": "FCPC Base", "version": "V6", "category": "plate_carrier",
-      "sku": { "value": "FER.571", "src": ["skd_v6"], "note": "Retailer SKU" },
-      "msrp": { "amount": 310.00, "currency": "USD", "src": ["ferro_v6"], "confidence": "confirmed", "note": "Multicam/CB/RG; Multicam Black and Black $325.50. SKD sells at $300" },
-      "weight": { "value": 14.6, "unit": "oz", "kind": "net", "src": ["ferro_v6", "skd_v6"], "confidence": "confirmed", "note": "Medium base" },
+      "model": "FCPC Base",
+      "version": "V6",
+      "category": "plate_carrier",
+      "sku": {
+        "value": "FER.571",
+        "src": [
+          "skd_v6"
+        ],
+        "note": "Retailer SKU"
+      },
+      "msrp": {
+        "amount": 310,
+        "currency": "USD",
+        "src": [
+          "ferro_v6"
+        ],
+        "confidence": "confirmed",
+        "note": "Multicam/CB/RG; Multicam Black and Black $325.50. SKD sells at $300"
+      },
+      "weight": {
+        "value": 14.6,
+        "unit": "oz",
+        "kind": "net",
+        "src": [
+          "ferro_v6",
+          "skd_v6"
+        ],
+        "confidence": "confirmed",
+        "note": "Medium base"
+      },
       "sizes": [
-        { "name": "Small", "plate_in": "8.75 x 11.75 x 1" },
-        { "name": "Medium", "plate_in": "9.5 x 12.5 x 1" },
-        { "name": "Large", "plate_in": "10.25 x 13.25 x 1" },
-        { "name": "X-Large", "plate_in": "11 x 14 x 1" }
+        {
+          "name": "Small",
+          "plate_in": "8.75 x 11.75 x 1"
+        },
+        {
+          "name": "Medium",
+          "plate_in": "9.5 x 12.5 x 1"
+        },
+        {
+          "name": "Large",
+          "plate_in": "10.25 x 13.25 x 1"
+        },
+        {
+          "name": "X-Large",
+          "plate_in": "11 x 14 x 1"
+        }
       ],
-      "armor": { "plate_sizes": ["SAPI/ESAPI S", "SAPI/ESAPI M", "SAPI/ESAPI L", "SAPI/ESAPI XL"], "src": ["ferro_v6"], "confidence": "confirmed", "note": "Medium NOT designed around standard 10x12 plates. Medium Long: unit/department only" },
+      "armor": {
+        "plate_sizes": [
+          "SAPI/ESAPI S",
+          "SAPI/ESAPI M",
+          "SAPI/ESAPI L",
+          "SAPI/ESAPI XL"
+        ],
+        "src": [
+          "ferro_v6"
+        ],
+        "confidence": "confirmed",
+        "note": "Medium NOT designed around standard 10x12 plates. Medium Long: unit/department only"
+      },
       "features": [
-        { "id": "tie_in_loops", "description": "3 tie-in loops per side on the rear bag", "src": ["ferro_v6"] },
-        { "id": "flap_snap", "description": "Bottom front-flap snap to secure front flaps down", "src": ["ferro_v6"] },
-        { "id": "cable_mgmt", "description": "1/2in webbing under the front flap and admin pocket for cables", "src": ["ferro_v6"] },
-        { "id": "drag_handle", "description": "Built-in drag handle", "src": ["ferro_v6"] }
+        {
+          "id": "tie_in_loops",
+          "description": "3 tie-in loops per side on the rear bag",
+          "src": [
+            "ferro_v6"
+          ]
+        },
+        {
+          "id": "flap_snap",
+          "description": "Bottom front-flap snap to secure front flaps down",
+          "src": [
+            "ferro_v6"
+          ]
+        },
+        {
+          "id": "cable_mgmt",
+          "description": "1/2in webbing under the front flap and admin pocket for cables",
+          "src": [
+            "ferro_v6"
+          ]
+        },
+        {
+          "id": "drag_handle",
+          "description": "Built-in drag handle",
+          "src": [
+            "ferro_v6"
+          ]
+        }
       ],
-      "mounting": { "connectors": [] },
+      "mounting": {
+        "connectors": []
+      },
       "accepts": [
-        { "interface": "g_hook", "note": "ADAPT front flaps and 'other standard industry front flaps or placards'", "src": ["ferro_v6", "skd_v6"] },
-        { "interface": "zip_on_rear", "note": "ADAPT back panels; UCAS compatible", "src": ["skd_v6"] }
+        {
+          "interface": "g_hook",
+          "note": "ADAPT front flaps and 'other standard industry front flaps or placards'",
+          "src": [
+            "ferro_v6",
+            "skd_v6"
+          ]
+        },
+        {
+          "interface": "zip_on_rear",
+          "note": "ADAPT back panels; UCAS compatible",
+          "src": [
+            "skd_v6"
+          ]
+        }
       ],
-      "storage": [ { "id": "admin_pocket", "face": "admin_pocket", "insert_interfaces": ["open_pocket"], "capacity": [], "src": ["skd_v6"] } ],
-      "molle_fields": [ { "id": "rear_bottom", "face": "rear_bottom", "webbing": "laser_cut", "columns": null, "rows": 1, "src": ["skd_v6"], "note": "Added in V6" } ],
+      "storage": [
+        {
+          "id": "admin_pocket",
+          "face": "admin_pocket",
+          "insert_interfaces": [
+            "open_pocket"
+          ],
+          "capacity": [],
+          "src": [
+            "skd_v6"
+          ]
+        }
+      ],
+      "molle_fields": [
+        {
+          "id": "rear_bottom",
+          "face": "rear_bottom",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": 1,
+          "src": [
+            "skd_v6"
+          ],
+          "note": "Added in V6"
+        }
+      ],
       "compatible": [],
       "listings": [
-        { "retailer": "skdtac", "url": "https://skdtac.com/ferro-concepts-plate-carrier-fcpc-v6-base/", "price": 300.00, "currency": "USD", "in_stock": true },
-        { "retailer": "srstactical", "url": "https://srstactical.ca/brands/ferro-concepts/carriers.html", "price": 410.85, "currency": "CAD", "in_stock": null, "note": "Search snippet; regular C$456.50" }
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/ferro-concepts-plate-carrier-fcpc-v6-base/",
+          "price": 300,
+          "currency": "USD",
+          "in_stock": true
+        },
+        {
+          "retailer": "srstactical",
+          "url": "https://srstactical.ca/brands/ferro-concepts/carriers.html",
+          "price": 410.85,
+          "currency": "CAD",
+          "in_stock": null,
+          "note": "Search snippet; regular C$456.50"
+        }
       ],
-      "unknowns": ["Materials", "Front MOLLE counts", "Buckle sizes", "Cummerbund (sold separately)"]
+      "unknowns": [
+        "Materials",
+        "Front MOLLE counts",
+        "Buckle sizes",
+        "Cummerbund (sold separately)"
+      ],
+      "loop_fields": [
+        {
+          "id": "chest",
+          "face": "front",
+          "width_in": null,
+          "height_in": null,
+          "src": [
+            "photo_ferro-fcpc-v6-base"
+          ],
+          "confidence": "derived",
+          "note": "Chest loop panel (size not published)"
+        },
+        {
+          "id": "front_flap",
+          "face": "front",
+          "width_in": null,
+          "height_in": null,
+          "src": [
+            "photo_ferro-fcpc-v6-base"
+          ],
+          "confidence": "derived",
+          "note": "Lower front loop for ADAPT / industry flaps (size not published)"
+        }
+      ]
     },
     {
       "id": "ferro-fcpc-v5-base",
-      "model": "FCPC Base", "version": "V5", "category": "plate_carrier",
-      "sku": { "value": "FER.180", "src": ["skd_v5"] },
-      "msrp": { "amount": 274.00, "currency": "USD", "src": ["ferro_home", "skd_v5"], "confidence": "confirmed" },
-      "weight": { "value": 15.2, "unit": "oz", "kind": "net", "src": ["skd_v5"], "note": "Medium; Large 15.8 oz" },
+      "model": "FCPC Base",
+      "version": "V5",
+      "category": "plate_carrier",
+      "sku": {
+        "value": "FER.180",
+        "src": [
+          "skd_v5"
+        ]
+      },
+      "msrp": {
+        "amount": 274,
+        "currency": "USD",
+        "src": [
+          "ferro_home",
+          "skd_v5"
+        ],
+        "confidence": "confirmed"
+      },
+      "weight": {
+        "value": 15.2,
+        "unit": "oz",
+        "kind": "net",
+        "src": [
+          "skd_v5"
+        ],
+        "note": "Medium; Large 15.8 oz"
+      },
       "materials": "500D Cordura laminate, Tweave Durastretch; USA, Berry compliant",
-      "sizes": ["Medium", "Large"],
-      "armor": { "plate_sizes": ["M: SAPI/ESAPI/swimmer/10x12 up to 10x12.25x1", "L: up to 10.5x13.5x1"], "src": ["skd_v5"] },
-      "mounting": { "connectors": [] },
-      "accepts": [
-        { "interface": "g_hook", "note": "Hidden G-hook attachment points for Ferro front flaps", "src": ["skd_v5"], "confidence": "confirmed" },
-        { "interface": "cobra_mini", "note": "1 mini Cobra on front bag", "src": ["skd_v5"] },
-        { "interface": "loop_field", "note": "Loop on laser-cut chest panel", "src": ["skd_v5"] },
-        { "interface": "zip_on_rear", "src": ["skd_v5"] }
+      "sizes": [
+        "Medium",
+        "Large"
       ],
-      "storage": [ { "id": "admin_pocket", "face": "admin_pocket", "insert_interfaces": ["open_pocket"], "capacity": [], "src": ["skd_v5"], "note": "Full-width chest admin pouch" } ],
+      "armor": {
+        "plate_sizes": [
+          "M: SAPI/ESAPI/swimmer/10x12 up to 10x12.25x1",
+          "L: up to 10.5x13.5x1"
+        ],
+        "src": [
+          "skd_v5"
+        ]
+      },
+      "mounting": {
+        "connectors": []
+      },
+      "accepts": [
+        {
+          "interface": "g_hook",
+          "note": "Hidden G-hook attachment points for Ferro front flaps",
+          "src": [
+            "skd_v5"
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "interface": "cobra_mini",
+          "note": "1 mini Cobra on front bag",
+          "src": [
+            "skd_v5"
+          ]
+        },
+        {
+          "interface": "loop_field",
+          "note": "Loop on laser-cut chest panel",
+          "src": [
+            "skd_v5"
+          ]
+        },
+        {
+          "interface": "zip_on_rear",
+          "src": [
+            "skd_v5"
+          ]
+        }
+      ],
+      "storage": [
+        {
+          "id": "admin_pocket",
+          "face": "admin_pocket",
+          "insert_interfaces": [
+            "open_pocket"
+          ],
+          "capacity": [],
+          "src": [
+            "skd_v5"
+          ],
+          "note": "Full-width chest admin pouch"
+        }
+      ],
       "molle_fields": [
-        { "id": "front", "face": "front", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["skd_v5"] },
-        { "id": "rear", "face": "rear", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["skd_v5"] },
-        { "id": "admin", "face": "admin_pocket", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["skd_v5"] }
+        {
+          "id": "front",
+          "face": "front",
+          "webbing": "laser_cut",
+          "columns": 4,
+          "rows": 3,
+          "src": [
+            "photo_ferro-fcpc-v5-base"
+          ],
+          "below": {
+            "type": "unknown"
+          },
+          "confidence": "derived",
+          "note": "Loop-faced laser-cut chest panel: 4 columns x 3 slit rows"
+        },
+        {
+          "id": "rear",
+          "face": "rear",
+          "webbing": "laser_cut",
+          "columns": 6,
+          "rows": 11,
+          "src": [
+            "photo_ferro-fcpc-v5-base"
+          ],
+          "below": {
+            "type": "unknown"
+          },
+          "confidence": "derived",
+          "note": "Back panel: 6 columns x 11 slit rows"
+        },
+        {
+          "id": "admin",
+          "face": "admin_pocket",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "skd_v5"
+          ]
+        }
       ],
       "compatible": [
-        { "ref": "haley-d3crx", "relation": "accepts", "src": ["skd_v5"], "note": "Per HSP" },
-        { "ref": "haley-d3crm", "relation": "accepts", "src": ["skd_v5"], "note": "Per HSP" },
-        { "ref": "haley-thorax-molle-placard", "relation": "accepts", "src": ["skd_v5"], "note": "Per HSP" }
+        {
+          "ref": "haley-d3crx",
+          "relation": "accepts",
+          "src": [
+            "skd_v5"
+          ],
+          "note": "Per HSP"
+        },
+        {
+          "ref": "haley-d3crm",
+          "relation": "accepts",
+          "src": [
+            "skd_v5"
+          ],
+          "note": "Per HSP"
+        },
+        {
+          "ref": "haley-thorax-molle-placard",
+          "relation": "accepts",
+          "src": [
+            "skd_v5"
+          ],
+          "note": "Per HSP"
+        }
       ],
       "listings": [
-        { "retailer": "skdtac", "url": "https://skdtac.com/ferro-concepts-fcpc-v5-base/", "price": 274.00, "currency": "USD", "in_stock": true },
-        { "retailer": "offbase", "url": "https://offbase.co/collections/ferro-concepts/products/ferro-concepts-fcpc-v5-base-plate-carrier", "price": 273.50, "currency": "USD", "in_stock": null },
-        { "retailer": "rdsc", "url": "https://rdsc.ca/gear-kit/ferro-concepts-fcpc-v5-plate-carrier-medium-10x12-plates.html", "price": 389.99, "currency": "CAD", "in_stock": false, "note": "Medium; backorder 4-6 wks; Large Multicam CA$419.99" },
-        { "retailer": "srstactical", "url": "https://srstactical.ca/ferro-concepts-fcpc-v5-base-plate-carrier.html", "price": 387.00, "currency": "CAD", "in_stock": null, "note": "Search snippet; seen on sale at C$348.30" },
-        { "retailer": "911supply", "url": "https://www.911supply.ca/products/ferro-concepts-fcpc-v5-base", "price": null, "currency": "CAD", "in_stock": null, "note": "Price unreadable" }
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/ferro-concepts-fcpc-v5-base/",
+          "price": 274,
+          "currency": "USD",
+          "in_stock": true
+        },
+        {
+          "retailer": "offbase",
+          "url": "https://offbase.co/collections/ferro-concepts/products/ferro-concepts-fcpc-v5-base-plate-carrier",
+          "price": 273.5,
+          "currency": "USD",
+          "in_stock": null
+        },
+        {
+          "retailer": "rdsc",
+          "url": "https://rdsc.ca/gear-kit/ferro-concepts-fcpc-v5-plate-carrier-medium-10x12-plates.html",
+          "price": 389.99,
+          "currency": "CAD",
+          "in_stock": false,
+          "note": "Medium; backorder 4-6 wks; Large Multicam CA$419.99"
+        },
+        {
+          "retailer": "srstactical",
+          "url": "https://srstactical.ca/ferro-concepts-fcpc-v5-base-plate-carrier.html",
+          "price": 387,
+          "currency": "CAD",
+          "in_stock": null,
+          "note": "Search snippet; seen on sale at C$348.30"
+        },
+        {
+          "retailer": "911supply",
+          "url": "https://www.911supply.ca/products/ferro-concepts-fcpc-v5-base",
+          "price": null,
+          "currency": "CAD",
+          "in_stock": null,
+          "note": "Price unreadable"
+        }
       ],
-      "unknowns": ["MOLLE counts", "Mini Cobra size", "Loop field size"]
+      "unknowns": [
+        "MOLLE counts",
+        "Mini Cobra size",
+        "Loop field size"
+      ],
+      "loop_fields": [
+        {
+          "id": "front_flap",
+          "face": "front",
+          "width_in": 10.3,
+          "height_in": 5.7,
+          "src": [
+            "photo_ferro-fcpc-v5-base"
+          ],
+          "confidence": "derived",
+          "note": "Lower front loop for ADAPT / industry flaps (size scaled from the PALS columns in the same photo)"
+        }
+      ]
     },
     {
       "id": "ferro-slickster",
-      "model": "The Slickster", "version": null, "category": "plate_carrier",
-      "sku": { "value": "FER.121", "src": ["skd_slick"] },
-      "msrp": { "amount": 165.00, "currency": "USD", "src": ["ferro_home", "skd_slick"], "confidence": "confirmed" },
-      "weight": { "value": 402, "unit": "g", "kind": "net", "src": ["skd_slick"] },
+      "model": "The Slickster",
+      "version": null,
+      "category": "plate_carrier",
+      "sku": {
+        "value": "FER.121",
+        "src": [
+          "skd_slick"
+        ]
+      },
+      "msrp": {
+        "amount": 165,
+        "currency": "USD",
+        "src": [
+          "ferro_home",
+          "skd_slick"
+        ],
+        "confidence": "confirmed"
+      },
+      "weight": {
+        "value": 402,
+        "unit": "g",
+        "kind": "net",
+        "src": [
+          "skd_slick"
+        ]
+      },
       "materials": "USA mil-spec; mesh-lined bags; laminated chest/shoulders",
-      "sizes": ["Medium", "Large"],
-      "armor": { "plate_sizes": ["M: Medium SAPI / 10x12", "L: up to 10.5x13.5"], "src": ["skd_slick"], "note": "SAPI, ESAPI, XSAPI, swimmer, shooter cut" },
-      "mounting": { "connectors": [] },
-      "accepts": [
-        { "interface": "itw_qasm", "note": "Laser-cut chest slots for ADAPT flaps and most chest rigs via ITW QASM (sold separately)", "src": ["skd_slick"] },
-        { "interface": "loop_field", "note": "Patch loops chest/back", "src": ["skd_slick"] }
+      "sizes": [
+        "Medium",
+        "Large"
       ],
-      "storage": [ { "id": "elastic_cummerbund", "face": "cummerbund", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "rifle_multi", "count": null, "arrangement": "unspecified", "note": "4 cells per side; 5.56/7.62 mags, smoke, radio, TQ" } ], "src": ["skd_slick"] } ],
+      "armor": {
+        "plate_sizes": [
+          "M: Medium SAPI / 10x12",
+          "L: up to 10.5x13.5"
+        ],
+        "src": [
+          "skd_slick"
+        ],
+        "note": "SAPI, ESAPI, XSAPI, swimmer, shooter cut"
+      },
+      "mounting": {
+        "connectors": []
+      },
+      "accepts": [
+        {
+          "interface": "itw_qasm",
+          "note": "Laser-cut chest slots for ADAPT flaps and most chest rigs via ITW QASM (sold separately)",
+          "src": [
+            "skd_slick"
+          ]
+        },
+        {
+          "interface": "loop_field",
+          "note": "Patch loops chest/back",
+          "src": [
+            "skd_slick"
+          ]
+        }
+      ],
+      "storage": [
+        {
+          "id": "elastic_cummerbund",
+          "face": "cummerbund",
+          "insert_interfaces": [
+            "fixed_pouches"
+          ],
+          "capacity": [
+            {
+              "mag_format": "rifle_multi",
+              "count": null,
+              "arrangement": "unspecified",
+              "note": "4 cells per side; 5.56/7.62 mags, smoke, radio, TQ"
+            }
+          ],
+          "src": [
+            "skd_slick"
+          ]
+        }
+      ],
       "molle_fields": [
-        { "id": "front_bottom", "face": "front_bottom", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["skd_slick"] },
-        { "id": "rear_bottom", "face": "rear_bottom", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["skd_slick"] }
+        {
+          "id": "front_bottom",
+          "face": "front_bottom",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "skd_slick"
+          ]
+        },
+        {
+          "id": "rear_bottom",
+          "face": "rear_bottom",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "skd_slick"
+          ]
+        }
       ],
       "compatible": [
-        { "ref": "haley-d3crx", "relation": "accepts", "src": ["skd_slick"], "note": "Per HSP" },
-        { "ref": "haley-d3crm", "relation": "accepts", "src": ["skd_slick"], "note": "Per HSP" },
-        { "ref": "haley-thorax-molle-placard", "relation": "accepts", "src": ["skd_slick"], "note": "Per HSP" }
+        {
+          "ref": "haley-d3crx",
+          "relation": "accepts",
+          "src": [
+            "skd_slick"
+          ],
+          "note": "Per HSP"
+        },
+        {
+          "ref": "haley-d3crm",
+          "relation": "accepts",
+          "src": [
+            "skd_slick"
+          ],
+          "note": "Per HSP"
+        },
+        {
+          "ref": "haley-thorax-molle-placard",
+          "relation": "accepts",
+          "src": [
+            "skd_slick"
+          ],
+          "note": "Per HSP"
+        }
       ],
       "listings": [
-        { "retailer": "skdtac", "url": "https://skdtac.com/ferro-concepts-the-slickster", "price": 165.00, "currency": "USD", "in_stock": true },
-        { "retailer": "offbase", "url": "https://offbase.co/collections/ferro-concepts/products/ferro-concepts-slickster-plate-carrier", "price": 164.50, "currency": "USD", "in_stock": null }
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/ferro-concepts-the-slickster",
+          "price": 165,
+          "currency": "USD",
+          "in_stock": true
+        },
+        {
+          "retailer": "offbase",
+          "url": "https://offbase.co/collections/ferro-concepts/products/ferro-concepts-slickster-plate-carrier",
+          "price": 164.5,
+          "currency": "USD",
+          "in_stock": null
+        }
       ],
-      "unknowns": ["Slot counts", "QASM buckle size"]
+      "unknowns": [
+        "Slot counts",
+        "QASM buckle size"
+      ],
+      "loop_fields": [
+        {
+          "id": "chest",
+          "face": "front",
+          "width_in": null,
+          "height_in": null,
+          "src": [
+            "photo_ferro-slickster"
+          ],
+          "confidence": "derived",
+          "note": "Chest loop panel (size not published)"
+        },
+        {
+          "id": "cummerbund_front",
+          "face": "front",
+          "width_in": null,
+          "height_in": null,
+          "src": [
+            "photo_ferro-slickster"
+          ],
+          "confidence": "derived",
+          "note": "Cummerbund front loop (flap / placard area) (size not published)"
+        }
+      ]
     },
     {
       "id": "ferro-chesty-rig-wide-v2",
-      "model": "Chesty Rig Wide", "version": "V2", "category": "chest_rig",
-      "sku": { "value": "FER.420", "src": ["skd_chesty"] },
-      "msrp": { "amount": 135.00, "currency": "USD", "src": ["ferro_home", "skd_chesty"], "confidence": "confirmed", "note": "Mini V2 is $125" },
-      "weight": { "value": 10.83, "unit": "oz", "kind": "net", "src": ["skd_chesty"] },
+      "model": "Chesty Rig Wide",
+      "version": "V2",
+      "category": "chest_rig",
+      "sku": {
+        "value": "FER.420",
+        "src": [
+          "skd_chesty"
+        ]
+      },
+      "msrp": {
+        "amount": 135,
+        "currency": "USD",
+        "src": [
+          "ferro_home",
+          "skd_chesty"
+        ],
+        "confidence": "confirmed",
+        "note": "Mini V2 is $125"
+      },
+      "weight": {
+        "value": 10.83,
+        "unit": "oz",
+        "kind": "net",
+        "src": [
+          "skd_chesty"
+        ]
+      },
       "materials": "Integrated thermoplastic; metal tri-glides",
-      "mounting": { "connectors": [] },
+      "mounting": {
+        "connectors": []
+      },
       "accepts": [
-        { "interface": "g_hook", "note": "All ADAPT front flaps; 6x5 and 12x5 GP pockets", "src": ["skd_chesty"] }
+        {
+          "interface": "g_hook",
+          "note": "All ADAPT front flaps; 6x5 and 12x5 GP pockets",
+          "src": [
+            "skd_chesty"
+          ]
+        }
       ],
       "storage": [],
-      "molle_fields": [ { "id": "sides", "face": "sides", "webbing": "unspecified", "columns": 3, "rows": null, "src": ["skd_chesty", "rdsc_chesty"], "confidence": "confirmed", "note": "Ferro copy on two retailers: 'adding a third column of MOLLE, making them ideal for our 6x5 or 12x5 General Purpose Pockets'. Rigid side panels. Rows not published" } ],
+      "molle_fields": [
+        {
+          "id": "sides_left",
+          "face": "left_side",
+          "webbing": "laser_cut",
+          "columns": 3,
+          "rows": 4,
+          "below": {
+            "type": "unknown"
+          },
+          "src": [
+            "photo_ferro-chesty-rig-wide-v2"
+          ],
+          "confidence": "derived",
+          "note": "Laser-cut wing: 3 large-window columns; 4 one-inch rows from the wing height (Ferro publishes 3 columns)"
+        },
+        {
+          "id": "sides_right",
+          "face": "right_side",
+          "webbing": "laser_cut",
+          "columns": 3,
+          "rows": 4,
+          "below": {
+            "type": "unknown"
+          },
+          "src": [
+            "photo_ferro-chesty-rig-wide-v2"
+          ],
+          "confidence": "derived",
+          "note": "Laser-cut wing: 3 large-window columns; 4 one-inch rows from the wing height (Ferro publishes 3 columns)"
+        }
+      ],
       "compatible": [],
       "listings": [
-        { "retailer": "skdtac", "url": "https://skdtac.com/ferro-concepts-chesty-rig-wide-v2/", "price": 135.00, "currency": "USD", "in_stock": true },
-        { "retailer": "offbase", "url": "https://offbase.co/collections/ferro-concepts/products/ferro-concepts-chesty-rig-wide-harness-v2", "price": 134.50, "currency": "USD", "in_stock": null, "note": "Listed as 'Chesty Rig Wide Harness V2'" },
-        { "retailer": "rdsc", "url": "https://rdsc.ca/gear-kit/ferro-concepts/ferro-concepts-chesty-rig-wide-v2.html", "price": 199.99, "currency": "CAD", "in_stock": null, "note": "'As low as'" }
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/ferro-concepts-chesty-rig-wide-v2/",
+          "price": 135,
+          "currency": "USD",
+          "in_stock": true
+        },
+        {
+          "retailer": "offbase",
+          "url": "https://offbase.co/collections/ferro-concepts/products/ferro-concepts-chesty-rig-wide-harness-v2",
+          "price": 134.5,
+          "currency": "USD",
+          "in_stock": null,
+          "note": "Listed as 'Chesty Rig Wide Harness V2'"
+        },
+        {
+          "retailer": "rdsc",
+          "url": "https://rdsc.ca/gear-kit/ferro-concepts/ferro-concepts-chesty-rig-wide-v2.html",
+          "price": 199.99,
+          "currency": "CAD",
+          "in_stock": null,
+          "note": "'As low as'"
+        }
       ],
-      "unknowns": ["Dimensions", "Front attachment buckle type for flaps", "MOLLE rows"]
+      "unknowns": [
+        "Dimensions",
+        "Front attachment buckle type for flaps",
+        "MOLLE rows"
+      ],
+      "loop_fields": [
+        {
+          "id": "center",
+          "face": "front",
+          "width_in": 8.6,
+          "height_in": 5.4,
+          "src": [
+            "photo_ferro-chesty-rig-wide-v2"
+          ],
+          "confidence": "derived",
+          "note": "Centre loop panel (ADAPT flaps) (size scaled from the PALS columns in the same photo)"
+        }
+      ]
     }
   ],
   "inserts": [],
   "pouches": [
     {
       "id": "ferro-roll-1-trauma",
-      "model": "Roll 1 Trauma Pouch", "category": "pouch", "pouch_type": "medical",
-      "sku": { "value": "FER.300", "src": ["skd_roll1"] },
-      "msrp": { "amount": 85.00, "currency": "USD", "src": ["skd_roll1"], "note": "$85-90 by variant" },
+      "model": "Roll 1 Trauma Pouch",
+      "category": "pouch",
+      "pouch_type": "medical",
+      "sku": {
+        "value": "FER.300",
+        "src": [
+          "skd_roll1"
+        ]
+      },
+      "msrp": {
+        "amount": 85,
+        "currency": "USD",
+        "src": [
+          "skd_roll1"
+        ],
+        "note": "$85-90 by variant"
+      },
       "dimensions_in": null,
       "hook_backing_in": null,
       "attachment": "velcro_hook",
       "attachment_note": "Dangler: rides in the rear plate-bag opening, or any large enough loop field",
       "opening": "side",
       "capacity": [],
-      "src": ["skd_roll1"],
-      "listings": [ { "retailer": "skdtac", "url": "https://skdtac.com/ferro-concepts-roll-1-trauma-pouch/", "price": 85.00, "currency": "USD", "in_stock": true } ],
-      "unknowns": ["Dimensions", "Hook area size", "Weight"]
+      "src": [
+        "skd_roll1"
+      ],
+      "listings": [
+        {
+          "retailer": "skdtac",
+          "url": "https://skdtac.com/ferro-concepts-roll-1-trauma-pouch/",
+          "price": 85,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Hook area size",
+        "Weight"
+      ]
     }
   ]
 }

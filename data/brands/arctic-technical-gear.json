@@ -3,280 +3,1366 @@
   "as_of": "2026-11-30",
   "$note": "Canadian maker (made in Canada, Berry-compliant materials incl. Squadron laminate). Sold direct, priced in USD. Store-listing and product-page prices often disagree - product-page price used, listing noted. Many items made to order. Pages give capacities and column counts but rarely rows or dimensions.",
   "sources": [
-    { "id": "a_tcr", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/arctic-technical-gear/task-configurable-rig" },
-    { "id": "a_plac", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/tcr-placard-v2" },
-    { "id": "a_p3", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/tcr-3-panel" },
-    { "id": "a_p2", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/tcr-2-panel" },
-    { "id": "a_harn", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/tcr-harness" },
-    { "id": "a_belt", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/mod-belt-static" },
-    { "id": "a_modsaw", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/modsaw-pouch" },
-    { "id": "a_modsawz", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/modsaw-zip" },
-    { "id": "a_sgpz", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/stacked-gp-zip-pouch" },
-    { "id": "a_smodgp", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/stacked-modgp-pouch" },
-    { "id": "a_gpc", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/gpc-general-purpose-canteen-pouch" },
-    { "id": "a_tamp", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/tamp-tech-admin-med-pouch" },
-    { "id": "a_hnp", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/hybrid-nalgene-pouch-v2" },
-    { "id": "a_hmp", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/hmp-v2" },
-    { "id": "a_tq2", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/arctic-technical-gear/tq-pouch-v2" },
-    { "id": "a_tq3", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/tq-pouch-v3" },
-    { "id": "a_m67", "type": "manufacturer", "url": "https://www.arctictechnicalgear.com/product/m67-frag-pouch" },
-    { "id": "ssd_modsawz", "type": "review", "url": "https://soldiersystems.net/2025/07/24/arctic-technical-gear-modsaw-zip-pouch/" }
+    {
+      "id": "a_tcr",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/arctic-technical-gear/task-configurable-rig"
+    },
+    {
+      "id": "a_plac",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/tcr-placard-v2"
+    },
+    {
+      "id": "a_p3",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/tcr-3-panel"
+    },
+    {
+      "id": "a_p2",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/tcr-2-panel"
+    },
+    {
+      "id": "a_harn",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/tcr-harness"
+    },
+    {
+      "id": "a_belt",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/mod-belt-static"
+    },
+    {
+      "id": "a_modsaw",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/modsaw-pouch"
+    },
+    {
+      "id": "a_modsawz",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/modsaw-zip"
+    },
+    {
+      "id": "a_sgpz",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/stacked-gp-zip-pouch"
+    },
+    {
+      "id": "a_smodgp",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/stacked-modgp-pouch"
+    },
+    {
+      "id": "a_gpc",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/gpc-general-purpose-canteen-pouch"
+    },
+    {
+      "id": "a_tamp",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/tamp-tech-admin-med-pouch"
+    },
+    {
+      "id": "a_hnp",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/hybrid-nalgene-pouch-v2"
+    },
+    {
+      "id": "a_hmp",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/hmp-v2"
+    },
+    {
+      "id": "a_tq2",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/arctic-technical-gear/tq-pouch-v2"
+    },
+    {
+      "id": "a_tq3",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/tq-pouch-v3"
+    },
+    {
+      "id": "a_m67",
+      "type": "manufacturer",
+      "url": "https://www.arctictechnicalgear.com/product/m67-frag-pouch"
+    },
+    {
+      "id": "ssd_modsawz",
+      "type": "review",
+      "url": "https://soldiersystems.net/2025/07/24/arctic-technical-gear-modsaw-zip-pouch/"
+    },
+    {
+      "id": "photo_atg-mod-belt-static",
+      "type": "measured",
+      "url": "https://www.arctictechnicalgear.com/product/mod-belt-static",
+      "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+    }
   ],
   "records": [
     {
       "id": "atg-tcr-placard-v2",
-      "model": "TCR Placard", "version": "V2", "category": "placard",
-      "msrp": { "amount": 90.00, "currency": "USD", "src": ["a_plac"], "note": "Store listing shows $80" },
+      "model": "TCR Placard",
+      "version": "V2",
+      "category": "placard",
+      "msrp": {
+        "amount": 90,
+        "currency": "USD",
+        "src": [
+          "a_plac"
+        ],
+        "note": "Store listing shows $80"
+      },
       "materials": "Squadron laminate",
-      "colors": ["Multicam", "Ranger Green", "Coyote Brown", "Black"],
+      "colors": [
+        "Multicam",
+        "Ranger Green",
+        "Coyote Brown",
+        "Black"
+      ],
       "mounting": {
-        "hook_backing": { "width_in": null, "height_in": null, "src": ["a_plac"], "note": "'Hook velcro on back to attach to plate carriers'" },
+        "hook_backing": {
+          "width_in": null,
+          "height_in": null,
+          "src": [
+            "a_plac"
+          ],
+          "note": "'Hook velcro on back to attach to plate carriers'"
+        },
         "connectors": [
-          { "interface": "attach_point_half_inch", "count": 4, "src": ["a_plac"], "note": "All four sides; side-release hardware, FS Tubes or Tegris T-Connectors. Buckles included" },
-          { "interface": "firstspear_tubes", "src": ["a_plac"] },
-          { "interface": "tegris_t_connector", "src": ["a_plac"] }
+          {
+            "interface": "attach_point_half_inch",
+            "count": 4,
+            "src": [
+              "a_plac"
+            ],
+            "note": "All four sides; side-release hardware, FS Tubes or Tegris T-Connectors. Buckles included"
+          },
+          {
+            "interface": "firstspear_tubes",
+            "src": [
+              "a_plac"
+            ]
+          },
+          {
+            "interface": "tegris_t_connector",
+            "src": [
+              "a_plac"
+            ]
+          }
         ]
       },
-      "accepts": [ { "interface": "firstspear_tubes", "note": "Sides and bottom - for danglers", "src": ["a_plac"] } ],
+      "accepts": [
+        {
+          "interface": "firstspear_tubes",
+          "note": "Sides and bottom - for danglers",
+          "src": [
+            "a_plac"
+          ]
+        }
+      ],
       "storage": [
-        { "id": "main", "face": "inside", "insert_interfaces": ["loop_lined_pocket"],
-          "capacity": [
-            { "mag_format": "ar15_stanag", "count": 8, "arrangement": "unspecified", "note": "'Up to 8x 5.56' with shock cord; laser-cut holes let you divide it for mags / water / admin" },
-            { "mag_format": "sr25_308", "count": 3, "arrangement": "unspecified" }
+        {
+          "id": "main",
+          "face": "inside",
+          "insert_interfaces": [
+            "loop_lined_pocket"
           ],
-          "src": ["a_plac"], "confidence": "confirmed", "note": "Loop-lined; accepts industry-standard placard inserts" }
+          "capacity": [
+            {
+              "mag_format": "ar15_stanag",
+              "count": 8,
+              "arrangement": "unspecified",
+              "note": "'Up to 8x 5.56' with shock cord; laser-cut holes let you divide it for mags / water / admin"
+            },
+            {
+              "mag_format": "sr25_308",
+              "count": 3,
+              "arrangement": "unspecified"
+            }
+          ],
+          "src": [
+            "a_plac"
+          ],
+          "confidence": "confirmed",
+          "note": "Loop-lined; accepts industry-standard placard inserts"
+        }
       ],
       "molle_fields": [
-        { "id": "front", "face": "front", "webbing": "laser_cut", "columns": null, "rows": null, "below": { "type": "open" }, "src": ["a_plac"], "note": "'Molle mounting on the front and back'; counts not published" },
-        { "id": "rear", "face": "rear", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["a_plac"] }
+        {
+          "id": "front",
+          "face": "front",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "below": {
+            "type": "open"
+          },
+          "src": [
+            "a_plac"
+          ],
+          "note": "'Molle mounting on the front and back'; counts not published"
+        },
+        {
+          "id": "rear",
+          "face": "rear",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "a_plac"
+          ]
+        }
       ],
-      "loop_fields": [ { "id": "front_loop", "face": "front", "width_in": null, "height_in": null, "src": ["a_plac"], "note": "Loop on front and insides" } ],
+      "loop_fields": [
+        {
+          "id": "front_loop",
+          "face": "front",
+          "width_in": null,
+          "height_in": null,
+          "src": [
+            "a_plac"
+          ],
+          "note": "Loop on front and insides"
+        }
+      ],
       "compatible": [
-        { "ref": "atg-modsaw", "relation": "accepts", "src": ["a_plac"], "note": "MODSAW flap" },
-        { "ref": "atg-tcr-harness", "relation": "mounts_on", "src": ["a_tcr"] }
+        {
+          "ref": "atg-modsaw",
+          "relation": "accepts",
+          "src": [
+            "a_plac"
+          ],
+          "note": "MODSAW flap"
+        },
+        {
+          "ref": "atg-tcr-harness",
+          "relation": "mounts_on",
+          "src": [
+            "a_tcr"
+          ]
+        }
       ],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/tcr-placard-v2", "price": 90.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "Weight", "MOLLE counts", "Hook backing size"]
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/tcr-placard-v2",
+          "price": 90,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Weight",
+        "MOLLE counts",
+        "Hook backing size"
+      ]
     },
     {
       "id": "atg-tcr-3-panel",
-      "model": "TCR 3 Panel", "version": null, "category": "chest_rig_front",
-      "msrp": { "amount": 70.00, "currency": "USD", "src": ["a_p3"], "note": "Listing $60" },
-      "mounting": { "connectors": [ { "interface": "attach_point_half_inch", "count": 4, "src": ["a_p3"] }, { "interface": "firstspear_tubes", "src": ["a_p3"] }, { "interface": "tegris_t_connector", "src": ["a_p3"] } ] },
+      "model": "TCR 3 Panel",
+      "version": null,
+      "category": "chest_rig_front",
+      "msrp": {
+        "amount": 70,
+        "currency": "USD",
+        "src": [
+          "a_p3"
+        ],
+        "note": "Listing $60"
+      },
+      "mounting": {
+        "connectors": [
+          {
+            "interface": "attach_point_half_inch",
+            "count": 4,
+            "src": [
+              "a_p3"
+            ]
+          },
+          {
+            "interface": "firstspear_tubes",
+            "src": [
+              "a_p3"
+            ]
+          },
+          {
+            "interface": "tegris_t_connector",
+            "src": [
+              "a_p3"
+            ]
+          }
+        ]
+      },
       "accepts": [],
-      "storage": [ { "id": "main", "face": "inside", "insert_interfaces": ["loop_lined_pocket"], "capacity": [
-        { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row", "note": "With inserts (e.g. Kydex)" },
-        { "mag_format": "ar15_stanag", "count": 6, "arrangement": "unspecified", "note": "Shock cord only" } ], "src": ["a_p3"], "confidence": "confirmed" } ],
-      "molle_fields": [
-        { "id": "front", "face": "front", "webbing": "half_inch", "columns": null, "rows": null, "below": { "type": "open" }, "src": ["a_p3"], "note": "'1/2\" Molle/PALS on both sides'" },
-        { "id": "rear", "face": "rear", "webbing": "half_inch", "columns": null, "rows": null, "src": ["a_p3"] }
+      "storage": [
+        {
+          "id": "main",
+          "face": "inside",
+          "insert_interfaces": [
+            "loop_lined_pocket"
+          ],
+          "capacity": [
+            {
+              "mag_format": "ar15_stanag",
+              "count": 3,
+              "arrangement": "single_row",
+              "note": "With inserts (e.g. Kydex)"
+            },
+            {
+              "mag_format": "ar15_stanag",
+              "count": 6,
+              "arrangement": "unspecified",
+              "note": "Shock cord only"
+            }
+          ],
+          "src": [
+            "a_p3"
+          ],
+          "confidence": "confirmed"
+        }
       ],
-      "compatible": [ { "ref": "atg-tcr-harness", "relation": "mounts_on", "src": ["a_tcr"] } ],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/tcr-3-panel", "price": 70.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "MOLLE counts"]
+      "molle_fields": [
+        {
+          "id": "front",
+          "face": "front",
+          "webbing": "half_inch",
+          "columns": null,
+          "rows": null,
+          "below": {
+            "type": "open"
+          },
+          "src": [
+            "a_p3"
+          ],
+          "note": "'1/2\" Molle/PALS on both sides'"
+        },
+        {
+          "id": "rear",
+          "face": "rear",
+          "webbing": "half_inch",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "a_p3"
+          ]
+        }
+      ],
+      "compatible": [
+        {
+          "ref": "atg-tcr-harness",
+          "relation": "mounts_on",
+          "src": [
+            "a_tcr"
+          ]
+        }
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/tcr-3-panel",
+          "price": 70,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "MOLLE counts"
+      ]
     },
     {
       "id": "atg-tcr-2-panel",
-      "model": "TCR 2 Panel", "version": null, "category": "chest_rig_front",
-      "msrp": { "amount": 60.00, "currency": "USD", "src": ["a_p2"], "note": "Listing $50" },
-      "mounting": { "connectors": [ { "interface": "attach_point_half_inch", "count": 4, "src": ["a_p2"] }, { "interface": "firstspear_tubes", "src": ["a_p2"] }, { "interface": "tegris_t_connector", "src": ["a_p2"] } ] },
+      "model": "TCR 2 Panel",
+      "version": null,
+      "category": "chest_rig_front",
+      "msrp": {
+        "amount": 60,
+        "currency": "USD",
+        "src": [
+          "a_p2"
+        ],
+        "note": "Listing $50"
+      },
+      "mounting": {
+        "connectors": [
+          {
+            "interface": "attach_point_half_inch",
+            "count": 4,
+            "src": [
+              "a_p2"
+            ]
+          },
+          {
+            "interface": "firstspear_tubes",
+            "src": [
+              "a_p2"
+            ]
+          },
+          {
+            "interface": "tegris_t_connector",
+            "src": [
+              "a_p2"
+            ]
+          }
+        ]
+      },
       "accepts": [],
-      "storage": [ { "id": "main", "face": "inside", "insert_interfaces": ["loop_lined_pocket"], "capacity": [
-        { "mag_format": "ar15_stanag", "count": 2, "arrangement": "single_row", "note": "With inserts" },
-        { "mag_format": "ar15_stanag", "count": 4, "arrangement": "unspecified", "note": "Shock cord only" } ], "src": ["a_p2"], "confidence": "confirmed" } ],
-      "molle_fields": [
-        { "id": "front", "face": "front", "webbing": "half_inch", "columns": null, "rows": null, "below": { "type": "open" }, "src": ["a_p2"] },
-        { "id": "rear", "face": "rear", "webbing": "half_inch", "columns": null, "rows": null, "src": ["a_p2"] }
+      "storage": [
+        {
+          "id": "main",
+          "face": "inside",
+          "insert_interfaces": [
+            "loop_lined_pocket"
+          ],
+          "capacity": [
+            {
+              "mag_format": "ar15_stanag",
+              "count": 2,
+              "arrangement": "single_row",
+              "note": "With inserts"
+            },
+            {
+              "mag_format": "ar15_stanag",
+              "count": 4,
+              "arrangement": "unspecified",
+              "note": "Shock cord only"
+            }
+          ],
+          "src": [
+            "a_p2"
+          ],
+          "confidence": "confirmed"
+        }
       ],
-      "compatible": [ { "ref": "atg-tcr-harness", "relation": "mounts_on", "src": ["a_tcr"] } ],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/tcr-2-panel", "price": 60.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "MOLLE counts"]
+      "molle_fields": [
+        {
+          "id": "front",
+          "face": "front",
+          "webbing": "half_inch",
+          "columns": null,
+          "rows": null,
+          "below": {
+            "type": "open"
+          },
+          "src": [
+            "a_p2"
+          ]
+        },
+        {
+          "id": "rear",
+          "face": "rear",
+          "webbing": "half_inch",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "a_p2"
+          ]
+        }
+      ],
+      "compatible": [
+        {
+          "ref": "atg-tcr-harness",
+          "relation": "mounts_on",
+          "src": [
+            "a_tcr"
+          ]
+        }
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/tcr-2-panel",
+          "price": 60,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "MOLLE counts"
+      ]
     },
     {
       "id": "atg-tcr-harness",
-      "model": "TCR Harness", "version": null, "category": "harness",
-      "msrp": { "amount": 70.00, "currency": "USD", "src": ["a_harn"] },
+      "model": "TCR Harness",
+      "version": null,
+      "category": "harness",
+      "msrp": {
+        "amount": 70,
+        "currency": "USD",
+        "src": [
+          "a_harn"
+        ]
+      },
       "materials": "Squadron laminate",
-      "mounting": { "connectors": [] },
+      "mounting": {
+        "connectors": []
+      },
       "accepts": [
-        { "interface": "itw_qasm", "note": "QASM mounting holes for height adjustment or a PC-style backpack", "src": ["a_harn"] },
-        { "interface": "firstspear_tubes", "note": "Via TCR placard/panels", "src": ["a_tcr"] }
+        {
+          "interface": "itw_qasm",
+          "note": "QASM mounting holes for height adjustment or a PC-style backpack",
+          "src": [
+            "a_harn"
+          ]
+        },
+        {
+          "interface": "firstspear_tubes",
+          "note": "Via TCR placard/panels",
+          "src": [
+            "a_tcr"
+          ]
+        }
       ],
-      "storage": [], "molle_fields": [],
-      "loop_fields": [ { "id": "velcro", "face": "front", "width_in": null, "height_in": null, "src": ["a_harn"], "note": "'a velcro field' - side not stated" } ],
-      "features": [ { "id": "lbe_points", "description": "6 attachment points for a belt kit / LBE; 4 rear points for webbing", "src": ["a_harn"] } ],
+      "storage": [],
+      "molle_fields": [],
+      "loop_fields": [
+        {
+          "id": "velcro",
+          "face": "front",
+          "width_in": null,
+          "height_in": null,
+          "src": [
+            "a_harn"
+          ],
+          "note": "'a velcro field' - side not stated"
+        }
+      ],
+      "features": [
+        {
+          "id": "lbe_points",
+          "description": "6 attachment points for a belt kit / LBE; 4 rear points for webbing",
+          "src": [
+            "a_harn"
+          ]
+        }
+      ],
       "compatible": [
-        { "ref": "atg-tcr-placard-v2", "relation": "accepts", "src": ["a_tcr"] },
-        { "ref": "atg-tcr-3-panel", "relation": "accepts", "src": ["a_tcr"] },
-        { "ref": "atg-tcr-2-panel", "relation": "accepts", "src": ["a_tcr"] }
+        {
+          "ref": "atg-tcr-placard-v2",
+          "relation": "accepts",
+          "src": [
+            "a_tcr"
+          ]
+        },
+        {
+          "ref": "atg-tcr-3-panel",
+          "relation": "accepts",
+          "src": [
+            "a_tcr"
+          ]
+        },
+        {
+          "ref": "atg-tcr-2-panel",
+          "relation": "accepts",
+          "src": [
+            "a_tcr"
+          ]
+        }
       ],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/tcr-harness", "price": 70.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "Weight"]
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/tcr-harness",
+          "price": 70,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Weight"
+      ]
     },
     {
       "id": "atg-mod-belt-static",
-      "model": "MOD Belt 'Static'", "version": null, "category": "belt",
-      "msrp": { "amount": 170.00, "currency": "USD", "src": ["a_belt"], "note": "Listing $130; made to order" },
+      "model": "MOD Belt 'Static'",
+      "version": null,
+      "category": "belt",
+      "msrp": {
+        "amount": 170,
+        "currency": "USD",
+        "src": [
+          "a_belt"
+        ],
+        "note": "Listing $130; made to order"
+      },
       "materials": "1.4mm Curv core, Squadron laminate",
       "sizes": [
-        { "name": "Small", "waist_in": "29.5-43", "molle_overrides": { "outer": { "columns": 18 } } },
-        { "name": "Medium", "waist_in": "32.5-46", "molle_overrides": { "outer": { "columns": 20 } } },
-        { "name": "Large", "waist_in": "35.5-49", "molle_overrides": { "outer": { "columns": 22 } } },
-        { "name": "Extra Large", "waist_in": "38.5-52", "molle_overrides": { "outer": { "columns": 24 } } }
+        {
+          "name": "Small",
+          "waist_in": "29.5-43",
+          "molle_overrides": {
+            "outer": {
+              "columns": 18
+            }
+          }
+        },
+        {
+          "name": "Medium",
+          "waist_in": "32.5-46",
+          "molle_overrides": {
+            "outer": {
+              "columns": 20
+            }
+          }
+        },
+        {
+          "name": "Large",
+          "waist_in": "35.5-49",
+          "molle_overrides": {
+            "outer": {
+              "columns": 22
+            }
+          }
+        },
+        {
+          "name": "Extra Large",
+          "waist_in": "38.5-52",
+          "molle_overrides": {
+            "outer": {
+              "columns": 24
+            }
+          }
+        }
       ],
-      "dimensions": { "height_in": 2, "src": ["a_belt"] },
-      "mounting": { "connectors": [ { "interface": "buckle_1in", "src": ["a_belt"], "note": "ITW default; Cobra Pro / Cobra Sport / G-hooks swappable without tools" } ] },
-      "accepts": [ { "interface": "mod_belt_bolt", "note": "Bolt-on MOD pouches/accessories; expanders add 4 or 6 columns", "src": ["a_belt"] } ],
+      "dimensions": {
+        "height_in": 2,
+        "src": [
+          "a_belt"
+        ]
+      },
+      "mounting": {
+        "connectors": [
+          {
+            "interface": "buckle_1in",
+            "src": [
+              "a_belt"
+            ],
+            "note": "ITW default; Cobra Pro / Cobra Sport / G-hooks swappable without tools"
+          }
+        ]
+      },
+      "accepts": [
+        {
+          "interface": "mod_belt_bolt",
+          "note": "Bolt-on MOD pouches/accessories; expanders add 4 or 6 columns",
+          "src": [
+            "a_belt"
+          ]
+        }
+      ],
       "storage": [],
       "molle_fields": [
-        { "id": "outer", "face": "front", "webbing": "laser_cut", "columns": null, "columns_by_size": true, "rows": null, "below": { "type": "open" }, "src": ["a_belt"], "confidence": "confirmed", "note": "S18 / M20 / L22 / XL24 columns; 2in tall belt - rows not stated" }
+        {
+          "id": "outer",
+          "face": "front",
+          "webbing": "laser_cut",
+          "columns": null,
+          "columns_by_size": true,
+          "rows": 2,
+          "below": {
+            "type": "open"
+          },
+          "src": [
+            "a_belt",
+            "photo_atg-mod-belt-static"
+          ],
+          "confidence": "confirmed",
+          "note": "S18 / M20 / L22 / XL24 columns; 2in tall belt - rows not stated Rows: 2 (2in belt). Photo shows about 20 columns (Medium)."
+        }
       ],
       "compatible": [],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/mod-belt-static", "price": 170.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Weight", "Row count (2in height)", "Webbing assumed laser-cut laminate"]
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/mod-belt-static",
+          "price": 170,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Weight",
+        "Row count (2in height)",
+        "Webbing assumed laser-cut laminate"
+      ]
     }
   ],
   "inserts": [],
   "pouches": [
     {
-      "id": "atg-modsaw", "model": "MODSAW Pouch", "category": "pouch", "pouch_type": "gp",
-      "msrp": { "amount": 115.00, "currency": "USD", "src": ["a_modsaw"], "note": "$105 sale on product page; listing shows $65/$55" },
+      "id": "atg-modsaw",
+      "model": "MODSAW Pouch",
+      "category": "pouch",
+      "pouch_type": "gp",
+      "msrp": {
+        "amount": 115,
+        "currency": "USD",
+        "src": [
+          "a_modsaw"
+        ],
+        "note": "$105 sale on product page; listing shows $65/$55"
+      },
       "dimensions_in": null,
-      "footprint": { "columns": null, "columns_options": [3, 4], "height_rows": null, "strap_rows": null, "src": ["a_modsaw"], "confidence": "confirmed", "note": "'Three or four molle column mounting'" },
-      "attachment": "molle_straps", "attachment_note": "No sewn straps on the back: mount with MALICE clips, ONE-WRAP, 550 cord etc. (maker reply)",
-      "molle_fields": [ { "id": "sides", "face": "sides", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["a_modsaw"] } ],
-      "opening": "top", "orientations": ["vertical"],
-      "capacity": [], "src": ["a_modsaw"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/modsaw-pouch", "price": 115.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "Rows"]
-    },
-    {
-      "id": "atg-modsaw-zip", "model": "MODSAW Zip Pouch", "category": "pouch", "pouch_type": "gp",
-      "msrp": { "amount": 110.00, "currency": "USD", "src": ["a_modsawz"], "note": "Listing $95" },
-      "dimensions_in": { "h": 8, "w": 7.5, "d": 3.5, "src": ["a_modsawz", "ssd_modsawz"], "confidence": "confirmed" },
-      "footprint": { "columns": null, "columns_options": [4, 3], "height_rows": null, "strap_rows": null, "src": ["a_modsawz"], "confidence": "confirmed", "note": "'4 or 3 columns of Molle/PALS mountable'" },
-      "attachment": "molle_straps", "attachment_note": "Also bolts to the MOD Belt or mounts via side QASM buckles",
+      "footprint": {
+        "columns": null,
+        "columns_options": [
+          3,
+          4
+        ],
+        "height_rows": null,
+        "strap_rows": null,
+        "src": [
+          "a_modsaw"
+        ],
+        "confidence": "confirmed",
+        "note": "'Three or four molle column mounting'"
+      },
+      "attachment": "molle_straps",
+      "attachment_note": "No sewn straps on the back: mount with MALICE clips, ONE-WRAP, 550 cord etc. (maker reply)",
       "molle_fields": [
-        { "id": "left", "face": "left_side", "webbing": "laser_cut", "columns": 2, "rows": null, "src": ["a_modsawz"], "note": "'Dual Molle/PALS columns on sides'" },
-        { "id": "right", "face": "right_side", "webbing": "laser_cut", "columns": 2, "rows": null, "src": ["a_modsawz"] }
+        {
+          "id": "sides",
+          "face": "sides",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "a_modsaw"
+          ]
+        }
       ],
-      "opening": "top", "orientations": ["vertical"],
-      "capacity": [], "src": ["a_modsawz"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/modsaw-zip", "price": 110.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Side MOLLE rows"]
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [],
+      "src": [
+        "a_modsaw"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/modsaw-pouch",
+          "price": 115,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Rows"
+      ]
     },
     {
-      "id": "atg-stacked-gp-zip", "model": "Stacked GP Zip Pouch", "category": "pouch", "pouch_type": "gp",
-      "msrp": { "amount": 100.00, "currency": "USD", "src": ["a_sgpz"] },
+      "id": "atg-modsaw-zip",
+      "model": "MODSAW Zip Pouch",
+      "category": "pouch",
+      "pouch_type": "gp",
+      "msrp": {
+        "amount": 110,
+        "currency": "USD",
+        "src": [
+          "a_modsawz"
+        ],
+        "note": "Listing $95"
+      },
+      "dimensions_in": {
+        "h": 8,
+        "w": 7.5,
+        "d": 3.5,
+        "src": [
+          "a_modsawz",
+          "ssd_modsawz"
+        ],
+        "confidence": "confirmed"
+      },
+      "footprint": {
+        "columns": null,
+        "columns_options": [
+          4,
+          3
+        ],
+        "height_rows": null,
+        "strap_rows": null,
+        "src": [
+          "a_modsawz"
+        ],
+        "confidence": "confirmed",
+        "note": "'4 or 3 columns of Molle/PALS mountable'"
+      },
+      "attachment": "molle_straps",
+      "attachment_note": "Also bolts to the MOD Belt or mounts via side QASM buckles",
+      "molle_fields": [
+        {
+          "id": "left",
+          "face": "left_side",
+          "webbing": "laser_cut",
+          "columns": 2,
+          "rows": null,
+          "src": [
+            "a_modsawz"
+          ],
+          "note": "'Dual Molle/PALS columns on sides'"
+        },
+        {
+          "id": "right",
+          "face": "right_side",
+          "webbing": "laser_cut",
+          "columns": 2,
+          "rows": null,
+          "src": [
+            "a_modsawz"
+          ]
+        }
+      ],
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [],
+      "src": [
+        "a_modsawz"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/modsaw-zip",
+          "price": 110,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Side MOLLE rows"
+      ]
+    },
+    {
+      "id": "atg-stacked-gp-zip",
+      "model": "Stacked GP Zip Pouch",
+      "category": "pouch",
+      "pouch_type": "gp",
+      "msrp": {
+        "amount": 100,
+        "currency": "USD",
+        "src": [
+          "a_sgpz"
+        ]
+      },
       "dimensions_in": null,
-      "footprint": { "columns": null, "columns_options": [4, 3], "height_rows": null, "strap_rows": null, "src": ["a_sgpz"], "confidence": "confirmed" },
+      "footprint": {
+        "columns": null,
+        "columns_options": [
+          4,
+          3
+        ],
+        "height_rows": null,
+        "strap_rows": null,
+        "src": [
+          "a_sgpz"
+        ],
+        "confidence": "confirmed"
+      },
       "attachment": "molle_straps",
       "molle_fields": [
-        { "id": "sides", "face": "sides", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["a_sgpz"] },
-        { "id": "bottom", "face": "bottom", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["a_sgpz"] }
+        {
+          "id": "sides",
+          "face": "sides",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "a_sgpz"
+          ]
+        },
+        {
+          "id": "bottom",
+          "face": "bottom",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "a_sgpz"
+          ]
+        }
       ],
-      "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "ar15_stanag", "count": 2, "arrangement": "single_row", "note": "Rear loop-lined pocket; or 7.62 + 9mm" } ],
-      "src": ["a_sgpz"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/stacked-gp-zip-pouch", "price": 100.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions"]
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "ar15_stanag",
+          "count": 2,
+          "arrangement": "single_row",
+          "note": "Rear loop-lined pocket; or 7.62 + 9mm"
+        }
+      ],
+      "src": [
+        "a_sgpz"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/stacked-gp-zip-pouch",
+          "price": 100,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions"
+      ]
     },
     {
-      "id": "atg-stacked-modgp", "model": "Stacked MODGP Pouch", "category": "pouch", "pouch_type": "gp",
-      "msrp": { "amount": 125.00, "currency": "USD", "src": ["a_smodgp"], "note": "Listing $90" },
+      "id": "atg-stacked-modgp",
+      "model": "Stacked MODGP Pouch",
+      "category": "pouch",
+      "pouch_type": "gp",
+      "msrp": {
+        "amount": 125,
+        "currency": "USD",
+        "src": [
+          "a_smodgp"
+        ],
+        "note": "Listing $90"
+      },
       "dimensions_in": null,
-      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "footprint": {
+        "columns": null,
+        "height_rows": null,
+        "strap_rows": null
+      },
       "attachment": "molle_straps",
-      "molle_fields": [ { "id": "sides", "face": "sides", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["a_smodgp"] } ],
-      "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "ar15_stanag", "count": 2, "arrangement": "single_row", "note": "Rear pocket; or 1x 7.62 + pistol" } ],
-      "src": ["a_smodgp"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/stacked-modgp-pouch", "price": 125.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "Footprint"]
+      "molle_fields": [
+        {
+          "id": "sides",
+          "face": "sides",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "a_smodgp"
+          ]
+        }
+      ],
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "ar15_stanag",
+          "count": 2,
+          "arrangement": "single_row",
+          "note": "Rear pocket; or 1x 7.62 + pistol"
+        }
+      ],
+      "src": [
+        "a_smodgp"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/stacked-modgp-pouch",
+          "price": 125,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Footprint"
+      ]
     },
     {
-      "id": "atg-gpc", "model": "GPC General Purpose Canteen Pouch", "category": "pouch", "pouch_type": "gp",
-      "msrp": { "amount": 65.00, "currency": "USD", "src": ["a_gpc"] },
+      "id": "atg-gpc",
+      "model": "GPC General Purpose Canteen Pouch",
+      "category": "pouch",
+      "pouch_type": "gp",
+      "msrp": {
+        "amount": 65,
+        "currency": "USD",
+        "src": [
+          "a_gpc"
+        ]
+      },
       "dimensions_in": null,
-      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "footprint": {
+        "columns": null,
+        "height_rows": null,
+        "strap_rows": null
+      },
       "attachment": "molle_straps",
-      "molle_fields": [ { "id": "sides", "face": "sides", "webbing": "laser_cut", "columns": 2, "rows": null, "src": ["a_gpc"], "note": "'Two columns of Molle on sides'" } ],
-      "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "ar15_stanag", "count": 5, "arrangement": "unspecified" }, { "mag_format": "sr25_308", "count": 3, "arrangement": "unspecified" } ],
-      "src": ["a_gpc"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/gpc-general-purpose-canteen-pouch", "price": 65.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "Footprint"]
+      "molle_fields": [
+        {
+          "id": "sides",
+          "face": "sides",
+          "webbing": "laser_cut",
+          "columns": 2,
+          "rows": null,
+          "src": [
+            "a_gpc"
+          ],
+          "note": "'Two columns of Molle on sides'"
+        }
+      ],
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "ar15_stanag",
+          "count": 5,
+          "arrangement": "unspecified"
+        },
+        {
+          "mag_format": "sr25_308",
+          "count": 3,
+          "arrangement": "unspecified"
+        }
+      ],
+      "src": [
+        "a_gpc"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/gpc-general-purpose-canteen-pouch",
+          "price": 65,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Footprint"
+      ]
     },
     {
-      "id": "atg-tamp", "model": "TAMP (Tech Admin Med Pouch)", "category": "pouch", "pouch_type": "admin",
-      "msrp": { "amount": 120.00, "currency": "USD", "src": ["a_tamp"], "note": "Listing $80; price depends on Curv inserts" },
+      "id": "atg-tamp",
+      "model": "TAMP (Tech Admin Med Pouch)",
+      "category": "pouch",
+      "pouch_type": "admin",
+      "msrp": {
+        "amount": 120,
+        "currency": "USD",
+        "src": [
+          "a_tamp"
+        ],
+        "note": "Listing $80; price depends on Curv inserts"
+      },
       "dimensions_in": null,
-      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
-      "attachment": "molle_straps", "attachment_note": "PALS or MOD Belt; optional dangler adapter",
-      "molle_fields": [ { "id": "front", "face": "front", "webbing": "laser_cut", "columns": null, "rows": null, "below": { "type": "open" }, "src": ["a_tamp"], "note": "'ATAK/EUD mountable molle on front'" } ],
-      "opening": "front", "orientations": ["vertical"],
-      "capacity": [], "src": ["a_tamp"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/tamp-tech-admin-med-pouch", "price": 120.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "Footprint", "Front MOLLE counts"]
-    },
-    {
-      "id": "atg-hybrid-nalgene-v2", "model": "Hybrid Nalgene Pouch V2", "category": "pouch", "pouch_type": "gp",
-      "msrp": { "amount": 60.00, "currency": "USD", "src": ["a_hnp"] },
-      "dimensions_in": null,
-      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
-      "attachment": "molle_straps", "attachment_note": "Optional laminate MOLLE straps",
-      "molle_fields": [ { "id": "sides", "face": "sides", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["a_hnp"] } ],
-      "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "ar15_stanag", "count": 4, "arrangement": "unspecified" }, { "mag_format": "sr25_308", "count": 2, "arrangement": "unspecified" } ],
-      "src": ["a_hnp"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/hybrid-nalgene-pouch-v2", "price": 60.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "Footprint"]
-    },
-    {
-      "id": "atg-hmp-v2", "model": "HMP (Hybrid Magazine Pouch) V2", "category": "pouch", "pouch_type": "rifle_mag",
-      "msrp": { "amount": 51.00, "currency": "USD", "src": ["a_hmp"], "note": "Listing $40" },
-      "dimensions_in": null,
-      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
-      "attachment": "molle_straps", "attachment_note": "Optional laminate MOLLE straps",
-      "molle_fields": [ { "id": "sides", "face": "sides", "webbing": "laser_cut", "columns": null, "rows": null, "src": ["a_hmp"], "note": "'Two and one columns of Molle/PALS slots on both sides'" } ],
-      "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "ar15_stanag", "count": 2, "arrangement": "double_stack" }, { "mag_format": "sr25_308", "count": 1, "arrangement": "single_row" } ],
-      "src": ["a_hmp"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/hmp-v2", "price": 51.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Dimensions", "Footprint"]
-    },
-    {
-      "id": "atg-tq-pouch-v2", "model": "TQ Pouch V2", "category": "pouch", "pouch_type": "medical",
-      "msrp": { "amount": 35.00, "currency": "USD", "src": ["a_tq2"] },
-      "dimensions_in": null,
-      "footprint": { "columns": null, "height_rows": null, "strap_rows": null, "note": "1/2in MOLLE on rear for belt or standard PALS" },
+      "footprint": {
+        "columns": null,
+        "height_rows": null,
+        "strap_rows": null
+      },
       "attachment": "molle_straps",
-      "opening": "top", "orientations": ["vertical"],
-      "capacity": [], "src": ["a_tq2"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/arctic-technical-gear/tq-pouch-v2", "price": 35.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Footprint", "Dimensions"]
+      "attachment_note": "PALS or MOD Belt; optional dangler adapter",
+      "molle_fields": [
+        {
+          "id": "front",
+          "face": "front",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "below": {
+            "type": "open"
+          },
+          "src": [
+            "a_tamp"
+          ],
+          "note": "'ATAK/EUD mountable molle on front'"
+        }
+      ],
+      "opening": "front",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [],
+      "src": [
+        "a_tamp"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/tamp-tech-admin-med-pouch",
+          "price": 120,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Footprint",
+        "Front MOLLE counts"
+      ]
     },
     {
-      "id": "atg-tq-pouch-v3", "model": "TQ Pouch V3", "category": "pouch", "pouch_type": "medical",
-      "msrp": { "amount": 40.00, "currency": "USD", "src": ["a_tq3"], "note": "$35 sale" },
+      "id": "atg-hybrid-nalgene-v2",
+      "model": "Hybrid Nalgene Pouch V2",
+      "category": "pouch",
+      "pouch_type": "gp",
+      "msrp": {
+        "amount": 60,
+        "currency": "USD",
+        "src": [
+          "a_hnp"
+        ]
+      },
       "dimensions_in": null,
-      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "footprint": {
+        "columns": null,
+        "height_rows": null,
+        "strap_rows": null
+      },
       "attachment": "molle_straps",
-      "opening": "top", "orientations": ["vertical", "horizontal"],
-      "capacity": [], "src": ["a_tq3"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/tq-pouch-v3", "price": 35.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Footprint", "Dimensions"]
+      "attachment_note": "Optional laminate MOLLE straps",
+      "molle_fields": [
+        {
+          "id": "sides",
+          "face": "sides",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "a_hnp"
+          ]
+        }
+      ],
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "ar15_stanag",
+          "count": 4,
+          "arrangement": "unspecified"
+        },
+        {
+          "mag_format": "sr25_308",
+          "count": 2,
+          "arrangement": "unspecified"
+        }
+      ],
+      "src": [
+        "a_hnp"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/hybrid-nalgene-pouch-v2",
+          "price": 60,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Footprint"
+      ]
     },
     {
-      "id": "atg-m67-frag", "model": "M67 Frag Pouch", "category": "pouch", "pouch_type": "grenade",
-      "msrp": { "amount": 35.00, "currency": "USD", "src": ["a_m67"], "note": "$27 sale" },
+      "id": "atg-hmp-v2",
+      "model": "HMP (Hybrid Magazine Pouch) V2",
+      "category": "pouch",
+      "pouch_type": "rifle_mag",
+      "msrp": {
+        "amount": 51,
+        "currency": "USD",
+        "src": [
+          "a_hmp"
+        ],
+        "note": "Listing $40"
+      },
       "dimensions_in": null,
-      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
-      "attachment": "molle_straps", "attachment_note": "MOD Belt holes; PALS method not stated",
-      "opening": "top", "orientations": ["vertical"],
-      "capacity": [], "src": ["a_m67"],
-      "listings": [ { "retailer": "atg_direct", "url": "https://www.arctictechnicalgear.com/product/m67-frag-pouch", "price": 27.00, "currency": "USD", "in_stock": null } ],
-      "unknowns": ["Footprint", "Dimensions"]
+      "footprint": {
+        "columns": null,
+        "height_rows": null,
+        "strap_rows": null
+      },
+      "attachment": "molle_straps",
+      "attachment_note": "Optional laminate MOLLE straps",
+      "molle_fields": [
+        {
+          "id": "sides",
+          "face": "sides",
+          "webbing": "laser_cut",
+          "columns": null,
+          "rows": null,
+          "src": [
+            "a_hmp"
+          ],
+          "note": "'Two and one columns of Molle/PALS slots on both sides'"
+        }
+      ],
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "ar15_stanag",
+          "count": 2,
+          "arrangement": "double_stack"
+        },
+        {
+          "mag_format": "sr25_308",
+          "count": 1,
+          "arrangement": "single_row"
+        }
+      ],
+      "src": [
+        "a_hmp"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/hmp-v2",
+          "price": 51,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Dimensions",
+        "Footprint"
+      ]
+    },
+    {
+      "id": "atg-tq-pouch-v2",
+      "model": "TQ Pouch V2",
+      "category": "pouch",
+      "pouch_type": "medical",
+      "msrp": {
+        "amount": 35,
+        "currency": "USD",
+        "src": [
+          "a_tq2"
+        ]
+      },
+      "dimensions_in": null,
+      "footprint": {
+        "columns": null,
+        "height_rows": null,
+        "strap_rows": null,
+        "note": "1/2in MOLLE on rear for belt or standard PALS"
+      },
+      "attachment": "molle_straps",
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [],
+      "src": [
+        "a_tq2"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/arctic-technical-gear/tq-pouch-v2",
+          "price": 35,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Footprint",
+        "Dimensions"
+      ]
+    },
+    {
+      "id": "atg-tq-pouch-v3",
+      "model": "TQ Pouch V3",
+      "category": "pouch",
+      "pouch_type": "medical",
+      "msrp": {
+        "amount": 40,
+        "currency": "USD",
+        "src": [
+          "a_tq3"
+        ],
+        "note": "$35 sale"
+      },
+      "dimensions_in": null,
+      "footprint": {
+        "columns": null,
+        "height_rows": null,
+        "strap_rows": null
+      },
+      "attachment": "molle_straps",
+      "opening": "top",
+      "orientations": [
+        "vertical",
+        "horizontal"
+      ],
+      "capacity": [],
+      "src": [
+        "a_tq3"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/tq-pouch-v3",
+          "price": 35,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Footprint",
+        "Dimensions"
+      ]
+    },
+    {
+      "id": "atg-m67-frag",
+      "model": "M67 Frag Pouch",
+      "category": "pouch",
+      "pouch_type": "grenade",
+      "msrp": {
+        "amount": 35,
+        "currency": "USD",
+        "src": [
+          "a_m67"
+        ],
+        "note": "$27 sale"
+      },
+      "dimensions_in": null,
+      "footprint": {
+        "columns": null,
+        "height_rows": null,
+        "strap_rows": null
+      },
+      "attachment": "molle_straps",
+      "attachment_note": "MOD Belt holes; PALS method not stated",
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [],
+      "src": [
+        "a_m67"
+      ],
+      "listings": [
+        {
+          "retailer": "atg_direct",
+          "url": "https://www.arctictechnicalgear.com/product/m67-frag-pouch",
+          "price": 27,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
+      "unknowns": [
+        "Footprint",
+        "Dimensions"
+      ]
     }
   ]
 }

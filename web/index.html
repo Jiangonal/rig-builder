@@ -22,7 +22,7 @@
   <main class="layout">
     <!-- Left: platforms -->
     <aside class="panel left">
-      <h2>1 · Platform</h2>
+      <h2 class="step"><span class="num">1</span> Pick a rig, placard or carrier</h2>
       <input id="platform-search" type="search" placeholder="Search rigs, placards, carriers…">
       <div class="chips" id="platform-cats"></div>
       <ul id="platform-list" class="list"></ul>
@@ -35,7 +35,7 @@
       <div id="board" class="board"></div>
       <div id="selection" class="selection"></div>
       <div class="checks-wrap">
-        <h2>Compatibility checks <span id="overall" class="pill"></span></h2>
+        <h2 class="status-head">Fit check <span id="overall" class="pill"></span></h2>
         <div id="checks"></div>
       </div>
       <div class="checks-wrap fit-wrap">
@@ -46,7 +46,7 @@
 
     <!-- Right: catalog + summary -->
     <aside class="panel right">
-      <h2>2 · Pouches <span class="muted small">drag onto the grid</span></h2>
+      <h2 class="step"><span class="num">2</span> Drag pouches onto the photo</h2>
       <input id="pouch-search" type="search" placeholder="Search pouches, brands, mags…">
       <div class="filters">
         <select id="pouch-brand"><option value="">All brands</option></select>

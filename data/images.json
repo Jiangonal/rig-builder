@@ -56,18 +56,29 @@
     ]
   },
   "atg-mod-belt-static": {
-    "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_4453-1920w.jpg",
+    "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_4442-640w.jpg",
     "page": "https://www.arctictechnicalgear.com/product/mod-belt-static",
     "size": [
       1920,
       1920
     ],
     "trim": [
-      0.0125,
-      0.44,
-      0.98,
-      0.54
-    ]
+      0.0075,
+      0.4825,
+      0.9775,
+      0.4975
+    ],
+    "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_4442-1920w.jpg",
+    "front_pick": "straight-on platform photo chosen from the product gallery (2026-12-01)",
+    "grid": {
+      "outer": [
+        0.088,
+        0.495,
+        0.866,
+        0.057
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "crye-jpc-2-0": {
     "url": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -82,7 +93,24 @@
       0.7275,
       0.88
     ],
-    "full": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+    "full": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200",
+    "grid": {
+      "front_upper": [
+        0.29,
+        0.32,
+        0.24,
+        0.145
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks",
+    "loops": {
+      "front_flap": [
+        0.155,
+        0.51,
+        0.49,
+        0.38
+      ]
+    }
   },
   "crye-avs-harness": {
     "url": "https://www.cryeprecision.com/site/crye/items/AVSHA1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -112,7 +140,24 @@
       0.8275,
       0.8725
     ],
-    "full": "https://www.cryeprecision.com/site/crye/items/AVSPS4_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+    "full": "https://www.cryeprecision.com/site/crye/items/AVSPS4_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200",
+    "grid": {
+      "front_upper": [
+        0.5,
+        0.26,
+        0.29,
+        0.165
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks",
+    "loops": {
+      "front_flap": [
+        0.41,
+        0.53,
+        0.48,
+        0.36
+      ]
+    }
   },
   "crye-avs-plate-pouch-mbav": {
     "url": "https://www.cryeprecision.com/site/crye/items/AVSPS3_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -127,7 +172,24 @@
       0.8025,
       0.88
     ],
-    "full": "https://www.cryeprecision.com/site/crye/items/AVSPS3_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+    "full": "https://www.cryeprecision.com/site/crye/items/AVSPS3_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200",
+    "grid": {
+      "front_upper": [
+        0.44,
+        0.27,
+        0.32,
+        0.18
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks",
+    "loops": {
+      "front_flap": [
+        0.32,
+        0.555,
+        0.53,
+        0.34
+      ]
+    }
   },
   "crye-avs-flap-molle": {
     "url": "https://www.cryeprecision.com/site/crye/items/AVSDF1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -142,7 +204,16 @@
       0.94,
       0.87
     ],
-    "full": "https://www.cryeprecision.com/site/crye/items/AVSDF1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200"
+    "full": "https://www.cryeprecision.com/site/crye/items/AVSDF1_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=1200&resizew=1200",
+    "grid": {
+      "front": [
+        0.136,
+        0.247,
+        0.716,
+        0.397
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "crye-avs-flap-m4": {
     "url": "https://www.cryeprecision.com/site/crye/items/AVSDF2_110-90-MULTICAMBLACK-01.png?resizeid=5&resizeh=687&resizew=687",
@@ -202,7 +273,21 @@
       0.8516,
       0.9086
     ],
-    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13642/images/65028/ferro-FCPC-V6-Multicam-shadow-product-web__87041.1790794644.1280.1280.png?c=1"
+    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13642/images/65028/ferro-FCPC-V6-Multicam-shadow-product-web__87041.1790794644.1280.1280.png?c=1",
+    "loops": {
+      "chest": [
+        0.19,
+        0.33,
+        0.31,
+        0.19
+      ],
+      "front_flap": [
+        0.1,
+        0.6,
+        0.48,
+        0.28
+      ]
+    }
   },
   "ferro-fcpc-v5-base": {
     "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11027/images/58722/FER.180-7__23175.1732118241.386.513.jpg?c=1",
@@ -217,7 +302,30 @@
       0.9241,
       0.7247
     ],
-    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11027/images/58722/FER.180-7__23175.1732118241.1280.1280.jpg?c=1"
+    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11027/images/58722/FER.180-7__23175.1732118241.1280.1280.jpg?c=1",
+    "grid": {
+      "front": [
+        0.152,
+        0.4,
+        0.229,
+        0.137
+      ],
+      "rear": [
+        0.573,
+        0.367,
+        0.323,
+        0.433
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks",
+    "loops": {
+      "front_flap": [
+        0.058,
+        0.613,
+        0.393,
+        0.219
+      ]
+    }
   },
   "ferro-slickster": {
     "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10922/images/58530/FER.121-5__53845.1611094785.386.513.jpg?c=1",
@@ -232,7 +340,21 @@
       0.8646,
       0.8677
     ],
-    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10922/images/58530/FER.121-5__53845.1611094785.1280.1280.jpg?c=1"
+    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10922/images/58530/FER.121-5__53845.1611094785.1280.1280.jpg?c=1",
+    "loops": {
+      "chest": [
+        0.37,
+        0.36,
+        0.28,
+        0.175
+      ],
+      "cummerbund_front": [
+        0.28,
+        0.635,
+        0.46,
+        0.27
+      ]
+    }
   },
   "ferro-chesty-rig-wide-v2": {
     "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13282/images/62453/Screenshot_2024-03-03_134307__18450.1726257229.386.513.png?c=1",
@@ -247,7 +369,30 @@
       0.8956,
       0.7864
     ],
-    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13282/images/62453/Screenshot_2024-03-03_134307__18450.1726257229.1280.1280.png?c=1"
+    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13282/images/62453/Screenshot_2024-03-03_134307__18450.1726257229.1280.1280.png?c=1",
+    "grid": {
+      "sides_left": [
+        0.16,
+        0.6,
+        0.175,
+        0.22
+      ],
+      "sides_right": [
+        0.685,
+        0.6,
+        0.175,
+        0.22
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks",
+    "loops": {
+      "center": [
+        0.345,
+        0.555,
+        0.335,
+        0.295
+      ]
+    }
   },
   "haley-d3crx": {
     "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_d3crx-1-1-00-base-2000x2000.png",
@@ -292,7 +437,21 @@
       0.62,
       0.8238
     ],
-    "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_tpc_ic-1-1-blk-base-2000x2000.png"
+    "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_tpc_ic-1-1-blk-base-2000x2000.png",
+    "loops": {
+      "chest": [
+        0.31,
+        0.26,
+        0.31,
+        0.15
+      ],
+      "front_flap": [
+        0.21,
+        0.53,
+        0.52,
+        0.34
+      ]
+    }
   },
   "haley-thorax-molle-placard": {
     "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/t/p/tpc_mp-1-base-2000x2000.png",
@@ -393,7 +552,22 @@
       0.11,
       0.8375,
       0.7925
-    ]
+    ],
+    "grid": {
+      "front_upper": [
+        0.282,
+        0.365,
+        0.44,
+        0.271
+      ],
+      "front": [
+        0.11,
+        0.64,
+        0.771,
+        0.222
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "sord-scs-chest-rig-back": {
     "url": "https://www.sordaustralia.com/assets/full/SAPF017.jpg?20210309030320",
@@ -506,7 +680,16 @@
       0.6754,
       0.4604
     ],
-    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13610/images/64703/MC__64128__94682.1775181337.1280.1280.jpg?c=1"
+    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13610/images/64703/MC__64128__94682.1775181337.1280.1280.jpg?c=1",
+    "grid": {
+      "front": [
+        0.231,
+        0.409,
+        0.54,
+        0.241
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "spiritus-micro-fight-chassis-mk5": {
     "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13065/images/60473/12336_source_1645759186__16650.1645810652.386.513.jpg?c=1",
@@ -521,7 +704,16 @@
       0.7558,
       0.4708
     ],
-    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13065/images/60473/12336_source_1645759186__16650.1645810652.1280.1280.jpg?c=1"
+    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13065/images/60473/12336_source_1645759186__16650.1645810652.1280.1280.jpg?c=1",
+    "grid": {
+      "front": [
+        0.256,
+        0.462,
+        0.501,
+        0.224
+      ]
+    },
+    "grid_note": "Measured on the maker photo with 1% ticks"
   },
   "spiritus-lv119-overt-rear": {
     "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11342/images/47662/SPI.141-2__58264.1698251564.386.513.jpg?c=1",
@@ -661,7 +853,7 @@
     "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo; the browser perspective-corrects the face onto the footprint"
   },
   "atg-stacked-modgp": {
-    "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06566-2-640w.jpg",
+    "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06563-2-640w.jpg",
     "page": "https://www.arctictechnicalgear.com/product/stacked-modgp-pouch",
     "size": [
       1920,
@@ -673,20 +865,39 @@
       0.7925,
       0.9225
     ],
-    "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06566-2-1920w.jpg",
+    "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06563-2-1920w.jpg",
     "body": [
+      0.34,
       0.24,
-      0.22,
-      0.55,
-      0.61
+      0.41,
+      0.62
     ],
     "show": [
+      0.34,
       0.24,
-      0.12,
-      0.55,
-      0.71
+      0.41,
+      0.62
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on front view (audit 2026-12-01: previous pick showed the back or clutter); boxes measured by eye",
+    "quad": [
+      [
+        0.34,
+        0.24
+      ],
+      [
+        0.74,
+        0.3
+      ],
+      [
+        0.75,
+        0.77
+      ],
+      [
+        0.39,
+        0.86
+      ]
+    ],
+    "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo"
   },
   "atg-gpc": {
     "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_1576-640w.jpg",
@@ -801,16 +1012,16 @@
     "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye",
     "quad": [
       [
-        0.66,
-        0.29
+        0.63,
+        0.3
       ],
       [
-        0.8,
+        0.71,
         0.45
       ],
       [
-        0.27,
-        0.69
+        0.34,
+        0.63
       ],
       [
         0.17,
@@ -1344,7 +1555,7 @@
     "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
   "haley-single-rifle-mag": {
-    "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_rm_mp2-2-1-ws02-2000x2000.png",
+    "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_rm_mp2-2-1-ws03-2000x2000.png",
     "page": "https://haleystrategic.com/single-rifle-mag-pouch",
     "size": [
       2000,
@@ -1356,20 +1567,20 @@
       0.4162,
       0.8238
     ],
-    "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_rm_mp2-2-1-ws02-2000x2000.png",
+    "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_rm_mp2-2-1-ws03-2000x2000.png",
     "body": [
-      0.38,
-      0.47,
-      0.24,
-      0.42
+      0.3,
+      0.45,
+      0.3,
+      0.41
     ],
     "show": [
-      0.38,
-      0.08,
-      0.24,
-      0.81
+      0.3,
+      0.1,
+      0.3,
+      0.76
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on front view (audit 2026-12-01: previous pick showed the back or clutter); boxes measured by eye"
   },
   "haley-single-pistol-mag-v2": {
     "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_pm-2-1-ws11-2000x2000.png",
@@ -1400,11 +1611,11 @@
     "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
   "haley-gp-flap-small": {
-    "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_gpflap-1-sm-ws02-2000x2000.png",
+    "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_gpflap-1-sm-ws01-2000x2000_1.png",
     "page": "https://haleystrategic.com/gp-flap-pouch-small",
     "size": [
-      2000,
-      2000
+      1200,
+      1200
     ],
     "trim": [
       0.0843,
@@ -1412,20 +1623,20 @@
       0.8125,
       0.9143
     ],
-    "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_gpflap-1-sm-ws02-2000x2000.png",
+    "full": "https://haleystrategic.com/media/catalog/product/p/o/pouch_gpflap-1-sm-ws01-2000x2000_1.png",
     "body": [
+      0.11,
+      0.06,
       0.24,
-      0.47,
-      0.25,
-      0.45
+      0.41
     ],
     "show": [
+      0.11,
+      0.06,
       0.24,
-      0.07,
-      0.25,
-      0.85
+      0.41
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on front view (audit 2026-12-01: previous pick showed the back or clutter); boxes measured by eye"
   },
   "haley-padded-prc": {
     "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/o/pouch_prcp_padded-1-1-base-2000x2000.png",

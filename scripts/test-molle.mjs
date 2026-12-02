@@ -150,9 +150,9 @@ test("footprint derived from inches is flagged", () => {
 test("SORD SCS front: needs a size, then uses the size's column count", () => {
   const p = P["sord-scs-chest-rig-front"];
   assert.equal(lvl(checkLayout(p, T, [at("mag2x4", "front", 0, 0)]), "size_required"), "unknown");
-  // Rows are unpublished -> still unknown until the user enters them
+  // Rows were counted from the photo (6); columns still follow the size: L = 18 fits cols 15-16, M = 16 doesn't
   const r = checkLayout(p, T, [at("mag2x4", "front", 15, 0)], { size: "Large" });
-  assert.equal(lvl(r, "grid_unknown"), "unknown");
+  assert.ok(!codes(r).includes("out_of_bounds_x"));
   const r2 = checkLayout(p, T, [at("mag2x4", "front", 15, 0)], { size: "Medium", overrides: { front: { rows: 4 } } });
   assert.equal(lvl(r2, "out_of_bounds_x"), "error"); // M = 16 cols, pouch at cols 16-17
   assert.ok(codes(r2).includes("field_user_override"));

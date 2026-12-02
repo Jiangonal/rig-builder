@@ -135,6 +135,12 @@
       "type": "measured",
       "url": "https://www.sordaustralia.com/scs-chest-rig-back",
       "note": "Counted from the maker's product photo, 2026-12-01"
+    },
+    {
+      "id": "photo_sord-scs-chest-rig-front",
+      "type": "measured",
+      "url": "https://www.sordaustralia.com/scs-chest-rig-front",
+      "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
     }
   ],
   "$note": "SORD pouch pages state the PALS columns required ('Requires two PALS columns') but rarely rows; heights come from the cm dimensions. AU prices read during a Black Friday sale (ends 2026-11-30); listing-page and product-page prices sometimes differ - product page used. US prices from sordusa.com category pages.",
@@ -254,16 +260,32 @@
           "webbing": "sewn_pals",
           "columns": null,
           "columns_by_size": true,
-          "rows": null,
+          "rows": 6,
           "below": {
             "type": "open",
             "note": "Bottom of the bib"
           },
           "src": [
-            "sord_scs_front"
+            "sord_scs_front",
+            "photo_sord-scs-chest-rig-front"
           ],
           "confidence": "confirmed",
-          "note": "S14/M16/L18 columns; rows not published. Wide bib fits Commander Panel, 4x40mm horizontal"
+          "note": "S14/M16/L18 columns; rows not published. Wide bib fits Commander Panel, 4x40mm horizontal Rows: 6 one-inch rows counted on the photo (SORD doesn't publish rows)."
+        },
+        {
+          "id": "front_upper",
+          "face": "front_top",
+          "webbing": "sewn_pals",
+          "columns": 8,
+          "rows": 8,
+          "below": {
+            "type": "unknown"
+          },
+          "src": [
+            "photo_sord-scs-chest-rig-front"
+          ],
+          "confidence": "derived",
+          "note": "Upper bib: 8 columns x 8 rows of 1in webbing"
         }
       ],
       "compatible": [
