@@ -40,15 +40,81 @@ const bgPos = (t, sz) => (sz >= 1 ? 0 : (t / (1 - sz)) * 100);
 const bgRegion = (url, r) => `background-image:${esc(cssUrl(url))};background-size:${100 / r[2]}% ${100 / r[3]}%;background-position:${bgPos(r[0], r[2])}% ${bgPos(r[1], r[3])}%`;
 const thumb = (id) => photoHtml(id, 1, "thumb");
 /**
- * Pouch photo on the grid: the measured pouch BODY box is stretched exactly onto the PALS footprint,
- * so its edges land on the column and row lines. The SHOW box (body + magazine, antenna...) is what is
- * drawn, so anything sticking out of the pouch overhangs the footprint the way it does on the real rig.
+ * Pouch photo on the grid.
+ * - `quad` (front-face corners of an angled photo): the face is perspective-corrected onto the footprint
+ *   in the browser (CSS matrix3d, see applyQuads) - a straight-on view without re-hosting the photo.
+ * - else the measured pouch BODY box is stretched exactly onto the footprint, so its edges land on the
+ *   column and row lines. The SHOW box (body + antenna, tabs...) is drawn around it.
+ * Magazines in the photo are always cropped away (mag pouches draw only the body); drawn mags are optional.
  */
 function pouchPhotoHtml(id, boxAspect) {
   const im = IMAGES[id];
+  if (im?.quad) {
+    const [W, H] = im.size ?? [1000, 1000];
+    return `<div class="photo fitted qclip"><img class="qimg" src="${esc(im.url)}" alt="" draggable="false" referrerpolicy="no-referrer"
+      data-quad="${esc(JSON.stringify(im.quad.map(([x, y]) => [x * W, y * H])))}" style="width:${W}px;height:${H}px"></div>`;
+  }
   if (!im?.body) return photoHtml(id, boxAspect);
-  const [bx, by, bw, bh] = im.body, s = im.show ?? im.body;
+  const [bx, by, bw, bh] = im.body, s = magsOf(POUCHES[id]) ? im.body : (im.show ?? im.body);
   return `<div class="photo fitted"><div class="crop" style="left:${((s[0] - bx) / bw) * 100}%;top:${((s[1] - by) / bh) * 100}%;width:${(s[2] / bw) * 100}%;height:${(s[3] / bh) * 100}%;${bgRegion(im.url, s)}"></div></div>`;
+}
+
+// ---------------------------------------------------------------- perspective correction
+/** 3x3 homography taking the unit square (0,0),(1,0),(1,1),(0,1) to quad p0..p3. */
+function unitToQuad([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
+  const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+  let g = 0, h = 0;
+  if (Math.abs(sx) > 1e-9 || Math.abs(sy) > 1e-9) { const den = dx1 * dy2 - dx2 * dy1; g = (sx * dy2 - dx2 * sy) / den; h = (dx1 * sy - sx * dy1) / den; }
+  return [[x1 - x0 + g * x1, x3 - x0 + h * x3, x0], [y1 - y0 + g * y1, y3 - y0 + h * y3, y0], [g, h, 1]];
+}
+function inv3(m) {
+  const [[a, b, c], [d, e, f], [g, h, i]] = m, A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g, det = a * A + b * B + c * C;
+  return [[A / det, -(b * i - c * h) / det, (b * f - c * e) / det], [B / det, (a * i - c * g) / det, -(a * f - c * d) / det], [C / det, -(a * h - b * g) / det, (a * e - b * d) / det]];
+}
+const mul3 = (m, n) => m.map((r) => [0, 1, 2].map((j) => r[0] * n[0][j] + r[1] * n[1][j] + r[2] * n[2][j]));
+/** Position every perspective-corrected photo so its front-face quad fills its box exactly. */
+function applyQuads(root = document) {
+  for (const img of root.querySelectorAll("img.qimg")) {
+    const box = img.parentElement, W = box.offsetWidth, H = box.offsetHeight;
+    if (!W || !H) continue;
+    const m = mul3([[W, 0, 0], [0, H, 0], [0, 0, 1]], inv3(unitToQuad(JSON.parse(img.dataset.quad))));
+    img.style.transform = `matrix3d(${m[0][0]},${m[1][0]},0,${m[2][0]},${m[0][1]},${m[1][1]},0,${m[2][1]},0,0,1,0,${m[0][2]},${m[1][2]},0,${m[2][2]})`;
+  }
+}
+window.addEventListener("resize", () => applyQuads());
+
+// ---------------------------------------------------------------- drawn magazines
+// Real mags are cropped out of the photos; these are drawn instead, so they can be switched on/off.
+// Length = overall magazine length (in); width = the wide side seen from the front (in).
+const MAG = {
+  ar15_stanag: { len: 7.6, w: 2.4, curve: 0.25, color: "#2a2b2d" }, sr25_308: { len: 6.6, w: 2.7, curve: 0.1, color: "#2a2b2d" },
+  ak: { len: 8.5, w: 2.6, curve: 1.0, color: "#3a2f28" }, rifle_multi: { len: 7.6, w: 2.4, curve: 0.25, color: "#2a2b2d" },
+  f88_aug: { len: 7.4, w: 2.9, curve: 0.2, color: "#3b3e3a" }, smg_large: { len: 7.0, w: 1.4, curve: 0, color: "#262626" },
+  pistol_double_stack: { len: 5.0, w: 1.35, curve: 0, color: "#1f1f1f", pistol: true }, pistol_or_utility: { len: 5.0, w: 1.3, curve: 0, color: "#1f1f1f", pistol: true },
+};
+/** { fmt, count } when the pouch holds magazines, else null. */
+function magsOf(p) {
+  if (!p || !["rifle_mag", "pistol_mag", "mixed_mag"].includes(p.pouch_type)) return null;
+  const c = (p.capacity ?? []).find((x) => MAG[x.mag_format] && x.count);
+  return c ? { fmt: c.mag_format, count: c.count } : null;
+}
+function magSvg(spec, w, h) {
+  // viewBox in inches: wide side of the mag, baseplate at the top (stored floorplate-up)
+  const W = spec.w, L = h, bend = spec.curve, ribs = spec.pistol ? "" : [0.25, 0.42, 0.59].map((t) => `<line x1="${0.18 * W}" x2="${0.82 * W}" y1="${t * L}" y2="${t * L}" stroke="#ffffff22" stroke-width="0.05"/>`).join("");
+  const bv = bend * (L / spec.len), body = `M0 0.12 L${W} 0.12 L${W + bv} ${L} L${bv} ${L} Z`;
+  return `<svg viewBox="-0.1 -0.25 ${W + Math.abs(bend * (L / spec.len)) + 0.2} ${L + 0.3}" preserveAspectRatio="none" width="${w}%" height="100%">
+    <path d="${body}" fill="${spec.color}"/><rect x="-0.08" y="-0.22" width="${W + 0.16}" height="${spec.pistol ? 0.45 : 0.35}" rx="0.08" fill="${spec.color}" stroke="#000" stroke-width="0.04"/>
+    <rect x="${0.06 * W}" y="0.3" width="${0.88 * W}" height="${L * 0.75}" fill="#ffffff0d"/>${ribs}</svg>`;
+}
+/** Mags standing in a pouch: drawn behind the pouch photo, sticking out of its top by (mag length - pouch height). */
+function magsHtml(p, g) {
+  const m = magsOf(p);
+  if (!m || state.showMags === false || g.unknown) return "";
+  const spec = MAG[m.fmt], pouchW = g.w * 1.5, pouchH = g.h / g.k;
+  const out = Math.max(0.8, spec.len - pouchH * 0.85);                  // how far the mag stands proud of the pouch
+  const slot = pouchW / m.count, mw = Math.min(spec.w, slot * 0.86);
+  const svgs = Array.from({ length: m.count }, () => `<div class="mag" style="width:${(slot / pouchW) * 100}%">${magSvg(spec, (mw / slot) * 100, out + 0.4)}</div>`).join("");
+  return `<div class="mags" style="top:${(-out / pouchH) * 100}%;height:${((out + 0.4) / pouchH) * 100}%">${svgs}</div>`;
 }
 
 // ---------------------------------------------------------------- state
@@ -201,6 +267,7 @@ function renderBoard() {
   $("#board-head").innerHTML = `<h1>${esc(p.brand)} ${esc(p.model)} ${esc(p.version ?? "")}</h1>
     ${sizes.length > 1 ? `<label class="sizepick">Size <select id="size">${["", ...sizes.map((s) => s.name)].map((n) => `<option ${n === (state.size ?? "") ? "selected" : ""} value="${esc(n)}">${n || (sizeMatters(p) ? "choose…" : "any")}</option>`).join("")}</select></label>` : ""}
     ${sizeInfoHtml(p)}
+    <label class="magtoggle"><input type="checkbox" id="showmags" ${state.showMags === false ? "" : "checked"}> Show mags</label>
     <span class="muted small">Drag pouches from the right. Drop lower than flush to under-mount. Select a pouch for options; Delete removes it.</span>`;
 
   const parts = [];
@@ -221,6 +288,7 @@ function renderBoard() {
   $("#board").innerHTML = parts.join("") || `<div class="empty">This platform has no MOLLE or loop fields in the data.</div>`;
 
   renderSelection();
+  applyQuads($("#board"));
   renderChecks();
   renderSummary();
 }
@@ -339,7 +407,7 @@ function pouchEl(pl, g, f, rowScale = 1) {
   const aspect = (g.w * 1.5) / (g.h / g.k);
   return `<div class="pouch lvl-${lvl} ${hasImg ? "has-img" : ""} ${g.est || g.unknown ? "est" : ""} ${selected === pl.id ? "sel" : ""}" data-pid="${pl.id}" data-w="${g.w}" data-h="${g.h}"
     style="left:${(g.col / C) * 100}%;top:${(g.row / R) * 100}%;width:${(g.w / C) * 100}%;height:${(g.h / R) * rowScale * 100}%" title="${esc(pl.id + " · " + pouch.model)}">
-    ${hasImg ? pouchPhotoHtml(pl.pouch, aspect) : ""}${straps}<div class="pl">${esc(pl.id)}</div><div class="pm">${esc(pouch.model)}</div>${g.unknown ? "<div><b>? size</b></div>" : ""}</div>`;
+    ${magsHtml(pouch, g)}${hasImg ? pouchPhotoHtml(pl.pouch, aspect) : ""}${straps}<div class="pl">${esc(pl.id)}</div><div class="pm">${esc(pouch.model)}</div>${g.unknown ? "<div><b>? size</b></div>" : ""}</div>`;
 }
 
 function loopHtml(s, l, placed) {
@@ -490,6 +558,7 @@ function startDrag(e, kind, pouchId, pid) {
   ghost.style.width = `${w}px`; ghost.style.height = `${h}px`;
   ghost.innerHTML = `${IMAGES[pouchId]?.url ? pouchPhotoHtml(pouchId, w / h) : ""}<div class="pl">${esc(p.model)}</div>`;
   document.body.appendChild(ghost);
+  applyQuads(ghost);
   let grabCol = 0, grabRow = 0, gx = 8, gy = 8;
   if (kind === "move") {
     const el = e.target.closest(".pouch");
@@ -642,7 +711,10 @@ $("#board").addEventListener("pointerdown", (e) => {
 window.addEventListener("pointermove", moveGhost);
 window.addEventListener("pointerup", endDrag);
 
-$("#board-head").addEventListener("change", (e) => { if (e.target.id === "size") { state.size = e.target.value || null; render(); } });
+$("#board-head").addEventListener("change", (e) => {
+  if (e.target.id === "size") { state.size = e.target.value || null; render(); }
+  if (e.target.id === "showmags") { state.showMags = e.target.checked; renderBoard(); save(); }
+});
 $("#board").addEventListener("click", (e) => {
   const b = e.target.closest("[data-ovsave]"); if (!b) return;
   const id = b.dataset.ovsave, o = {};

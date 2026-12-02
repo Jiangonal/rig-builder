@@ -55,6 +55,11 @@ large platform photo, and `page` for credit). Photos are never copied into the r
 - Pouches use a **straight-on front photo** picked from the product gallery (`scripts/fetch-gallery.mjs` lists them).
   `body` = the pouch body box, stretched exactly onto the PALS footprint so its edges land on the column/row lines;
   `show` = what is drawn (body + magazine / antenna sticking out), so those overhang the footprint like on the real rig.
+- `quad`: for angled photos, the four corners of the pouch's front face (TL, TR, BR, BL with the pouch upright).
+  The browser perspective-corrects that face onto the footprint (homography -> CSS `matrix3d`), giving a straight-on
+  view without editing or re-hosting the photo.
+- Magazines in the photos are cropped away (mag pouches draw only the pouch body). **Show mags** draws magazines
+  instead: type and count from the pouch's `capacity`, standing proud of the pouch by (mag length - pouch height).
 - On a platform photo, pouch size comes from the column scale (1 column = 1.5in), so pouches keep true proportions
   even where a photo's webbing spacing and the published row count disagree.
 - `grid`: where each MOLLE field sits on a platform photo, as `{ fieldId: [x, y, w, h] }` fractions of the full photo.

@@ -592,7 +592,26 @@
       0.46,
       0.78
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye",
+    "quad": [
+      [
+        0.44,
+        0.36
+      ],
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.74,
+        0.73
+      ],
+      [
+        0.47,
+        0.85
+      ]
+    ],
+    "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo; the browser perspective-corrects the face onto the footprint"
   },
   "atg-stacked-gp-zip": {
     "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_6890-640w.jpg",
@@ -620,7 +639,26 @@
       0.57,
       0.84
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye",
+    "quad": [
+      [
+        0.22,
+        0.29
+      ],
+      [
+        0.77,
+        0.36
+      ],
+      [
+        0.76,
+        0.9
+      ],
+      [
+        0.24,
+        0.84
+      ]
+    ],
+    "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo; the browser perspective-corrects the face onto the footprint"
   },
   "atg-stacked-modgp": {
     "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/DSC06566-2-640w.jpg",
@@ -760,7 +798,26 @@
       0.65,
       0.56
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye",
+    "quad": [
+      [
+        0.66,
+        0.29
+      ],
+      [
+        0.8,
+        0.45
+      ],
+      [
+        0.27,
+        0.69
+      ],
+      [
+        0.17,
+        0.51
+      ]
+    ],
+    "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo; the browser perspective-corrects the face onto the footprint"
   },
   "atg-tq-pouch-v3": {
     "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_1659-640w.jpg",
@@ -788,7 +845,26 @@
       0.68,
       0.52
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye",
+    "quad": [
+      [
+        0.66,
+        0.22
+      ],
+      [
+        0.84,
+        0.36
+      ],
+      [
+        0.27,
+        0.75
+      ],
+      [
+        0.2,
+        0.58
+      ]
+    ],
+    "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo; the browser perspective-corrects the face onto the footprint"
   },
   "atg-m67-frag": {
     "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_1436-640w.jpg",
@@ -928,7 +1004,26 @@
       0.73,
       0.57
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye",
+    "quad": [
+      [
+        0.4,
+        0.72
+      ],
+      [
+        0.32,
+        0.42
+      ],
+      [
+        0.7,
+        0.18
+      ],
+      [
+        0.86,
+        0.44
+      ]
+    ],
+    "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo; the browser perspective-corrects the face onto the footprint"
   },
   "bfg-ten-speed-dump-ultralight": {
     "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/164/images/1369/ten-speed-ultralight-dump-pouch-in-use_2__31588.1772055541.386.513.jpg?c=1",
@@ -1012,7 +1107,26 @@
       0.46,
       0.92
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye",
+    "quad": [
+      [
+        0.31,
+        0.585
+      ],
+      [
+        0.72,
+        0.545
+      ],
+      [
+        0.72,
+        0.92
+      ],
+      [
+        0.31,
+        0.94
+      ]
+    ],
+    "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo; the browser perspective-corrects the face onto the footprint"
   },
   "esstac-kywi-single-midlength": {
     "url": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/402/images/922/IMG_0046_-_Fake_single__50623.1639424361.386.513.jpg?c=1",
@@ -1068,7 +1182,26 @@
       0.72,
       0.88
     ],
-    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye",
+    "quad": [
+      [
+        0.19,
+        0.585
+      ],
+      [
+        0.85,
+        0.515
+      ],
+      [
+        0.85,
+        0.92
+      ],
+      [
+        0.2,
+        0.94
+      ]
+    ],
+    "quad_note": "Front-face corners TL,TR,BR,BL (pouch upright), fractions of the photo; the browser perspective-corrects the face onto the footprint"
   },
   "esstac-pistol-kywi-single": {
     "url": "https://cdn11.bigcommerce.com/s-4z9lxo7ou8/products/119/images/382/26fc5f_e80bfb6b2c75419e92e1f24768ff9eb9__98633.1594349900.386.513.jpg?c=1",

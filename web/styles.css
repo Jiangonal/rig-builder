@@ -182,3 +182,14 @@ dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; ma
 .sizepick select { width: auto; margin-left: 4px; }
 .sizeinfo { font-size: 12px; color: #3a4048; background: #eef2ea; border-radius: 6px; padding: 3px 8px; }
 .sizeinfo:empty { display: none; }
+/* perspective-corrected photos: the face quad is mapped onto the box by applyQuads (matrix3d) */
+.photo.qclip { overflow: hidden; }
+.photo.qclip .qimg { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; filter: url(#knockout-white); pointer-events: none; }
+/* drawn magazines sit behind the pouch photo and stand proud of its top */
+.mags { position: absolute; left: 0; right: 0; display: flex; z-index: -1; pointer-events: none; }
+.pouch.has-img .mags, .pouch .mags { z-index: 0; }
+.pouch .photo.fitted { z-index: 1; }
+.mag { display: flex; justify-content: center; height: 100%; }
+.mag svg { display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+.magtoggle { font-size: 12px; display: inline-flex; gap: 4px; align-items: center; }
+.magtoggle input { width: auto; }
