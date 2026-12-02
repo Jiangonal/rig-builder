@@ -1,6 +1,6 @@
 // Lists every gallery photo on each item's product pages, so a straight-on front view can be chosen
 // (og:image is often an angled hero shot). Writes a scratch file - nothing goes into the repo.
-// Usage: node scripts/fetch-gallery.mjs <out.json> [--only id1,id2] [--kind pouches|platforms|all]
+// Usage: [GALLERY_MAX=60] [EXTRA=pages.json] node scripts/fetch-gallery.mjs <out.json> [--only id1,id2] [--kind pouches|platforms|all]
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const root = new URL("..", import.meta.url);
@@ -55,15 +55,17 @@ async function gallery(url, og) {
     if (seen.has(k)) continue;
     seen.add(k); list.push(bigVersion(u));
   }
-  return list.slice(0, 12);
+  return list.slice(0, Number(process.env.GALLERY_MAX ?? 12));
 }
 
 const pool = kind === "platforms" ? db.platforms : kind === "all" ? [...db.platforms, ...db.pouches] : db.pouches;
 for (const it of pool.filter((i) => !only || only.has(i.id))) {
   if (out[it.id]?.length) continue;
-  const og = images[it.id]?.url;
+  // EXTRA=<json file> maps item id -> extra retailer pages; those are scanned without the same-product CDN filter
+  const extra = process.env.EXTRA ? JSON.parse(readFileSync(process.env.EXTRA))[it.id] : null;
+  const og = extra ? null : images[it.id]?.url;
   let list = [];
-  for (const u of pages(it)) {
+  for (const u of extra ?? pages(it)) {
     try { list = await gallery(u, og); } catch (e) { console.error(`  ${it.id}: ${e.message}`); }
     if (list.length >= 2) break;
   }

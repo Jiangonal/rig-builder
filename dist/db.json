@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T01:53:34.190Z",
+ "built": "2026-12-02T02:01:45.036Z",
  "taxonomy": {
   "$comment": "Controlled vocabularies. Records may only use values listed here; scripts/validate.mjs enforces it.",
   "categories": {
@@ -11189,7 +11189,7 @@
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
   "atg-stacked-gp-zip": {
-   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_6887-640w.jpg",
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_6890-640w.jpg",
    "page": "https://www.arctictechnicalgear.com/product/stacked-gp-zip-pouch",
    "size": [
     1920,
@@ -11201,18 +11201,18 @@
     0.7725,
     0.8675
    ],
-   "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_6887-1920w.jpg",
+   "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/IMG_6890-1920w.jpg",
    "body": [
-    0.26,
-    0.18,
-    0.52,
+    0.21,
+    0.2,
+    0.57,
     0.72
    ],
    "show": [
-    0.26,
+    0.21,
     0.08,
-    0.52,
-    0.82
+    0.57,
+    0.84
    ],
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
@@ -11413,11 +11413,11 @@
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
   "bfg-ten-speed-m4-single": {
-   "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/176/images/1470/m4-1-mc-angle-w-mag__89809.1772829424.386.513.jpg?c=1",
-   "page": "https://blueforcegear.com/ten-speed-single-m4-mag-pouch-html",
+   "url": "https://www.evike.com/images/large/hw-tsp-m4-1-mc.jpg",
+   "page": "https://www.evike.com/products/42858/",
    "size": [
-    800,
-    533
+    640,
+    480
    ],
    "trim": [
     0.1428,
@@ -11425,27 +11425,27 @@
     0.7324,
     0.6893
    ],
-   "full": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/176/images/1470/m4-1-mc-angle-w-mag__89809.1772829424.1280.1280.jpg?c=1",
+   "full": "https://www.evike.com/images/large/hw-tsp-m4-1-mc.jpg",
    "body": [
-    0.36,
-    0.22,
-    0.52,
-    0.56
+    0.33,
+    0.33,
+    0.3,
+    0.59
    ],
    "show": [
-    0.15,
-    0.22,
-    0.73,
-    0.66
+    0.33,
+    0.01,
+    0.3,
+    0.91
    ],
-   "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+   "front_pick": "straight-on view chosen from the product gallery (retailer photo); body/show boxes measured by eye"
   },
   "bfg-ten-speed-m4-double": {
-   "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/179/images/1487/m42-mc-angle__91728.1772828139.386.513.jpg?c=1",
-   "page": "https://blueforcegear.com/ten-speed-double-m4-mag-pouch-html",
+   "url": "https://www.evike.com/images/large/hw-tsp-m4-2-mc.jpg",
+   "page": "https://www.evike.com/products/42861/Blue-Force-Gear-Ten-Speed-Double-M4-Mag-Pouch-Color-Multicam/",
    "size": [
-    800,
-    533
+    640,
+    480
    ],
    "trim": [
     0.0729,
@@ -11453,27 +11453,27 @@
     0.8853,
     0.8721
    ],
-   "full": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/179/images/1487/m42-mc-angle__91728.1772828139.1280.1280.jpg?c=1",
+   "full": "https://www.evike.com/images/large/hw-tsp-m4-2-mc.jpg",
    "body": [
-    0.28,
-    0.1,
-    0.66,
-    0.72
+    0.21,
+    0.33,
+    0.58,
+    0.62
    ],
    "show": [
-    0.08,
-    0.1,
-    0.86,
-    0.88
+    0.21,
+    0.02,
+    0.58,
+    0.93
    ],
-   "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+   "front_pick": "straight-on view chosen from the product gallery (retailer photo); body/show boxes measured by eye"
   },
   "bfg-ten-speed-m4-triple": {
-   "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/163/images/1349/m43-mc-angle_2__95159.1785595610.386.513.jpg?c=1",
-   "page": "https://blueforcegear.com/ten-speed-triple-m4-mag-pouch",
+   "url": "https://www.evike.com/images/large/hw-tsp-m4-3-mc.jpg",
+   "page": "https://www.evike.com/products/42864/Blue-Force-Gear-Ten-Speed-Triple-M4-Mag-Pouch-Color-Multicam/",
    "size": [
-    800,
-    533
+    640,
+    480
    ],
    "trim": [
     0.091,
@@ -11481,20 +11481,20 @@
     0.8231,
     0.7437
    ],
-   "full": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/163/images/1349/m43-mc-angle_2__95159.1785595610.1280.1280.jpg?c=1",
+   "full": "https://www.evike.com/images/large/hw-tsp-m4-3-mc.jpg",
    "body": [
-    0.25,
-    0.12,
-    0.67,
-    0.68
+    0.13,
+    0.33,
+    0.75,
+    0.6
    ],
    "show": [
-    0.08,
-    0.12,
-    0.84,
-    0.83
+    0.13,
+    0.02,
+    0.75,
+    0.91
    ],
-   "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+   "front_pick": "straight-on view chosen from the product gallery (retailer photo); body/show boxes measured by eye"
   },
   "bfg-ten-speed-pistol-single": {
    "url": "https://cdn11.bigcommerce.com/s-jgso4yscuy/products/161/images/1338/pistol-1-mc-angle-w-mag_2__02213.1769157883.386.513.jpg?c=1",
@@ -12029,11 +12029,11 @@
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
   "hsgi-x2r-taco-molle": {
-   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/images/stencil/500x659/products/10755/57032/HSG.314-3__84357.1602711774.jpg?c=1",
+   "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10755/images/57013/HSG.314-2__33130.1602711773.1280.1280.jpg?c=1",
    "page": "https://skdtac.com/hsgi-x2r-taco-double-rifle-magazine-pouch-molle/",
    "size": [
-    639,
-    700
+    428,
+    689
    ],
    "trim": [
     0.0382,
@@ -12041,18 +12041,18 @@
     0.9116,
     0.945
    ],
-   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/images/stencil/1280x1280/products/10755/57032/HSG.314-3__84357.1602711774.jpg?c=1",
+   "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/10755/images/57013/HSG.314-2__33130.1602711773.1280.1280.jpg?c=1",
    "body": [
-    0.2,
-    0.45,
-    0.62,
-    0.53
+    0.17,
+    0.38,
+    0.71,
+    0.59
    ],
    "show": [
-    0.2,
+    0.17,
     0.03,
-    0.62,
-    0.95
+    0.71,
+    0.94
    ],
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
@@ -12645,11 +12645,11 @@
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   },
   "sord-ted-dump": {
-   "url": "https://www.sordaustralia.com/assets/full/SAAC101.jpg?20240415160237",
-   "page": "https://www.sordaustralia.com/tactical-exploitation-dump",
+   "url": "https://www.valhallatactical.com.au/cdn/shop/files/Val-3131.jpg?v=1731468230&width=800",
+   "page": "https://www.valhallatactical.com.au/product/sord-tactical-exploitation-dump/",
    "size": [
-    1000,
-    1000
+    800,
+    800
    ],
    "trim": [
     0.035,
@@ -12657,20 +12657,20 @@
     0.95,
     0.5675
    ],
-   "full": "https://www.sordaustralia.com/assets/full/SAAC101.jpg?20240415160237",
+   "full": "https://www.valhallatactical.com.au/cdn/shop/files/Val-3131.jpg?v=1731468230&width=800",
    "body": [
     0.06,
-    0.25,
-    0.86,
-    0.47
+    0.58,
+    0.9,
+    0.22
    ],
    "show": [
     0.06,
-    0.25,
-    0.86,
-    0.47
+    0.12,
+    0.9,
+    0.76
    ],
-   "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
+   "front_pick": "straight-on view chosen from the product gallery (retailer photo); body/show boxes measured by eye"
   },
   "sord-on-the-man-full": {
    "url": "https://www.sordaustralia.com/assets/full/SAAC059.jpg?20240415161048",
@@ -13069,23 +13069,23 @@
    "full": "https://cdn11.bigcommerce.com/s-1qyz4kj0hw/products/117/images/6415/3_56__70108.1789395295.1280.1280.jpg?c=2"
   },
   "atg-tq-pouch-v2": {
-   "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/TQ+pouch+picture-1920w.jpg",
-   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/TQ+pouch+picture-640w.jpg",
+   "full": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/Front-640w.jpg",
+   "url": "https://irp.cdn-website.com/dda9de32/dms3rep/multi/opt/Front-640w.jpg",
    "size": [
-    1280,
-    1239
+    640,
+    640
    ],
    "body": [
-    0.18,
-    0.02,
-    0.69,
-    0.91
+    0.37,
+    0.14,
+    0.25,
+    0.79
    ],
    "show": [
-    0.18,
-    0.02,
-    0.69,
-    0.91
+    0.37,
+    0.14,
+    0.25,
+    0.79
    ],
    "front_pick": "straight-on view chosen from the product gallery; body/show boxes measured by eye"
   }
