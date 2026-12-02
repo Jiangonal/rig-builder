@@ -30,13 +30,26 @@ const cssUrl = (u) => `url("${String(u).replace(/["\\\n]/g, encodeURIComponent)}
 function photoHtml(id, boxAspect = 1, cls = "") {
   const im = IMAGES[id];
   if (!im?.url) return `<div class="photo none ${cls}"></div>`;
-  const [tx, ty, tw, th] = im.crop ?? im.trim ?? [0, 0, 1, 1];   // crop = manual, trim = auto
+  const [tx, ty, tw, th] = im.show ?? im.crop ?? im.trim ?? [0, 0, 1, 1];   // show/crop = measured by hand, trim = auto
   const a = im.size ? (tw * im.size[0]) / (th * im.size[1]) : 1;
   const w = a >= boxAspect ? 100 : (a / boxAspect) * 100, h = a >= boxAspect ? (boxAspect / a) * 100 : 100;
-  const pos = (t, sz) => (sz >= 1 ? 0 : (t / (1 - sz)) * 100);
-  return `<div class="photo ${cls}"><div class="crop" style="left:${(100 - w) / 2}%;top:${(100 - h) / 2}%;width:${w}%;height:${h}%;background-image:${esc(cssUrl(im.url))};background-size:${100 / tw}% ${100 / th}%;background-position:${pos(tx, tw)}% ${pos(ty, th)}%"></div></div>`;
+  return `<div class="photo ${cls}"><div class="crop" style="left:${(100 - w) / 2}%;top:${(100 - h) / 2}%;width:${w}%;height:${h}%;${bgRegion(im.url, [tx, ty, tw, th])}"></div></div>`;
 }
+const bgPos = (t, sz) => (sz >= 1 ? 0 : (t / (1 - sz)) * 100);
+/** background-* CSS that shows region r ([x, y, w, h] fractions of the photo) across the whole element. */
+const bgRegion = (url, r) => `background-image:${esc(cssUrl(url))};background-size:${100 / r[2]}% ${100 / r[3]}%;background-position:${bgPos(r[0], r[2])}% ${bgPos(r[1], r[3])}%`;
 const thumb = (id) => photoHtml(id, 1, "thumb");
+/**
+ * Pouch photo on the grid: the measured pouch BODY box is stretched exactly onto the PALS footprint,
+ * so its edges land on the column and row lines. The SHOW box (body + magazine, antenna...) is what is
+ * drawn, so anything sticking out of the pouch overhangs the footprint the way it does on the real rig.
+ */
+function pouchPhotoHtml(id, boxAspect) {
+  const im = IMAGES[id];
+  if (!im?.body) return photoHtml(id, boxAspect);
+  const [bx, by, bw, bh] = im.body, s = im.show ?? im.body;
+  return `<div class="photo fitted"><div class="crop" style="left:${((s[0] - bx) / bw) * 100}%;top:${((s[1] - by) / bh) * 100}%;width:${(s[2] / bw) * 100}%;height:${(s[3] / bh) * 100}%;${bgRegion(im.url, s)}"></div></div>`;
+}
 
 // ---------------------------------------------------------------- state
 const EXAMPLE = {
@@ -244,9 +257,20 @@ function belowText(f) {
   return below === "field" ? `continues onto ${f.below.field}` : below === "open" ? "open edge — pouches may hang below" : below === "blocked" ? `blocked${f.below.note ? `: ${f.below.note}` : ""}` : "unknown below";
 }
 /** The PALS grid + its pouches. Everything inside is laid out in % of the grid, so it scales onto any photo. */
-function gridHtml(s, f, placed, geo, sizeStyle) {
-  const pouches = placed.map((pl, i) => pouchEl(pl, geo[i], f)).join("");
-  return `<div class="grid" data-surface="${s.key}" data-field="${f.id}" data-cols="${f.columns}" data-rows="${f.rows}" data-k="${kOf(f)}" style="${sizeStyle};--cols:${f.columns};--rows:${f.rows}">
+/**
+ * On a photo, how tall one real inch-row is compared with one row of the aligned grid.
+ * Pouch size comes from the column scale (1 column = 1.5in, the reliable measurement on a photo), so pouches
+ * keep true proportions even where the photo's webbing spacing and the published row count disagree.
+ * r = aligned rect [x, y, w, h] in stage fractions; stageAspect = stage width / height.
+ */
+function physicalRowScale(f, r, stageAspect) {
+  const inchPerStageH = ((r[2] * stageAspect) / (f.columns * 1.5));   // one inch, in stage-height units
+  const gridRowPerStageH = r[3] / f.rows;                              // one grid row (k-units), in stage-height units
+  return +((inchPerStageH / kOf(f)) / gridRowPerStageH).toFixed(4);
+}
+function gridHtml(s, f, placed, geo, sizeStyle, rowScale = 1) {
+  const pouches = placed.map((pl, i) => pouchEl(pl, geo[i], f, rowScale)).join("");
+  return `<div class="grid" data-surface="${s.key}" data-field="${f.id}" data-cols="${f.columns}" data-rows="${f.rows}" data-k="${kOf(f)}" data-rowscale="${rowScale}" style="${sizeStyle};--cols:${f.columns};--rows:${f.rows}">
       <div class="pals"></div>${pouches}</div>`;
 }
 
@@ -278,7 +302,7 @@ function stageHtml(p, fields) {
     const placed = state.placements.filter((pl) => (pl.host ?? "platform") === "platform" && pl.field === f.id);
     const geo = placed.map((pl) => drawGeom(pl, kOf(f)));
     return `<div class="ov ${cal[f.id] ? "" : "guess"}" data-ovf="${f.id}" style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${r[2] * 100}%;height:${r[3] * 100}%">
-      ${gridHtml(s, f, placed, geo, "width:100%;height:100%")}
+      ${gridHtml(s, f, placed, geo, "width:100%;height:100%", physicalRowScale(f, r, viewAspect))}
       <span class="ovlabel">${esc(f.id)} · ${f.columns}×${f.rows}${f.webbing === "half_inch" ? " (½in)" : ""}</span>
       ${aligning ? `<i class="hdl" data-h="se"></i><i class="hdl nw" data-h="nw"></i>` : ""}</div>`;
   }).join("");
@@ -301,7 +325,7 @@ function drawGeom(pl, k) {
   return { col: pl.col, row: pl.row, w: fp.w, h: fp.h * k, k, strapTop: pl.row + fp.strapOffset * k, strapRows, est: fp.derived || !!state.pouchOverrides[pl.pouch] };
 }
 
-function pouchEl(pl, g, f) {
+function pouchEl(pl, g, f, rowScale = 1) {
   const pouch = pouchWith(pl.pouch);
   if (!g) return "";
   const lvl = levelOf(pl.id), C = f.columns, R = f.rows;
@@ -313,8 +337,8 @@ function pouchEl(pl, g, f) {
   }
   const aspect = (g.w * 1.5) / (g.h / g.k);
   return `<div class="pouch lvl-${lvl} ${hasImg ? "has-img" : ""} ${g.est || g.unknown ? "est" : ""} ${selected === pl.id ? "sel" : ""}" data-pid="${pl.id}" data-w="${g.w}" data-h="${g.h}"
-    style="left:${(g.col / C) * 100}%;top:${(g.row / R) * 100}%;width:${(g.w / C) * 100}%;height:${(g.h / R) * 100}%" title="${esc(pl.id + " · " + pouch.model)}">
-    ${hasImg ? photoHtml(pl.pouch, aspect) : ""}${straps}<div class="pl">${esc(pl.id)}</div><div class="pm">${esc(pouch.model)}</div>${g.unknown ? "<div><b>? size</b></div>" : ""}</div>`;
+    style="left:${(g.col / C) * 100}%;top:${(g.row / R) * 100}%;width:${(g.w / C) * 100}%;height:${(g.h / R) * rowScale * 100}%" title="${esc(pl.id + " · " + pouch.model)}">
+    ${hasImg ? pouchPhotoHtml(pl.pouch, aspect) : ""}${straps}<div class="pl">${esc(pl.id)}</div><div class="pm">${esc(pouch.model)}</div>${g.unknown ? "<div><b>? size</b></div>" : ""}</div>`;
 }
 
 function loopHtml(s, l, placed) {
@@ -444,7 +468,7 @@ function startDrag(e, kind, pouchId, pid) {
   const ghost = document.createElement("div");
   ghost.className = `pouch lvl-info ghost-drag ${IMAGES[pouchId]?.url ? "has-img" : ""}`;
   ghost.style.width = `${w}px`; ghost.style.height = `${h}px`;
-  ghost.innerHTML = `${IMAGES[pouchId]?.url ? photoHtml(pouchId, w / h) : ""}<div class="pl">${esc(p.model)}</div>`;
+  ghost.innerHTML = `${IMAGES[pouchId]?.url ? pouchPhotoHtml(pouchId, w / h) : ""}<div class="pl">${esc(p.model)}</div>`;
   document.body.appendChild(ghost);
   let grabCol = 0, grabRow = 0, gx = 8, gy = 8;
   if (kind === "move") {
@@ -471,7 +495,7 @@ function moveGhost(e) {
     const fp = footprint(pouchWith(drag.pouch));
     const w = fp.w ?? 1, h = (fp.h ?? 2) * t.k, hint = document.createElement("div");
     hint.className = `drop-hint ${t.col + w > t.cols ? "bad" : ""}`;
-    Object.assign(hint.style, { left: `${(t.col / t.cols) * 100}%`, top: `${(t.row / t.rows) * 100}%`, width: `${(w / t.cols) * 100}%`, height: `${(h / t.rows) * 100}%` });
+    Object.assign(hint.style, { left: `${(t.col / t.cols) * 100}%`, top: `${(t.row / t.rows) * 100}%`, width: `${(w / t.cols) * 100}%`, height: `${(h / t.rows) * t.rowScale * 100}%` });
     t.grid.appendChild(hint);
   } else if (t?.loop) t.loop.classList.add("over");
 }
@@ -488,7 +512,7 @@ function target(e) {
   const cols = Number(grid.dataset.cols), rows = Number(grid.dataset.rows);
   const col = Math.max(0, Math.min(cols - 1, Math.floor((e.clientX - r.left) / (r.width / cols)) - drag.grabCol));
   const row = Math.max(0, Math.min(rows - 1, Math.floor((e.clientY - r.top) / (r.height / rows)) - drag.grabRow));
-  return { grid, surface: grid.dataset.surface, field: grid.dataset.field, col, row, cols, rows, k };
+  return { grid, surface: grid.dataset.surface, field: grid.dataset.field, col, row, cols, rows, k, rowScale: Number(grid.dataset.rowscale) || 1 };
 }
 function endDrag(e) {
   if (!drag) return;

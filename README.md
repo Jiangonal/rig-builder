@@ -52,6 +52,11 @@ Each item has a product photo **hotlinked** from the maker or retailer page it c
 large platform photo, and `page` for credit). Photos are never copied into the repo.
 - `trim`: box around the product (fractions of the photo), measured by `scripts/trim-images.py`. `crop` is a
   manual override, e.g. to pick one pouch out of a colour lineup.
+- Pouches use a **straight-on front photo** picked from the product gallery (`scripts/fetch-gallery.mjs` lists them).
+  `body` = the pouch body box, stretched exactly onto the PALS footprint so its edges land on the column/row lines;
+  `show` = what is drawn (body + magazine / antenna sticking out), so those overhang the footprint like on the real rig.
+- On a platform photo, pouch size comes from the column scale (1 column = 1.5in), so pouches keep true proportions
+  even where a photo's webbing spacing and the published row count disagree.
 - `grid`: where each MOLLE field sits on a platform photo, as `{ fieldId: [x, y, w, h] }` fractions of the full photo.
   The builder draws the PALS grid over the photo there, and pouches are drawn as their photos at true footprint scale.
   Near-white is keyed out with an SVG filter so they sit on the rig.

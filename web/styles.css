@@ -174,3 +174,8 @@ dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; ma
 .pouch.has-img.lvl-error, .pouch.has-img.lvl-warn { box-shadow: 0 0 0 2px rgba(255,255,255,.7), inset 0 0 0 999px rgba(200, 69, 60, .14); }
 .pouch.has-img.lvl-warn { box-shadow: 0 0 0 2px rgba(255,255,255,.7), inset 0 0 0 999px rgba(211, 154, 31, .16); }
 .ghost-drag.has-img { background: rgba(255,255,255,.6); }
+/* body box is fitted exactly to the footprint; what sticks out of the pouch (mags, antennas) overhangs it */
+.pouch.has-img { overflow: visible; }
+.photo.fitted { overflow: visible; }
+.pouch.has-img .photo.fitted .crop { z-index: 0; }
+.pouch.has-img .strap { z-index: 1; }
