@@ -1,0 +1,58 @@
+# Rig Builder
+
+Cross-brand compatibility checker for chest rigs, plate carriers, placards, pouches and inserts.
+Goal: an interactive page where users search kit, drag it onto a platform, and see what fits before they buy.
+
+## Data
+- `data/brands/<brand>.json` — one file per brand: `sources`, `records` (platforms), `inserts`
+- `data/retailers.json` — US / CA retailers (plus direct manufacturer stores)
+- `data/taxonomy.json` — allowed values (categories, interfaces, mag formats, faces, relations)
+
+Every fact carries `src` (ids into the brand's `sources`) and optionally `confidence`.
+Unpublished values are `null` and listed in `unknowns` — never guessed.
+
+Key fields used by the compatibility engine:
+- `mounting.connectors` / `mounting.hook_backing` — how an item attaches to a host
+- `accepts` — interfaces a host offers (loop field, 1in buckles, Tubes, G-hooks, QASM...)
+- `molle_fields` — PALS real estate per face (columns x rows, webbing type)
+- `storage[].insert_interfaces` + `capacity` — what pockets take and how many mags
+- `compatible[]` — manufacturer-stated relations (`mates_with`, `mounts_on`, `accepts`, `fits_inside`, `not_compatible`)
+- `listings[]` — retailer, url, price, currency, stock
+
+## MOLLE grid engine (`src/engine/molle.js`)
+Browser + Node ES module. `checkLayout(platform, pouches, placements, { size, overrides })` returns
+`{ level, checks[], summary }`. Grid: col 0 = left, row 0 = top; 1 row ≈ 1in, 1 column ≈ 1.5in.
+
+Handles: bounds, overlaps, webbing vs attachment (sewn / laser-cut / 1/2in, straps vs Malice clips),
+**under-mounting** (pouch placed lower so fewer strap rows engage; body overhangs the edge),
+what's below each field edge (`below`: open / blocked / another field / unknown), side faces,
+deep pouches blocking a top-opening pouch beneath, horizontal mounting, hook-backed pouches on loop fields,
+per-size column counts, and user-entered grid sizes when the maker doesn't publish them.
+**Pouch-on-pouch**: a placement with `host: <placement id>` mounts onto that pouch's own `molle_fields` /
+`loop_fields` (e.g. SORD knife pouch on the D/A shingle). Checks stacking depth, Velcro-held hosts carrying load,
+covering the host's opening, and total standoff. Pouches offering a choice of widths use `footprint.columns_options`
+(e.g. Arctic MODSAW: 3 or 4 columns). 1/2in-interval fields count 2 rows per inch and warn to confirm strap fit.
+Pouch footprints come from the maker's published MOLLE spec (e.g. Spiritus "Molle Columns / Molle Rows");
+only when a pouch has none is it estimated from inch dimensions, and the result says so.
+
+## Attachment + insert engine (`src/engine/attach.js`)
+`checkMount(item, host)`: can a placard / flap / rig front / plate bag go on a carrier, rig or harness?
+`checkInsert(insert, variantId, host, pocketId)`: does an insert variant fit a pocket?
+Each returns `{ level, verdict, checks[] }`. `verdict` is one of:
+`stated` (the maker says it fits), `matched` (published interfaces mate), `unknown` (not enough data) or `no`.
+Maker statements override inference in both directions, and duplicate statements collapse to one per brand.
+Interface matching uses `mounting.connectors` + `hook_backing` against `accepts` + `loop_fields`. Near-matches
+(unspecified buckle size, NZ Fastex vs ITW, QASM) are listed in `MATES` with a reason and never count as a plain "fits".
+ITW QASM only counts when the host's note says those points are for placards or rigs. Inserts are checked on the
+insert system, loop lining, width vs pocket length, and mag count vs the pocket's published rating.
+`mountCandidates` / `mountableOnto` / `insertCandidates` rank every option for the UI.
+
+## Build, test, render
+```
+npm run build    # validate data + write dist/db.json (warnings grouped; add --verbose for every line)
+npm test         # build + engine tests (MOLLE unit tests + every scenario in scripts/scenarios.mjs + attach tests)
+npm run render   # build + dist/test-render.html: every scenario drawn as MOLLE grids with PASS/FAIL
+```
+`scripts/scenarios.mjs` is the single list of real-gear layouts: the test suite asserts each one's
+`expect`, and the render draws the same layouts, so the picture is exactly what's tested.
+Partial render: `node scripts/render.mjs --only 7-11 --out some.html`.

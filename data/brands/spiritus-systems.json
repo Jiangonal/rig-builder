@@ -1,0 +1,314 @@
+{
+  "brand": "Spiritus Systems",
+  "as_of": "2026-11-30",
+  "$note": "Pouch pages have a 'Specifications' tab with 'Molle Columns' / 'Molle Rows' (the pouch's PALS footprint). Platform, placard and insert pages have no spec tab - their numbers come from the Description. LV-119 is discontinued; LV-120 replaces it.",
+  "sources": [
+    { "id": "spi_mk6", "type": "manufacturer", "url": "https://www.spiritussystems.com/micro-fight-chassis-mk-6/" },
+    { "id": "spi_lv120", "type": "manufacturer", "url": "https://www.spiritussystems.com/lv-120-plate-carrier-kit/" },
+    { "id": "spi_apt", "type": "manufacturer", "url": "https://www.spiritussystems.com/assault-placard-triple/" },
+    { "id": "spi_rifle_ins", "type": "manufacturer", "url": "https://www.spiritussystems.com/rifle-magazine-insert/" },
+    { "id": "spi_smg_ins", "type": "manufacturer", "url": "https://www.spiritussystems.com/submachine-gun-magazine-insert/" },
+    { "id": "spi_pistol_ins1", "type": "manufacturer", "url": "https://www.spiritussystems.com/pistol-magazine-insert-single/" },
+    { "id": "spi_pistol_ins2", "type": "manufacturer", "url": "https://www.spiritussystems.com/pistol-magazine-insert-double/" },
+    { "id": "spi_jsta", "type": "manufacturer", "url": "https://www.spiritussystems.com/jsta-pouch/" },
+    { "id": "spi_sgp", "type": "manufacturer", "url": "https://www.spiritussystems.com/small-gp-pouch/" },
+    { "id": "spi_mgp", "type": "manufacturer", "url": "https://www.spiritussystems.com/medium-gp-pouch-mk3/" },
+    { "id": "spi_spud", "type": "manufacturer", "url": "https://www.spiritussystems.com/spud-pouch/" },
+    { "id": "spi_tko", "type": "manufacturer", "url": "https://www.spiritussystems.com/tko-pouch-all-colors/" },
+    { "id": "spi_emp", "type": "manufacturer", "url": "https://www.spiritussystems.com/elastic-magazine-pouch-emp/" },
+    { "id": "spi_temp", "type": "manufacturer", "url": "https://www.spiritussystems.com/triple-elastic-magazine-pouch-temp/" },
+    { "id": "spi_esc", "type": "manufacturer", "url": "https://www.spiritussystems.com/esc-single-pouch/" },
+    { "id": "spi_epmp", "type": "manufacturer", "url": "https://www.spiritussystems.com/elastic-pistol-magazine-pouch/" },
+    { "id": "skd_mk6", "type": "retailer", "url": "https://skdtac.com/spiritus-systems-micro-fight-chassis-mk6/" },
+    { "id": "skd_lv119r", "type": "retailer", "url": "https://skdtac.com/spiritus-systems-overt-rear-plate-bag/" },
+    { "id": "skd_sack", "type": "retailer", "url": "https://skdtac.com/spiritus-systems-sub-abdominal-carrying-kit-sack/" },
+    { "id": "skd_ram", "type": "retailer", "url": "https://skdtac.com/shaw-concepts-ram-elastic-inserts/" }
+  ],
+  "records": [
+    {
+      "id": "spiritus-micro-fight-chassis-mk6",
+      "model": "Micro Fight Chassis", "version": "Mk6", "category": "placard",
+      "sku": { "value": "SPI.322", "src": ["skd_mk6"], "note": "Retailer SKU" },
+      "msrp": { "amount": 67.95, "currency": "USD", "src": ["spi_mk6", "skd_mk6"], "confidence": "confirmed" },
+      "mounting": {
+        "hook_backing": null,
+        "connectors": [
+          { "interface": "buckle_unspecified", "count": null, "src": ["spi_mk6"], "note": "Side-release buckles included on height-adjustable rear straps; width not stated" },
+          { "interface": "g_hook", "src": ["spi_mk6"], "note": "Flat G-hooks, sold separately" },
+          { "interface": "firstspear_tubes", "src": ["spi_mk6"], "note": "Replace side buckles; sold separately" }
+        ]
+      },
+      "accepts": [],
+      "storage": [
+        {
+          "id": "main_cell", "face": "inside", "insert_interfaces": ["spiritus_inserts", "loop_lined_pocket"],
+          "capacity": [
+            { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row", "note": "With Rifle Magazine Insert 5.56" },
+            { "mag_format": "sr25_308", "count": 2, "arrangement": "single_row", "note": "With Rifle Magazine Insert 7.62 / HK417" },
+            { "mag_format": "smg_large", "count": 4, "arrangement": "single_row", "note": "With SMG Magazine Insert" }
+          ],
+          "src": ["spi_mk6", "spi_rifle_ins", "spi_smg_ins"], "confidence": "confirmed",
+          "note": "Loop on both sides; takes all Spiritus mag inserts. Anchor row along top opening for Bungee Retention Kit"
+        }
+      ],
+      "molle_fields": [
+        { "id": "front", "face": "front", "webbing": "unspecified", "columns": null, "rows": null, "below": { "type": "open" }, "src": ["spi_mk6"], "note": "'MOLLE on the front and sides' - counts not published" },
+        { "id": "sides", "face": "sides", "webbing": "unspecified", "columns": null, "rows": null, "src": ["spi_mk6"] }
+      ],
+      "compatible": [
+        { "ref": "spiritus-micro-fight-chassis-mk5", "relation": "mates_with", "src": ["spi_mk6"], "note": "'Footprint identical to Mk5'" },
+        { "ref": "spiritus-lv120-kit", "relation": "mounts_on", "src": ["spi_mk6"] },
+        { "ref": "spiritus-mag-inserts", "relation": "accepts", "src": ["spi_mk6"] },
+        { "ref": "spiritus-emp", "relation": "accepts", "src": ["spi_emp"], "note": "EMP can be run on the front of the Mk6" },
+        { "ref": "shaw-ram-elastic-inserts", "relation": "not_compatible", "src": ["skd_ram"], "note": "Per Shaw RAM page ('Microfight', gen not stated)" }
+      ],
+      "listings": [
+        { "retailer": "skdtac", "url": "https://skdtac.com/spiritus-systems-micro-fight-chassis-mk6/", "price": 67.95, "currency": "USD", "in_stock": false },
+        { "retailer": "911supply", "url": "https://www.911supply.ca/products/spiritus-systems-micro-fight-chassis-mk-6", "price": null, "currency": "CAD", "in_stock": null, "note": "Price unreadable" }
+      ],
+      "unknowns": ["Weight", "Dimensions", "Front/side MOLLE counts (not in description; manual PDF may have them)", "Buckle width"]
+    },
+    {
+      "id": "spiritus-micro-fight-chassis-mk5",
+      "model": "Micro Fight Chassis", "version": "Mk5", "category": "placard",
+      "sku": null,
+      "msrp": { "amount": 61.95, "currency": "USD", "src": ["skd_mk6"], "note": "SKD price; discontinued" },
+      "mounting": { "connectors": [] }, "accepts": [], "storage": [], "molle_fields": [],
+      "compatible": [
+        { "ref": "spiritus-micro-fight-chassis-mk6", "relation": "mates_with", "src": ["spi_mk6"] },
+        { "ref": "spiritus-mag-inserts", "relation": "accepts", "src": ["spi_rifle_ins"] }
+      ],
+      "listings": [
+        { "retailer": "skdtac", "url": "https://skdtac.com/spiritus-systems-micro-fight-chassis-mk5/", "price": 61.95, "currency": "USD", "in_stock": false },
+        { "retailer": "sdtac", "url": "https://www.sdtac.ca/en/micro-fight-chassis-mk-v.html", "price": 92.99, "currency": "CAD", "in_stock": null, "note": "Excl. tax" }
+      ],
+      "unknowns": ["Specs - stub; footprint identical to Mk6"]
+    },
+    {
+      "id": "spiritus-lv120-kit",
+      "model": "LV-120 Plate Carrier Kit", "version": null, "category": "plate_carrier",
+      "sku": null,
+      "msrp": { "amount": 499.95, "currency": "USD", "src": ["spi_lv120"], "note": "$499.95-535.95 by configuration" },
+      "weight": { "value": 2.03, "unit": "lb", "kind": "net", "src": ["spi_lv120"], "note": "Size Medium" },
+      "sizes": [
+        { "name": "Small", "plate_in": "8.75 x 11.75" },
+        { "name": "Medium", "plate_in": "9.5 x 12.5" },
+        { "name": "Large", "plate_in": "10.25 x 13.25" },
+        { "name": "Extra Large", "plate_in": "11 x 14" }
+      ],
+      "armor": { "plate_sizes": ["S 8.75x11.75", "M 9.5x12.5", "L 10.25x13.25", "XL 11x14"], "src": ["spi_lv120"], "confidence": "confirmed" },
+      "mounting": { "connectors": [] },
+      "accepts": [
+        { "interface": "g_hook", "note": "Placard attachment", "src": ["spi_lv120"] },
+        { "interface": "buckle_1in", "note": "Placard attachment, 1in side release", "src": ["spi_lv120"] },
+        { "interface": "loop_field", "note": "Front 'loop molle field'", "src": ["spi_lv120"] }
+      ],
+      "storage": [],
+      "molle_fields": [
+        { "id": "front", "face": "front", "webbing": "unspecified", "columns": null, "rows": null, "src": ["spi_lv120"], "note": "Front 'loop molle field' (loop-faced laminate); counts not published" },
+        { "id": "rear", "face": "rear", "webbing": "unspecified", "columns": null, "rows": null, "below": { "type": "open", "max_overhang_rows": 2 }, "src": ["spi_lv120"], "note": "'Full molle field'; counts not published" }
+      ],
+      "loop_fields": [ { "id": "rear_id", "face": "rear", "width_in": 9, "height_in": 4, "src": ["spi_lv120"], "confidence": "confirmed", "note": "Identifier patches" } ],
+      "features": [ { "id": "qats", "description": "Quick Attach Tab System - placards' tabs tuck into carrier slits", "src": ["spi_lv120", "spi_apt"] } ],
+      "compatible": [
+        { "ref": "spiritus-micro-fight-chassis-mk6", "relation": "accepts", "src": ["spi_mk6"] },
+        { "ref": "spiritus-assault-placard-triple", "relation": "accepts", "src": ["spi_apt"] }
+      ],
+      "listings": [],
+      "unknowns": ["MOLLE counts", "New rear zipper limits legacy back-panel compatibility"]
+    },
+    {
+      "id": "spiritus-lv119-overt-rear",
+      "model": "LV-119 Overt Rear Plate Bag", "version": null, "category": "plate_bag",
+      "sku": { "value": "SPI.141", "src": ["skd_lv119r"] },
+      "msrp": null,
+      "sizes": ["Medium", "Large"],
+      "armor": { "plate_sizes": ["M 9.5x12.5", "L 10x13.25"], "max_thickness_in": 1.2, "src": ["skd_lv119r"] },
+      "mounting": { "connectors": [] }, "accepts": [], "storage": [],
+      "molle_fields": [ { "id": "rear", "face": "rear", "webbing": "unspecified", "columns": null, "rows": null, "src": ["skd_lv119r"], "note": "'Minimal MOLLE and zippers' for back panels" } ],
+      "compatible": [],
+      "listings": [ { "retailer": "skdtac", "url": "https://skdtac.com/spiritus-systems-overt-rear-plate-bag/", "price": 115.00, "currency": "USD", "in_stock": true, "note": "Final sale" } ],
+      "unknowns": ["LV-119 front bag not found", "MOLLE counts", "Discontinued"]
+    },
+    {
+      "id": "spiritus-assault-placard-triple",
+      "model": "Assault Placard Triple", "version": null, "category": "placard",
+      "sku": null,
+      "msrp": { "amount": 134.95, "currency": "USD", "src": ["spi_apt"] },
+      "mounting": {
+        "connectors": [
+          { "interface": "g_hook", "src": ["spi_apt"] },
+          { "interface": "buckle_unspecified", "src": ["spi_apt"], "note": "'Quick-attach buckles' - size not stated" }
+        ]
+      },
+      "accepts": [],
+      "storage": [ { "id": "mag_cells", "face": "front", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row", "confidence": "reported", "note": "Inferred from name 'Triple' + 3 pull tabs / 3 elevator flaps included; count not stated outright" } ], "src": ["spi_apt"] } ],
+      "molle_fields": [ { "id": "front", "face": "front", "webbing": "unspecified", "columns": null, "rows": null, "below": { "type": "open" }, "src": ["spi_apt"], "note": "MOLLE field on the facade; counts not published" } ],
+      "features": [ { "id": "qats", "description": "Quick Attach Tab System tabs", "src": ["spi_apt"] } ],
+      "compatible": [ { "ref": "spiritus-lv120-kit", "relation": "mounts_on", "src": ["spi_apt"] } ],
+      "listings": [],
+      "unknowns": ["MOLLE counts", "Mag count stated explicitly", "Weight", "Dimensions"]
+    }
+  ],
+  "inserts": [
+    {
+      "id": "spiritus-mag-inserts",
+      "model": "Micro Fight Magazine Inserts", "category": "insert",
+      "backing": "hook", "fits_interfaces": ["spiritus_inserts", "loop_lined_pocket"],
+      "variants": [
+        { "id": "rifle-556", "price_usd": 24.95, "dimensions_in": { "w": 9, "h": 4 }, "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row" } ], "note": "PMAG + USGI", "src": ["spi_rifle_ins"] },
+        { "id": "rifle-762", "price_usd": 24.95, "dimensions_in": { "w": 7.75, "h": 4 }, "capacity": [ { "mag_format": "sr25_308", "count": 2, "arrangement": "single_row" } ], "src": ["spi_rifle_ins"] },
+        { "id": "rifle-hk417", "price_usd": 24.95, "dimensions_in": { "w": 9, "h": 4 }, "capacity": [ { "mag_format": "sr25_308", "count": 2, "arrangement": "single_row" } ], "src": ["spi_rifle_ins"] },
+        { "id": "rifle-mrad-multical", "price_usd": 24.95, "capacity": [], "note": "Mk5 / Mk6 chassis ONLY", "src": ["spi_rifle_ins"] },
+        { "id": "smg", "price_usd": 29.95, "capacity": [ { "mag_format": "smg_large", "count": 4, "arrangement": "single_row" } ], "note": "MPX/Scorpion or MP5/Glock/MP7 versions; MPX very tight", "src": ["spi_smg_ins"] },
+        { "id": "pistol-single", "price_usd": 14.95, "capacity": [ { "mag_format": "pistol_double_stack", "count": 1, "arrangement": "single_row" } ], "src": ["spi_pistol_ins1"] },
+        { "id": "pistol-double", "price_usd": 19.95, "capacity": [ { "mag_format": "pistol_double_stack", "count": 2, "arrangement": "single_row" } ], "src": ["spi_pistol_ins2"] }
+      ],
+      "compatible": [
+        { "ref": "spiritus-micro-fight-chassis-mk6", "relation": "fits_inside", "src": ["spi_rifle_ins"] },
+        { "ref": "spiritus-micro-fight-chassis-mk5", "relation": "fits_inside", "src": ["spi_rifle_ins"] },
+        { "ref": "spiritus-jsta", "relation": "fits_inside", "src": ["spi_pistol_ins1"], "note": "Pistol inserts" }
+      ],
+      "src": ["spi_rifle_ins", "spi_smg_ins", "spi_pistol_ins1", "spi_pistol_ins2"],
+      "listings": [],
+      "unknowns": ["SMG and pistol insert dimensions"]
+    }
+  ],
+  "pouches": [
+    {
+      "id": "spiritus-jsta",
+      "model": "JSTA Pouch", "category": "pouch", "pouch_type": "gp",
+      "msrp": { "amount": 84.95, "currency": "USD", "src": ["spi_jsta"] },
+      "dimensions_in": null,
+      "internal_dims_in": { "main": { "h": 6, "l": 5, "w": 2.5 }, "inner_flap": { "h": 5, "l": 4, "w": 1 }, "src": ["spi_jsta"] },
+      "footprint": { "columns": 3, "height_rows": 5, "strap_rows": 3, "src": ["spi_jsta"], "confidence": "confirmed", "note": "Spec: Molle Columns 3, Molle Rows 5. Description: 'requires 3 rows & 3 columns of MOLLE' -> 3 strap rows" },
+      "attachment": "molle_straps", "attachment_note": "MOLLE or belt loops",
+      "opening": "top", "orientations": ["vertical"],
+      "undermount": { "possible": null },
+      "capacity": [],
+      "src": ["spi_jsta"],
+      "compatible": [ { "ref": "spiritus-mag-inserts", "relation": "accepts", "src": ["spi_pistol_ins1"], "note": "Pistol inserts" } ],
+      "listings": [],
+      "unknowns": ["Weight", "External dimensions", "Retailer listings"]
+    },
+    {
+      "id": "spiritus-small-gp",
+      "model": "Small GP Pouch", "category": "pouch", "pouch_type": "gp",
+      "msrp": { "amount": 69.95, "currency": "USD", "src": ["spi_sgp"] },
+      "dimensions_in": { "h": 5.5, "w": 5.5, "d": 3, "src": ["spi_sgp"], "note": "Approximate" },
+      "footprint": { "columns": 3, "height_rows": 5, "strap_rows": null, "src": ["spi_sgp"], "confidence": "confirmed" },
+      "attachment": "molle_straps", "materials": "500D Cordura",
+      "opening": "top", "orientations": ["vertical"],
+      "undermount": { "possible": null },
+      "capacity": [],
+      "src": ["spi_sgp"], "listings": [],
+      "unknowns": ["Strap rows", "Weight"]
+    },
+    {
+      "id": "spiritus-medium-gp-mk3",
+      "model": "Medium GP Pouch Mk3", "category": "pouch", "pouch_type": "gp",
+      "msrp": { "amount": 79.95, "currency": "USD", "src": ["spi_mgp"] },
+      "dimensions_in": { "h": 6, "w": 7, "d": 2, "src": ["spi_mgp"], "note": "Approximate" },
+      "footprint": { "columns": 4, "height_rows": 5, "strap_rows": null, "src": ["spi_mgp"], "confidence": "confirmed" },
+      "attachment": "molle_straps",
+      "opening": "top", "orientations": ["vertical"],
+      "undermount": { "possible": null },
+      "capacity": [],
+      "src": ["spi_mgp"], "listings": [],
+      "unknowns": ["Strap rows", "Weight"]
+    },
+    {
+      "id": "spiritus-spud",
+      "model": "SPUD Pouch", "category": "pouch", "pouch_type": "utility",
+      "msrp": { "amount": 69.95, "currency": "USD", "src": ["spi_spud"] },
+      "internal_dims_in": { "h": 5, "l": 3, "w": 2, "src": ["spi_spud"] },
+      "footprint": { "columns": 2, "height_rows": 5, "strap_rows": null, "src": ["spi_spud"], "confidence": "confirmed" },
+      "attachment": "molle_straps",
+      "opening": "top", "orientations": ["vertical"],
+      "undermount": { "possible": null },
+      "capacity": [],
+      "src": ["spi_spud"], "listings": [],
+      "unknowns": ["Strap rows", "Weight"]
+    },
+    {
+      "id": "spiritus-tko",
+      "model": "TKO Pouch", "category": "pouch", "pouch_type": "medical",
+      "msrp": { "amount": 31.95, "currency": "USD", "src": ["spi_tko"] },
+      "internal_dims_in": { "h": "5-7", "l": 1.5, "w": 1.5, "src": ["spi_tko"], "note": "Height adjustable" },
+      "footprint": { "columns": 1, "height_rows": 7, "strap_rows": null, "src": ["spi_tko"], "confidence": "reported", "note": "'Mounts to a single column of MOLLE'; height_rows taken from max 7in internal height" },
+      "attachment": "molle_straps", "materials": "Nylon laminate",
+      "opening": "top", "orientations": ["vertical"],
+      "undermount": { "possible": null },
+      "capacity": [],
+      "src": ["spi_tko"], "listings": [],
+      "unknowns": ["External height", "Strap rows"]
+    },
+    {
+      "id": "spiritus-emp",
+      "model": "Elastic Magazine Pouch (EMP)", "category": "pouch", "pouch_type": "rifle_mag",
+      "msrp": { "amount": 29.95, "currency": "USD", "src": ["spi_emp"] },
+      "dimensions_in": null,
+      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "attachment": "molle_straps", "attachment_note": "Runs on the Mk6 front, MOLLE cummerbunds, back panels; loop outside for a Pangolin flap",
+      "opening": "top", "orientations": ["vertical"],
+      "undermount": { "possible": null },
+      "capacity": [ { "mag_format": "ar15_stanag", "count": 1, "arrangement": "single_row" } ],
+      "src": ["spi_emp"], "listings": [],
+      "unknowns": ["Footprint (no spec tab)", "Dimensions"]
+    },
+    {
+      "id": "spiritus-temp",
+      "model": "Triple Elastic Magazine Pouch (TEMP)", "category": "pouch", "pouch_type": "rifle_mag",
+      "msrp": { "amount": 59.95, "currency": "USD", "src": ["spi_temp"] },
+      "dimensions_in": null,
+      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "attachment": "molle_straps", "attachment_note": "MOLLE cummerbunds, back panels, Thing 3 front, 34 Alpha sides",
+      "opening": "top", "orientations": ["vertical"],
+      "undermount": { "possible": null },
+      "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row" } ],
+      "src": ["spi_temp"], "listings": [],
+      "unknowns": ["Footprint (no spec tab)", "Dimensions"]
+    },
+    {
+      "id": "spiritus-esc-single",
+      "model": "ESC Single Pouch", "category": "pouch", "pouch_type": "rifle_mag",
+      "msrp": { "amount": 44.95, "currency": "USD", "src": ["spi_esc"] },
+      "dimensions_in": { "w": 4.25, "h": 5.5, "d": 0.25, "src": ["spi_esc"], "note": "Flat; expands to fit M4-sized items" },
+      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "attachment": "molle_straps",
+      "opening": "top", "orientations": ["vertical"],
+      "undermount": { "possible": null },
+      "capacity": [ { "mag_format": "ar15_stanag", "count": 1, "arrangement": "single_row" } ],
+      "src": ["spi_esc"], "listings": [],
+      "unknowns": ["PALS footprint (no spec tab) - estimated from flat dimensions"]
+    },
+    {
+      "id": "spiritus-elastic-pistol-mag",
+      "model": "Elastic Pistol Magazine Pouch", "category": "pouch", "pouch_type": "pistol_mag",
+      "msrp": { "amount": 34.95, "currency": "USD", "src": ["spi_epmp"] },
+      "dimensions_in": null,
+      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "attachment": "malice_clips", "attachment_note": "Ships with two hook-and-loop straps; MOLLE via MALICE clip (not included)",
+      "opening": "top", "orientations": ["vertical"],
+      "undermount": { "possible": null },
+      "capacity": [ { "mag_format": "pistol_double_stack", "count": null, "arrangement": "unspecified" } ],
+      "src": ["spi_epmp"], "listings": [],
+      "unknowns": ["Footprint", "Dimensions", "Mag count"]
+    },
+    {
+      "id": "spiritus-sack-mk3",
+      "model": "Sub Abdominal Carrying Kit (SACK) Mk3", "category": "pouch", "pouch_type": "gp",
+      "sku": { "value": "SPI.110", "src": ["skd_sack"] },
+      "msrp": { "amount": 79.95, "currency": "USD", "src": ["skd_sack"] },
+      "dimensions_in": null,
+      "hook_backing_in": { "w": 7, "h": 4, "src": ["skd_sack"], "note": "Listed as '7\" x 4\"' hook area; orientation assumed 7 wide" },
+      "attachment": "velcro_hook",
+      "attachment_note": "Hangs under the Micro Fight, or any rig/carrier with a standard loop field",
+      "opening": "top",
+      "capacity": [],
+      "src": ["skd_sack"],
+      "listings": [ { "retailer": "skdtac", "url": "https://skdtac.com/spiritus-systems-sub-abdominal-carrying-kit-sack/", "price": 79.95, "currency": "USD", "in_stock": true } ],
+      "unknowns": ["Overall dimensions", "Weight"]
+    }
+  ]
+}

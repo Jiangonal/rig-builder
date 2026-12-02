@@ -1,0 +1,173 @@
+{
+  "brand": "Crye Precision",
+  "as_of": "2026-11-30",
+  "sources": [
+    { "id": "crye_jpc", "type": "manufacturer", "url": "https://www.cryeprecision.com/JPC-2-0" },
+    { "id": "crye_avs", "type": "manufacturer", "url": "https://www.cryeprecision.com/AVS-Harness" },
+    { "id": "crye_avs_std", "type": "manufacturer", "url": "https://www.cryeprecision.com/AVS-Standard-Plate-Pouch-Set" },
+    { "id": "crye_avs_mbav", "type": "manufacturer", "url": "https://www.cryeprecision.com/AVS-MBAV-Plate-Pouch-Set" },
+    { "id": "crye_df_molle", "type": "manufacturer", "url": "https://www.cryeprecision.com/AVS-Detachable-Flap-MOLLE" },
+    { "id": "crye_df_m4", "type": "manufacturer", "url": "https://www.cryeprecision.com/AVS-Detachable-Flap-M4" },
+    { "id": "crye_df_762", "type": "manufacturer", "url": "https://www.cryeprecision.com/AVS-Detachable-Flap-7-62" },
+    { "id": "crye_avs_cr", "type": "manufacturer", "url": "https://www.cryeprecision.com/AVS-Detachable-Chest-Rig" }
+  ],
+  "$note": "Crye pages are prose-only; spec-sheet PDFs not machine-readable, so weights/MOLLE grids are mostly null. No US/CA retailer listing could be read.",
+  "records": [
+    {
+      "id": "crye-jpc-2-0",
+      "model": "JPC 2.0", "version": null, "category": "plate_carrier",
+      "sku": { "value": "BLC066", "src": ["crye_jpc"] },
+      "msrp": { "amount": 288.10, "currency": "USD", "src": ["crye_jpc"] },
+      "weight": { "value": null, "unit": "lb", "kind": "net", "src": ["crye_jpc"], "note": "'just over one pound for the entire carrier'" },
+      "sizes": [
+        { "name": "Small", "plate_in": "8.75 x 11.75" },
+        { "name": "Medium", "plate_in": "9.5 x 12.5" },
+        { "name": "Large", "plate_in": "10.5 x 13.25" },
+        { "name": "XLarge", "plate_in": "11.25 x 14" }
+      ],
+      "armor": { "plate_sizes": ["SAPI S", "SAPI M", "SAPI L", "SAPI XL"], "src": ["crye_jpc"], "note": "Size up if plate >1.25in thick" },
+      "mounting": { "connectors": [] },
+      "accepts": [
+        { "interface": "loop_field", "note": "Front Velcro panel for detachable MOLLE or mag flaps (all AVS flaps)", "src": ["crye_jpc"] },
+        { "interface": "hidden_webbing_loops", "note": "Hidden vertical loops on front for detachable chest rigs", "src": ["crye_jpc"] },
+        { "interface": "zip_on_rear", "note": "Zip-on back panels", "src": ["crye_jpc"] }
+      ],
+      "storage": [],
+      "molle_fields": [ { "id": "cummerbund", "face": "cummerbund", "webbing": "unspecified", "columns": null, "rows": null, "src": ["crye_jpc"], "note": "Skeletal cummerbund, pouches mount inside and out" } ],
+      "compatible": [
+        { "ref": "crye-avs-flap-molle", "relation": "accepts", "src": ["crye_jpc"] },
+        { "ref": "crye-avs-flap-m4", "relation": "accepts", "src": ["crye_jpc"] },
+        { "ref": "crye-avs-flap-762", "relation": "accepts", "src": ["crye_jpc"] },
+        { "ref": "crye-avs-detachable-chest-rig", "relation": "accepts", "src": ["crye_jpc"] }
+      ],
+      "listings": [ { "retailer": "crye_direct", "url": "https://www.cryeprecision.com/JPC-2-0", "price": 288.10, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Exact weight", "Front loop panel size", "Front/rear MOLLE grid"]
+    },
+    {
+      "id": "crye-avs-harness",
+      "model": "AVS Harness", "version": null, "category": "plate_carrier",
+      "sku": { "value": "AVSHA1", "src": ["crye_avs"] },
+      "msrp": { "amount": 308.90, "currency": "USD", "src": ["crye_avs"], "note": "Harness only; plate bags sold separately" },
+      "sizes": ["Small", "Medium", "Large", "XLarge"],
+      "armor": { "plate_sizes": null, "src": ["crye_avs"], "note": "Set by plate pouch set" },
+      "mounting": { "connectors": [] },
+      "accepts": [ { "interface": "loop_field", "note": "Velcro shoulders take front plate bags", "src": ["crye_avs"] } ],
+      "storage": [], "molle_fields": [],
+      "compatible": [
+        { "ref": "crye-avs-plate-pouch-standard", "relation": "accepts", "src": ["crye_avs"] },
+        { "ref": "crye-avs-plate-pouch-mbav", "relation": "accepts", "src": ["crye_avs"] },
+        { "ref": "crye-avs-detachable-chest-rig", "relation": "accepts", "src": ["crye_avs"] }
+      ],
+      "listings": [ { "retailer": "crye_direct", "url": "https://www.cryeprecision.com/AVS-Harness", "price": 308.90, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Weight", "Materials", "Buckle sizes"]
+    },
+    {
+      "id": "crye-avs-plate-pouch-standard",
+      "model": "AVS Standard Plate Pouch Set", "version": null, "category": "plate_bag",
+      "sku": { "value": "AVSPS4", "src": ["crye_avs_std"] },
+      "msrp": { "amount": 406.50, "currency": "USD", "src": ["crye_avs_std"], "note": "Front + back" },
+      "sizes": ["Small", "Medium", "Large", "XLarge"],
+      "armor": { "plate_sizes": ["Standard/SAPI"], "src": ["crye_avs_std"] },
+      "mounting": { "connectors": [] },
+      "accepts": [ { "interface": "loop_field", "note": "Front loop panel for AVS detachable flaps", "src": ["crye_avs_std"] } ],
+      "storage": [], "molle_fields": [],
+      "compatible": [
+        { "ref": "crye-avs-harness", "relation": "mounts_on", "src": ["crye_avs_std"] },
+        { "ref": "crye-avs-flap-molle", "relation": "accepts", "src": ["crye_avs_std"] },
+        { "ref": "crye-avs-flap-m4", "relation": "accepts", "src": ["crye_avs_std"] },
+        { "ref": "crye-avs-flap-762", "relation": "accepts", "src": ["crye_avs_std"] }
+      ],
+      "listings": [ { "retailer": "crye_direct", "url": "https://www.cryeprecision.com/AVS-Standard-Plate-Pouch-Set", "price": 406.50, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Plate dims per size", "Weight", "MOLLE grid"]
+    },
+    {
+      "id": "crye-avs-plate-pouch-mbav",
+      "model": "AVS MBAV Plate Pouch Set", "version": null, "category": "plate_bag",
+      "sku": { "value": "AVSPS3", "src": ["crye_avs_mbav"] },
+      "msrp": { "amount": 411.50, "currency": "USD", "src": ["crye_avs_mbav"] },
+      "sizes": ["Small", "Medium", "Large", "XLarge"],
+      "armor": { "plate_sizes": ["MBAV"], "src": ["crye_avs_mbav"], "note": "MBAV inserts; not interchangeable with Standard set" },
+      "mounting": { "connectors": [] },
+      "accepts": [ { "interface": "loop_field", "note": "Front loop panel for AVS detachable flaps", "src": ["crye_avs_mbav"] } ],
+      "storage": [], "molle_fields": [],
+      "compatible": [
+        { "ref": "crye-avs-harness", "relation": "mounts_on", "src": ["crye_avs_mbav"] },
+        { "ref": "crye-avs-flap-molle", "relation": "accepts", "src": ["crye_avs_mbav"] },
+        { "ref": "crye-avs-flap-m4", "relation": "accepts", "src": ["crye_avs_mbav"] }
+      ],
+      "listings": [ { "retailer": "crye_direct", "url": "https://www.cryeprecision.com/AVS-MBAV-Plate-Pouch-Set", "price": 411.50, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Plate dims per size", "Weight"]
+    },
+    {
+      "id": "crye-avs-flap-molle",
+      "model": "AVS Detachable Flap, MOLLE", "version": null, "category": "flap",
+      "sku": { "value": "AVSDF1", "src": ["crye_df_molle"] },
+      "msrp": { "amount": 49.20, "currency": "USD", "src": ["crye_df_molle"] },
+      "mounting": { "hook_backing": { "width_in": null, "height_in": null, "src": ["crye_df_molle"] }, "connectors": [] },
+      "accepts": [], "storage": [],
+      "molle_fields": [ { "id": "front", "face": "front", "webbing": "unspecified", "columns": null, "rows": 3, "below": { "type": "open" }, "src": ["crye_df_molle"], "confidence": "confirmed" } ],
+      "compatible": [
+        { "ref": "crye-jpc-2-0", "relation": "mounts_on", "src": ["crye_jpc"] },
+        { "ref": "crye-avs-plate-pouch-standard", "relation": "mounts_on", "src": ["crye_df_molle"] },
+        { "ref": "crye-avs-plate-pouch-mbav", "relation": "mounts_on", "src": ["crye_df_molle"] }
+      ],
+      "listings": [ { "retailer": "crye_direct", "url": "https://www.cryeprecision.com/AVS-Detachable-Flap-MOLLE", "price": 49.20, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Column count", "Dimensions"]
+    },
+    {
+      "id": "crye-avs-flap-m4",
+      "model": "AVS Detachable Flap, M4", "version": null, "category": "flap",
+      "sku": { "value": "AVSDF2", "src": ["crye_df_m4"] },
+      "msrp": { "amount": 120.50, "currency": "USD", "src": ["crye_df_m4"] },
+      "mounting": { "hook_backing": { "width_in": null, "height_in": null, "src": ["crye_df_m4"] }, "connectors": [] },
+      "accepts": [],
+      "storage": [ { "id": "mag_pouches", "face": "front", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row" } ], "src": ["crye_df_m4"], "confidence": "confirmed" } ],
+      "molle_fields": [],
+      "compatible": [
+        { "ref": "crye-jpc-2-0", "relation": "mounts_on", "src": ["crye_jpc"] },
+        { "ref": "crye-avs-plate-pouch-standard", "relation": "mounts_on", "src": ["crye_df_m4"] },
+        { "ref": "crye-avs-plate-pouch-mbav", "relation": "mounts_on", "src": ["crye_df_m4"] }
+      ],
+      "listings": [ { "retailer": "crye_direct", "url": "https://www.cryeprecision.com/AVS-Detachable-Flap-M4", "price": 120.50, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Dimensions", "Weight"]
+    },
+    {
+      "id": "crye-avs-flap-762",
+      "model": "AVS Detachable Flap, 7.62", "version": null, "category": "flap",
+      "sku": { "value": "AVSDF3", "src": ["crye_df_762"] },
+      "msrp": { "amount": 118.80, "currency": "USD", "src": ["crye_df_762"] },
+      "mounting": { "hook_backing": { "width_in": null, "height_in": null, "src": ["crye_df_762"] }, "connectors": [] },
+      "accepts": [],
+      "storage": [ { "id": "mag_pouches", "face": "front", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "sr25_308", "count": 3, "arrangement": "single_row", "confidence": "reported", "note": "Page says '7.62'; assumed 7.62x51" } ], "src": ["crye_df_762"] } ],
+      "molle_fields": [],
+      "compatible": [
+        { "ref": "crye-jpc-2-0", "relation": "mounts_on", "src": ["crye_jpc"] },
+        { "ref": "crye-avs-plate-pouch-standard", "relation": "mounts_on", "src": ["crye_df_762"] }
+      ],
+      "listings": [ { "retailer": "crye_direct", "url": "https://www.cryeprecision.com/AVS-Detachable-Flap-7-62", "price": 118.80, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["7.62 calibre", "Dimensions"]
+    },
+    {
+      "id": "crye-avs-detachable-chest-rig",
+      "model": "AVS Detachable Chest Rig", "version": null, "category": "chest_rig",
+      "sku": { "value": "AVSCR1", "src": ["crye_avs_cr"] },
+      "msrp": { "amount": 476.90, "currency": "USD", "src": ["crye_avs_cr"] },
+      "sizes": ["One size"],
+      "armor": { "plate_sizes": ["S-XL"], "src": ["crye_avs_cr"], "note": "Holds virtually any plate; also 6x6 side plate pocket" },
+      "mounting": { "connectors": [] },
+      "accepts": [],
+      "storage": [
+        { "id": "front_pouches", "face": "front", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "ar15_stanag", "count": 2, "arrangement": "unspecified", "note": "Per pouch; or 1x 7.62 or 1 MBITR" }, { "mag_format": "sr25_308", "count": 1, "arrangement": "unspecified", "note": "Per pouch" } ], "pouch_count": 4, "src": ["crye_avs_cr"], "confidence": "confirmed" },
+        { "id": "pistol_pockets", "face": "sides", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "pistol_double_stack", "count": 4, "arrangement": "unspecified", "note": "Two per side" } ], "src": ["crye_avs_cr"] }
+      ],
+      "molle_fields": [],
+      "compatible": [
+        { "ref": "crye-jpc-2-0", "relation": "mounts_on", "src": ["crye_jpc"] },
+        { "ref": "crye-avs-harness", "relation": "mounts_on", "src": ["crye_avs_cr"] }
+      ],
+      "listings": [ { "retailer": "crye_direct", "url": "https://www.cryeprecision.com/AVS-Detachable-Chest-Rig", "price": 476.90, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Weight", "Carrier attachment method detail", "MOLLE grid"]
+    }
+  ],
+  "inserts": []
+}

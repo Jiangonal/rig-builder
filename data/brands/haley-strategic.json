@@ -1,0 +1,299 @@
+{
+  "brand": "Haley Strategic Partners",
+  "as_of": "2026-11-30",
+  "sources": [
+    { "id": "hsp_x", "type": "manufacturer", "url": "https://haleystrategic.com/x-chest-rig" },
+    { "id": "hsp_micro", "type": "manufacturer", "url": "https://haleystrategic.com/micro-chest-rig" },
+    { "id": "hsp_thorax", "type": "manufacturer", "url": "https://haleystrategic.com/thorax-incog-plate-carrier-black" },
+    { "id": "hsp_thorax_placard", "type": "manufacturer", "url": "https://haleystrategic.com/thorax-molle-placard" },
+    { "id": "hsp_mod", "type": "manufacturer", "url": "https://haleystrategic.com/mod-placard-black" },
+    { "id": "hp_base556", "type": "manufacturer", "url": "https://haleystrategic.com/baseline-556-mag-pouch" },
+    { "id": "hp_rifle1", "type": "manufacturer", "url": "https://haleystrategic.com/single-rifle-mag-pouch" },
+    { "id": "hp_pistol1", "type": "manufacturer", "url": "https://haleystrategic.com/single-pistol-mag-pouch-v2" },
+    { "id": "hp_gpflap", "type": "manufacturer", "url": "https://haleystrategic.com/gp-flap-pouch-small" },
+    { "id": "hp_prc", "type": "manufacturer", "url": "https://haleystrategic.com/padded-prc-pouch-portable-radio-comm" },
+    { "id": "hp_mmh", "type": "manufacturer", "url": "https://haleystrategic.com/multi-mission-hanger" },
+    { "id": "hp_wedge2", "type": "manufacturer", "url": "https://haleystrategic.com/double-rifle-mag-wedge" },
+    { "id": "hp_tq2", "type": "manufacturer", "url": "https://haleystrategic.com/tourniquet-and-trauma-shear-hanger-v2" }
+  ],
+  "$pouch_note": "HSP lists 'Mounting Platform: N Columns with M Rows of 1\" (or 1/2\") MOLLE'. Dimension labels are (L)(H)(W) but not used consistently - each record notes how they were read.",
+  "$note": "No SKUs on HSP pages. Prices are 'starting at' list prices; a 25% Black Friday sale ran 2026-11-24..30. No US/CA retailer listings could be read (429/403/404) - direct store only.",
+  "records": [
+    {
+      "id": "haley-d3crx",
+      "model": "Disruptive Environments X Chest Rig (D3CRX)", "version": null, "category": "chest_rig",
+      "sku": null,
+      "msrp": { "amount": 180.00, "currency": "USD", "src": ["hsp_x"], "note": "Starting at; harness sold separately ($50)" },
+      "weight": { "value": 12.6, "unit": "oz", "kind": "net", "src": ["hsp_x"], "note": "Excludes harness" },
+      "materials": "500D nylon, nylon webbing, woven elastic, Velcro, 1in buckles",
+      "dimensions": { "length_in": 12.5, "height_in": 6, "depth_in": 2, "src": ["hsp_x"] },
+      "mounting": {
+        "hook_backing": { "width_in": null, "height_in": null, "src": ["hsp_x"], "note": "Full back-panel hook" },
+        "connectors": [
+          { "interface": "buckle_1in", "count": null, "src": ["hsp_x"], "confidence": "confirmed", "note": "Mates with 1in ITW Nexus female buckles on carriers" },
+          { "interface": "harness_x", "count": 1, "src": ["hsp_x"], "note": "Optional; H-harness also available" }
+        ]
+      },
+      "accepts": [ { "interface": "hook_backing", "note": "Wedge expansion system on hook backer", "src": ["hsp_x"] } ],
+      "storage": [
+        { "id": "mag_pouches", "face": "front", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "rifle_multi", "count": 4, "arrangement": "single_row", "note": "Dimensioned for 5.56x45, 5.45x39, 7.62x35" } ], "pocket_dims_in": { "l": 3, "h": 5, "w": 1 }, "src": ["hsp_x"], "confidence": "confirmed" },
+        { "id": "utility_pouches", "face": "front", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "pistol_or_utility", "count": 4, "arrangement": "single_row" } ], "pocket_dims_in": { "l": 1.5, "h": 3.5, "w": 0.75 }, "src": ["hsp_x"] },
+        { "id": "admin_pouches", "face": "front", "insert_interfaces": ["open_pocket"], "capacity": [], "pocket_dims_in": { "l": 3, "h": 4.5, "w": 2 }, "src": ["hsp_x"], "note": "Two admin pouches" }
+      ],
+      "molle_fields": [ { "id": "harness", "face": "harness_straps", "webbing": "unspecified", "columns": 1, "rows": 3, "src": ["hsp_x"], "note": "On each harness strap (harness sold separately)" } ],
+      "loop_fields": [ { "id": "front_velcro", "face": "front", "width_in": 3, "height_in": 2, "src": ["hsp_x"] } ],
+      "compatible": [
+        { "name": "Spiritus LV119 Overt/Covert", "relation": "mounts_on", "src": ["hsp_x"], "note": "Page lists LV119 Overt/Covert" },
+        { "ref": "ferro-fcpc-v5-base", "relation": "mounts_on", "src": ["hsp_x"] },
+        { "ref": "ferro-slickster", "relation": "mounts_on", "src": ["hsp_x"] },
+        { "name": "Velocity Systems Scarab LT", "relation": "mounts_on", "src": ["hsp_x"] },
+        { "name": "Shaw Concepts ARC v2", "relation": "mounts_on", "src": ["hsp_x"] }
+      ],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/x-chest-rig", "price": 180.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Hook backing size", "Buckle count"]
+    },
+    {
+      "id": "haley-d3crm",
+      "model": "Disruptive Environments Micro Chest Rig (D3CRM)", "version": null, "category": "chest_rig",
+      "sku": null,
+      "msrp": { "amount": 140.00, "currency": "USD", "src": ["hsp_micro"], "note": "Starting at" },
+      "weight": { "value": 10.7, "unit": "oz", "kind": "net", "src": ["hsp_micro"], "note": "Excludes harness" },
+      "materials": "500D nylon, webbing, elastic, Velcro, YKK zippers",
+      "dimensions": { "length_in": 11.5, "height_in": 6, "depth_in": 3.5, "src": ["hsp_micro"] },
+      "mounting": {
+        "hook_backing": { "width_in": null, "height_in": null, "src": ["hsp_micro"], "note": "Full back-panel hook" },
+        "connectors": [
+          { "interface": "buckle_1in", "count": null, "src": ["hsp_micro"], "confidence": "confirmed", "note": "Mates with 1in ITW Nexus female buckles" },
+          { "interface": "harness_x", "count": 1, "src": ["hsp_micro"], "note": "Optional" }
+        ]
+      },
+      "accepts": [ { "interface": "hook_backing", "note": "Wedge expansion system", "src": ["hsp_micro"] } ],
+      "storage": [
+        { "id": "placard_insert_pouch", "face": "inside", "insert_interfaces": ["hsp_d3cr_inserts", "loop_lined_pocket"], "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row", "note": "With D3CR triple insert" } ], "pocket_dims_in": { "l": 9, "h": 5, "w": 1.25 }, "src": ["hsp_micro"], "confidence": "confirmed" },
+        { "id": "gp_pouch", "face": "front", "insert_interfaces": ["open_pocket"], "capacity": [], "pocket_dims_in": { "l": 9.5, "h": 5, "w": 1.25 }, "src": ["hsp_micro"] },
+        { "id": "side_utility", "face": "sides", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "pistol_or_utility", "count": 2, "arrangement": "single_row" } ], "pocket_dims_in": { "l": 1.25, "h": 3.5, "w": 0.75 }, "src": ["hsp_micro"] }
+      ],
+      "molle_fields": [ { "id": "harness", "face": "harness_straps", "webbing": "unspecified", "columns": 1, "rows": 3, "src": ["hsp_micro"], "note": "Per harness strap" } ],
+      "loop_fields": [ { "id": "front_velcro", "face": "front", "width_in": 6, "height_in": 2, "src": ["hsp_micro"] } ],
+      "compatible": [
+        { "ref": "haley-d3cr-inserts", "relation": "accepts", "src": ["hsp_micro"] },
+        { "ref": "shaw-ram-elastic-inserts", "relation": "not_compatible", "src": ["hsp_micro"], "note": "Per Shaw/SKD RAM page" },
+        { "name": "Spiritus LV119 Overt/Covert", "relation": "mounts_on", "src": ["hsp_micro"] },
+        { "ref": "ferro-fcpc-v5-base", "relation": "mounts_on", "src": ["hsp_micro"] },
+        { "ref": "ferro-slickster", "relation": "mounts_on", "src": ["hsp_micro"] },
+        { "name": "Velocity Systems Scarab LT", "relation": "mounts_on", "src": ["hsp_micro"] }
+      ],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/micro-chest-rig", "price": 140.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Hook backing size", "Buckle count"]
+    },
+    {
+      "id": "haley-thorax-incog",
+      "model": "Thorax Incog Plate Carrier", "version": null, "category": "plate_carrier",
+      "sku": null,
+      "msrp": { "amount": 125.00, "currency": "USD", "src": ["hsp_thorax"], "note": "Starting at" },
+      "weight": null,
+      "materials": "500D/1000D laminate, 500D nylon, stretch nylon/foam laminate, Velcro",
+      "sizes": ["Plate bag M", "Plate bag L", "Cummerbund S/M/L"],
+      "dimensions": { "plate_bag_m_in": "10 x 13 x 1", "plate_bag_l_in": "10.25 x 13.75 x 1", "src": ["hsp_thorax"] },
+      "armor": { "plate_sizes": ["SAPI/ESAPI M", "SAPI/ESAPI L"], "src": ["hsp_thorax"] },
+      "mounting": { "connectors": [] },
+      "accepts": [
+        { "interface": "tabloc", "note": "For Incog TRMP placard", "src": ["hsp_thorax"] },
+        { "interface": "g_hook", "src": ["hsp_thorax"] },
+        { "interface": "itw_qasm", "src": ["hsp_thorax"] },
+        { "interface": "split_bar_1in", "note": "Standard split-bar female", "src": ["hsp_thorax"] }
+      ],
+      "storage": [ { "id": "cummerbund_pockets", "face": "cummerbund", "insert_interfaces": ["fixed_pouches"], "capacity": [ { "mag_format": "rifle_multi", "count": null, "arrangement": "unspecified", "note": "5.56x45, 5.45x39, 7.62x39, 7.62x51" } ], "src": ["hsp_thorax"] } ],
+      "molle_fields": [ { "id": "cummerbund", "face": "cummerbund", "webbing": "unspecified", "columns": null, "rows": null, "src": ["hsp_thorax"], "note": "Overt cummerbunds only" } ],
+      "compatible": [
+        { "ref": "haley-thorax-molle-placard", "relation": "accepts", "src": ["hsp_thorax"] },
+        { "name": "HSP Thorax Incog TRMP (triple rifle mag placard)", "relation": "accepts", "src": ["hsp_thorax"] }
+      ],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/thorax-incog-plate-carrier-black", "price": 125.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Carrier weight", "Carrier sizing chart (image only)"]
+    },
+    {
+      "id": "haley-thorax-molle-placard",
+      "model": "Thorax MOLLE Placard", "version": null, "category": "placard",
+      "sku": null,
+      "msrp": { "amount": 40.00, "currency": "USD", "src": ["hsp_thorax_placard"] },
+      "weight": { "value": 2.6, "unit": "oz", "kind": "net", "src": ["hsp_thorax_placard"], "note": "Medium; Large 2.7 oz" },
+      "materials": "500D/1000D laminate, webbing, Velcro hook, 1in male buckles",
+      "sizes": [
+        { "name": "Medium", "dimensions_in": "9.25 x 6.5 x 0.125" },
+        { "name": "Large", "dimensions_in": "10.25 x 6.75 x 0.125" }
+      ],
+      "mounting": {
+        "hook_backing": { "width_in": null, "height_in": null, "src": ["hsp_thorax_placard"] },
+        "connectors": [ { "interface": "buckle_1in", "count": null, "src": ["hsp_thorax_placard"], "confidence": "confirmed", "note": "Male; mates with ITW Nexus 1in female" } ]
+      },
+      "accepts": [],
+      "storage": [],
+      "molle_fields": [ { "id": "front", "face": "front", "webbing": "unspecified", "columns": 6, "rows": 5, "below": { "type": "open" }, "src": ["hsp_thorax_placard"], "confidence": "reported", "note": "HSP page contradicts itself: spec 'Mounting Platform: 6 Columns and 5 Rows' vs description '6 Columns and 3 Rows'. Using the spec table: Medium is 6.5in tall (room for 5 rows) and the 6in-tall MOD Placard is also 6x5. Confirm from a photo." } ],
+      "compatible": [
+        { "ref": "haley-thorax-incog", "relation": "mounts_on", "src": ["hsp_thorax_placard"] },
+        { "name": "Spiritus LV119 Overt/Covert", "relation": "mounts_on", "src": ["hsp_thorax_placard"] },
+        { "ref": "ferro-fcpc-v5-base", "relation": "mounts_on", "src": ["hsp_thorax_placard"] },
+        { "ref": "ferro-slickster", "relation": "mounts_on", "src": ["hsp_thorax_placard"] }
+      ],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/thorax-molle-placard", "price": 40.00, "currency": "USD", "in_stock": true } ],
+      "unknowns": ["Hook backing size", "Webbing type", "MOLLE row count conflict"]
+    },
+    {
+      "id": "haley-mod-placard",
+      "model": "MOD Placard", "version": null, "category": "placard",
+      "sku": null,
+      "msrp": { "amount": 60.00, "currency": "USD", "src": ["hsp_mod"], "note": "Starting at; MOD Plus (8 columns) $65" },
+      "weight": { "value": 4.5, "unit": "oz", "kind": "net", "src": ["hsp_mod"] },
+      "materials": "500D/1000D laminate, Velcro, ONE-WRAP, split-bar buckles",
+      "dimensions": { "length_in": 10.75, "height_in": 6, "depth_in": 1.5, "src": ["hsp_mod"] },
+      "mounting": {
+        "hook_backing": { "width_in": null, "height_in": null, "src": ["hsp_mod"] },
+        "connectors": [
+          { "interface": "buckle_1in", "src": ["hsp_mod"], "note": "Height-adjustable points" },
+          { "interface": "g_hook", "src": ["hsp_mod"] },
+          { "interface": "firstspear_tubes", "src": ["hsp_mod"] },
+          { "interface": "duraflex_taktic_split_bar", "src": ["hsp_mod"] },
+          { "interface": "duraflex_cummerbund_qr", "src": ["hsp_mod"] },
+          { "interface": "roc_80_bc", "src": ["hsp_mod"] },
+          { "interface": "split_bar_1in", "count": 6, "src": ["hsp_mod"], "note": "Ships with 4 female + 2 male" }
+        ]
+      },
+      "accepts": [],
+      "storage": [ { "id": "front", "face": "front", "insert_interfaces": ["hsp_d3cr_inserts"], "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row" } ], "src": ["hsp_mod"], "note": "Optimised for 3x 5.56 on 6-column face" } ],
+      "molle_fields": [
+        { "id": "front", "face": "front", "webbing": "unspecified", "columns": 6, "rows": 5, "below": { "type": "open", "adjacent_face": "sides" }, "src": ["hsp_mod"], "confidence": "confirmed" },
+        { "id": "other_faces", "face": "sides", "webbing": "unspecified", "columns": null, "rows": null, "src": ["hsp_mod"], "note": "'MOLLE coverage on all exterior faces'" }
+      ],
+      "compatible": [ { "ref": "haley-d3cr-inserts", "relation": "accepts", "src": ["hsp_mod"], "note": "Quad 5.56 / triple 7.62 are MOD Plus only" } ],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/mod-placard-black", "price": 60.00, "currency": "USD", "in_stock": false } ],
+      "unknowns": ["Hook backing size", "Webbing type", "Side/bottom MOLLE counts"]
+    }
+  ],
+  "inserts": [
+    {
+      "id": "haley-d3cr-inserts",
+      "model": "D3CR Inserts", "category": "insert",
+      "backing": "hook", "fits_interfaces": ["hsp_d3cr_inserts", "loop_lined_pocket"],
+      "variants": [
+        { "id": "556-triple", "price_usd": 35, "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row" } ] },
+        { "id": "556-double", "price_usd": 25, "capacity": [ { "mag_format": "ar15_stanag", "count": 2, "arrangement": "single_row" } ] },
+        { "id": "556-single", "price_usd": 15, "capacity": [ { "mag_format": "ar15_stanag", "count": 1, "arrangement": "single_row" } ] },
+        { "id": "762-single", "price_usd": 20, "capacity": [ { "mag_format": "sr25_308", "count": 1, "arrangement": "single_row" } ] },
+        { "id": "smg-quad", "price_usd": 35, "capacity": [ { "mag_format": "smg_large", "count": 4, "arrangement": "single_row" } ], "note": "SMG/PCC; exact mag not stated" },
+        { "id": "pistol-utility-single", "price_usd": 20, "capacity": [ { "mag_format": "pistol_or_utility", "count": 1, "arrangement": "single_row" } ] },
+        { "id": "pistol-utility-double", "price_usd": 25, "capacity": [ { "mag_format": "pistol_or_utility", "count": 2, "arrangement": "single_row" } ] }
+      ],
+      "compatible": [
+        { "ref": "haley-d3crm", "relation": "fits_inside", "src": ["hsp_micro"] },
+        { "ref": "haley-mod-placard", "relation": "fits_inside", "src": ["hsp_mod"] }
+      ],
+      "src": ["hsp_micro", "hsp_mod"],
+      "listings": [],
+      "unknowns": ["Insert dimensions", "SKUs"]
+    }
+  ],
+  "pouches": [
+    {
+      "id": "haley-baseline-556", "model": "Baseline 556 Mag Pouch", "category": "pouch", "pouch_type": "rifle_mag",
+      "msrp": { "amount": 35.00, "currency": "USD", "src": ["hp_base556"], "note": "Starting at" },
+      "dimensions_in": { "h": 5.5, "w": 3, "d": 1.25, "src": ["hp_base556"], "note": "Listed 5.5 (L) x 3 (W) x 1.25 (H)" },
+      "footprint": { "columns": 2, "height_rows": 5, "strap_rows": null, "src": ["hp_base556"], "confidence": "confirmed", "note": "'2 Columns with 5 Rows of 1\" MOLLE'" },
+      "attachment": "molle_straps", "attachment_note": "Mandible Vertical MOLLE Straps (pair) included",
+      "opening": "top", "orientations": ["vertical"],
+      "capacity": [ { "mag_format": "ar15_stanag", "count": 1, "arrangement": "single_row" } ],
+      "src": ["hp_base556"],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/baseline-556-mag-pouch", "price": 35.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Weight"]
+    },
+    {
+      "id": "haley-single-rifle-mag", "model": "Single Rifle Mag Pouch", "category": "pouch", "pouch_type": "rifle_mag",
+      "msrp": { "amount": 55.00, "currency": "USD", "src": ["hp_rifle1"] },
+      "weight": { "value": 4.8, "unit": "oz", "kind": "net", "src": ["hp_rifle1"] },
+      "dimensions_in": { "h": 5.5, "w": 3, "d": 1.5, "src": ["hp_rifle1"], "note": "Listed 5.5 (L) x 3 (W) x 1.5 (H)" },
+      "footprint": { "columns": 2, "height_rows": 4, "strap_rows": null, "half_inch_rows": 8, "src": ["hp_rifle1"], "confidence": "derived", "note": "'2 Columns with 8 Rows of 1/2\" MOLLE' on the back = 4in, i.e. ~4 standard rows" },
+      "attachment": "molle_straps", "attachment_note": "Integrated 1/2in MOLLE webbing on the back; MP2 insert included",
+      "opening": "top", "orientations": ["vertical"],
+      "capacity": [ { "mag_format": "rifle_multi", "count": 1, "arrangement": "single_row", "note": "5.56x45, 5.45x39, 7.62x35/39/51 with MP2 insert" } ],
+      "src": ["hp_rifle1"],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/single-rifle-mag-pouch", "price": 55.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["How 1/2in rows engage standard 1in PALS"]
+    },
+    {
+      "id": "haley-single-pistol-mag-v2", "model": "Single Pistol Mag Pouch v2", "category": "pouch", "pouch_type": "pistol_mag",
+      "msrp": { "amount": 35.00, "currency": "USD", "src": ["hp_pistol1"] },
+      "weight": { "value": 1.6, "unit": "oz", "kind": "net", "src": ["hp_pistol1"] },
+      "dimensions_in": { "h": 4.5, "w": 2, "d": 1, "src": ["hp_pistol1"], "note": "Listed 4.5 (L) x 2 (W) x 1 (H)" },
+      "footprint": { "columns": 1, "height_rows": 3, "strap_rows": null, "half_inch_rows": 5, "src": ["hp_pistol1"], "confidence": "derived", "note": "'1 Column with 5 Rows of 1/2\" MOLLE' = 2.5in, rounded up to 3 rows" },
+      "attachment": "molle_straps", "opening": "top", "orientations": ["vertical"],
+      "capacity": [ { "mag_format": "pistol_double_stack", "count": 1, "arrangement": "single_row", "note": "Single or double stack" } ],
+      "src": ["hp_pistol1"],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/single-pistol-mag-pouch-v2", "price": 35.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": []
+    },
+    {
+      "id": "haley-gp-flap-small", "model": "GP Flap Pouch Small", "category": "pouch", "pouch_type": "gp",
+      "msrp": { "amount": 45.00, "currency": "USD", "src": ["hp_gpflap"] },
+      "weight": { "value": 1.6, "unit": "oz", "kind": "net", "src": ["hp_gpflap"] },
+      "dimensions_in": { "w": 3.25, "h": 5.25, "d": 2, "src": ["hp_gpflap"] },
+      "footprint": { "columns": 2, "height_rows": 5, "strap_rows": null, "src": ["hp_gpflap"], "confidence": "confirmed", "note": "'2 Columns with 5 Rows of 1\" MOLLE'" },
+      "loop_fields": [ { "id": "front_velcro", "face": "front", "width_in": 3.25, "height_in": 3 } ],
+      "attachment": "molle_straps", "attachment_note": "Can run on a belt with Mandible Vertical MOLLE Straps",
+      "opening": "top", "orientations": ["vertical"],
+      "capacity": [], "src": ["hp_gpflap"],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/gp-flap-pouch-small", "price": 45.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": []
+    },
+    {
+      "id": "haley-padded-prc", "model": "Padded PRC Pouch", "category": "pouch", "pouch_type": "radio",
+      "msrp": { "amount": 45.00, "currency": "USD", "src": ["hp_prc"] },
+      "weight": { "value": 2.3, "unit": "oz", "kind": "net", "src": ["hp_prc"] },
+      "dimensions_in": { "w": 3, "h": 7, "d": 2, "src": ["hp_prc"] },
+      "hook_backing_in": null,
+      "attachment": "velcro_hook", "attachment_note": "Worn inside cummerbunds or chest rigs/placards on hook-and-loop",
+      "opening": "top",
+      "capacity": [], "src": ["hp_prc"],
+      "compatible": [ { "ref": "haley-thorax-incog", "relation": "mounts_on", "src": ["hp_prc"] } ],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/padded-prc-pouch-portable-radio-comm", "price": 45.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Hook area size"]
+    },
+    {
+      "id": "haley-multi-mission-hanger", "model": "Multi-Mission Hanger", "category": "pouch", "pouch_type": "hanger",
+      "msrp": { "amount": 65.00, "currency": "USD", "src": ["hp_mmh"], "note": "Starting at" },
+      "weight": { "value": 4.8, "unit": "oz", "kind": "net", "src": ["hp_mmh"] },
+      "dimensions_in": { "w": 7.5, "h": 9, "d": 3, "src": ["hp_mmh"] },
+      "hook_backing_in": null,
+      "attachment": "velcro_hook", "attachment_note": "Hangs 'fanny pack' style under rigs/placards/carriers with a loop field",
+      "opening": "front",
+      "capacity": [], "src": ["hp_mmh"],
+      "compatible": [ { "ref": "haley-d3crx", "relation": "mounts_on", "src": ["hsp_x"] }, { "ref": "haley-d3crm", "relation": "mounts_on", "src": ["hsp_micro"] } ],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/multi-mission-hanger", "price": 65.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": ["Hook area size"]
+    },
+    {
+      "id": "haley-double-rifle-mag-wedge", "model": "Double Rifle Mag Wedge", "category": "pouch", "pouch_type": "rifle_mag",
+      "msrp": { "amount": 35.00, "currency": "USD", "src": ["hp_wedge2"] },
+      "dimensions_in": { "w": 6, "h": 5.75, "d": 1.25, "src": ["hp_wedge2"] },
+      "hook_backing_in": { "w": 6, "h": 5.75, "src": ["hp_wedge2"], "confidence": "derived", "note": "Hook front + loop rear; assumed full-face" },
+      "attachment": "velcro_hook", "attachment_note": "Wedges BETWEEN a chest rig/placard and the carrier (hook front, loop back) - adds 1.25in standoff",
+      "opening": "top",
+      "capacity": [ { "mag_format": "ar15_stanag", "count": 2, "arrangement": "single_row" } ],
+      "src": ["hp_wedge2"],
+      "compatible": [ { "ref": "haley-d3crx", "relation": "mounts_on", "src": ["hp_wedge2"] }, { "ref": "haley-d3crm", "relation": "mounts_on", "src": ["hp_wedge2"] } ],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/double-rifle-mag-wedge", "price": 35.00, "currency": "USD", "in_stock": null } ],
+      "unknowns": []
+    },
+    {
+      "id": "haley-tq-shear-hanger-v2", "model": "Tourniquet and Trauma Shear Hanger v2", "category": "pouch", "pouch_type": "medical",
+      "msrp": { "amount": 35.00, "currency": "USD", "src": ["hp_tq2"] },
+      "weight": { "value": 2, "unit": "oz", "kind": "net", "src": ["hp_tq2"] },
+      "dimensions_in": { "w": 4.5, "h": 6, "d": 1.25, "src": ["hp_tq2"] },
+      "hook_backing_in": null,
+      "attachment": "velcro_hook", "attachment_note": "Any hook-and-loop surface: HSP belts, carriers, rigs, placards",
+      "opening": "top",
+      "capacity": [], "src": ["hp_tq2"],
+      "listings": [ { "retailer": "haley_direct", "url": "https://haleystrategic.com/tourniquet-and-trauma-shear-hanger-v2", "price": 35.00, "currency": "USD", "in_stock": false } ],
+      "unknowns": ["Hook area size"]
+    }
+  ]
+}

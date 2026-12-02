@@ -1,0 +1,106 @@
+{
+  "brand": "Esstac",
+  "as_of": "2026-11-30",
+  "$note": "Esstac pages publish height x width in the description but no MOLLE columns/rows; columns are estimated from width. Pouches are sold 'naked' with a selectable attachment (Malice clips, belt loops, ONE-WRAP, front webbing).",
+  "sources": [
+    { "id": "e_s_short", "type": "manufacturer", "url": "https://esstac.com/single-5-56-shorty-kywi-pouch/" },
+    { "id": "e_s_mid", "type": "manufacturer", "url": "https://esstac.com/single-5-56-midlength-kywi-pouch/" },
+    { "id": "e_d_short", "type": "manufacturer", "url": "https://esstac.com/double-5-56-shorty-kywi-pouch/" },
+    { "id": "e_p1", "type": "manufacturer", "url": "https://esstac.com/single-pistol-kywi/" },
+    { "id": "e_p2", "type": "manufacturer", "url": "https://esstac.com/double-pistol-kywi-pouch/" },
+    { "id": "e_p2gap", "type": "manufacturer", "url": "https://esstac.com/double-pistol-gap-kywi-pouch/" },
+    { "id": "skd_kywi1", "type": "retailer", "url": "https://skdtac.com/esstac-m4-kywi-single-mag-pouch-naked-shorty/" },
+    { "id": "skd_kywi2", "type": "retailer", "url": "https://skdtac.com/esstac-m4-kywi-double-mag-pouch-naked-shorty/" }
+  ],
+  "records": [],
+  "inserts": [],
+  "pouches": [
+    {
+      "id": "esstac-kywi-single-shorty",
+      "model": "5.56 KYWI Single - Shorty", "category": "pouch", "pouch_type": "rifle_mag",
+      "sku": { "value": "556.S.S", "src": ["e_s_short"] },
+      "msrp": { "amount": 27.00, "currency": "USD", "src": ["e_s_short"], "note": "Naked; attachments extra" },
+      "dimensions_in": { "w": 3.25, "h": 3.5, "d": null, "src": ["e_s_short"], "confidence": "confirmed" },
+      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "attachment": "malice_clips", "attachment_options": ["none", "front webbing (+$1)", "2x ONE-WRAP (+$3)", "2x 1.75in belt loops (+$9)", "2x 2.00in belt loops (+$9)", "2x Malice clips (+$3)"],
+      "attachment_note": "Sold naked; PALS mounting assumes the 2x Malice clip option",
+      "opening": "top", "orientations": ["vertical"],
+      "capacity": [ { "mag_format": "ar15_stanag", "count": 1, "arrangement": "single_row", "note": "STANAG only - AK mags will NOT fit" } ],
+      "src": ["e_s_short"],
+      "listings": [
+        { "retailer": "esstac_direct", "url": "https://esstac.com/single-5-56-shorty-kywi-pouch/", "price": 27.00, "currency": "USD", "in_stock": true },
+        { "retailer": "skdtac", "url": "https://skdtac.com/esstac-m4-kywi-single-mag-pouch-naked-shorty/", "price": 23.00, "currency": "USD", "in_stock": true }
+      ],
+      "unknowns": ["MOLLE columns/rows (estimated from width)", "Depth"]
+    },
+    {
+      "id": "esstac-kywi-single-midlength",
+      "model": "5.56 KYWI Single - Midlength", "category": "pouch", "pouch_type": "rifle_mag",
+      "sku": { "value": "556.S.M", "src": ["e_s_mid"] },
+      "msrp": { "amount": 27.00, "currency": "USD", "src": ["e_s_mid"] },
+      "dimensions_in": { "w": 3.25, "h": 4.3, "d": null, "src": ["e_s_mid"], "confidence": "confirmed" },
+      "footprint": { "columns": null, "height_rows": null, "strap_rows": 3, "src": ["e_s_mid"], "confidence": "confirmed", "note": "'4 rows of webbing on the back... only use the Top 3 rows when mounting'" },
+      "attachment": "malice_clips", "attachment_options": ["none", "front webbing (+$1)", "2x ONE-WRAP (+$3)", "2x 1.75in belt loops (+$9)", "2x 2.00in belt loops (+$9)", "2x Malice clips (+$3)"],
+      "opening": "top", "orientations": ["vertical"],
+      "capacity": [ { "mag_format": "ar15_stanag", "count": 1, "arrangement": "single_row" } ],
+      "src": ["e_s_mid"],
+      "listings": [ { "retailer": "esstac_direct", "url": "https://esstac.com/single-5-56-midlength-kywi-pouch/", "price": 27.00, "currency": "USD", "in_stock": true } ],
+      "unknowns": ["MOLLE columns (estimated)", "Depth"]
+    },
+    {
+      "id": "esstac-kywi-double-shorty",
+      "model": "5.56 KYWI Double - Shorty", "category": "pouch", "pouch_type": "rifle_mag",
+      "sku": null,
+      "msrp": { "amount": 47.00, "currency": "USD", "src": ["e_d_short"] },
+      "dimensions_in": { "w": 6.25, "h": 3.5, "d": null, "src": ["e_d_short"], "confidence": "confirmed" },
+      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "attachment": "malice_clips", "attachment_options": ["none", "front webbing (+$2)", "ONE-WRAP (+$6)", "4x 1.75in belt loops (+$18)", "4x 2.00in belt loops (+$18)", "4x Malice clips (+$6)"],
+      "opening": "top", "orientations": ["vertical"],
+      "capacity": [ { "mag_format": "ar15_stanag", "count": 2, "arrangement": "single_row", "note": "AK mags will NOT fit" } ],
+      "src": ["e_d_short"],
+      "listings": [
+        { "retailer": "esstac_direct", "url": "https://esstac.com/double-5-56-shorty-kywi-pouch/", "price": 47.00, "currency": "USD", "in_stock": true },
+        { "retailer": "skdtac", "url": "https://skdtac.com/esstac-m4-kywi-double-mag-pouch-naked-shorty/", "price": 43.00, "currency": "USD", "in_stock": true }
+      ],
+      "unknowns": ["MOLLE columns (estimated)", "Depth"]
+    },
+    {
+      "id": "esstac-pistol-kywi-single",
+      "model": "Pistol KYWI Single", "category": "pouch", "pouch_type": "pistol_mag",
+      "msrp": { "amount": 20.00, "currency": "USD", "src": ["e_p1"] },
+      "dimensions_in": null,
+      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "attachment": "malice_clips", "attachment_options": ["none", "1x 1.75in belt loop", "1x 2.00in belt loop", "1x ONE-WRAP", "1x Malice clip"],
+      "opening": "top", "orientations": ["vertical"],
+      "capacity": [ { "mag_format": "pistol_double_stack", "count": 1, "arrangement": "single_row", "note": "9mm/.40/.45 double stack; Glock 19 is the shortest that works. Insert: Standard Glock or 2011" } ],
+      "src": ["e_p1"],
+      "listings": [ { "retailer": "esstac_direct", "url": "https://esstac.com/single-pistol-kywi/", "price": 20.00, "currency": "USD", "in_stock": true } ],
+      "unknowns": ["Dimensions", "Footprint"]
+    },
+    {
+      "id": "esstac-pistol-kywi-double",
+      "model": "Pistol KYWI Double", "category": "pouch", "pouch_type": "pistol_mag",
+      "msrp": { "amount": 34.00, "currency": "USD", "src": ["e_p2"] },
+      "dimensions_in": null,
+      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
+      "attachment": "malice_clips", "attachment_options": ["none", "2x ONE-WRAP", "2x 1.75in belt loops", "2x 2.00in belt loops", "2x Malice clips"],
+      "opening": "top", "orientations": ["vertical"],
+      "capacity": [ { "mag_format": "pistol_double_stack", "count": 2, "arrangement": "single_row", "note": "Not Glock 26-length mags" } ],
+      "src": ["e_p2"],
+      "listings": [ { "retailer": "esstac_direct", "url": "https://esstac.com/double-pistol-kywi-pouch/", "price": 34.00, "currency": "USD", "in_stock": true } ],
+      "unknowns": ["Dimensions", "Footprint"]
+    },
+    {
+      "id": "esstac-pistol-kywi-double-gap",
+      "model": "Pistol KYWI Double - GAP", "category": "pouch", "pouch_type": "pistol_mag",
+      "msrp": { "amount": 36.00, "currency": "USD", "src": ["e_p2gap"] },
+      "dimensions_in": null,
+      "attachment": "belt_only", "attachment_note": "'Intended to be used on belts and will not line up with MOLLE/PALS webbing'",
+      "opening": "top",
+      "capacity": [ { "mag_format": "pistol_double_stack", "count": 2, "arrangement": "single_row" } ],
+      "src": ["e_p2gap"],
+      "listings": [ { "retailer": "esstac_direct", "url": "https://esstac.com/double-pistol-gap-kywi-pouch/", "price": 36.00, "currency": "USD", "in_stock": true } ],
+      "unknowns": []
+    }
+  ]
+}

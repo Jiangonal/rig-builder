@@ -1,0 +1,13 @@
+{
+  "name": "rig-builder",
+  "private": true,
+  "type": "module",
+  "description": "Cross-brand chest rig / placard / pouch compatibility checker",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check --verbose",
+    "test": "node scripts/build.mjs && node --test scripts/test-molle.mjs scripts/test-attach.mjs",
+    "render": "node scripts/build.mjs && node scripts/render.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  }
+}

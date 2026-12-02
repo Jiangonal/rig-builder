@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rig Builder — MOLLE compatibility checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">▦</span> Rig Builder <span class="tag">beta</span></div>
+    <div class="topactions">
+      <button id="btn-example" class="ghost">Load example</button>
+      <button id="btn-share" class="ghost">Copy share link</button>
+      <button id="btn-clear" class="ghost danger">Clear pouches</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: platforms -->
+    <aside class="panel left">
+      <h2>1 · Platform</h2>
+      <input id="platform-search" type="search" placeholder="Search rigs, placards, carriers…">
+      <div class="chips" id="platform-cats"></div>
+      <ul id="platform-list" class="list"></ul>
+      <div id="platform-info" class="info"></div>
+    </aside>
+
+    <!-- Center: board -->
+    <section class="center">
+      <div id="board-head" class="board-head"></div>
+      <div id="board" class="board"></div>
+      <div id="selection" class="selection"></div>
+      <div class="checks-wrap">
+        <h2>Compatibility checks <span id="overall" class="pill"></span></h2>
+        <div id="checks"></div>
+      </div>
+      <div class="checks-wrap fit-wrap">
+        <h2>Mounting &amp; inserts <span class="muted small">placard → host · insert → pocket</span></h2>
+        <div id="fit"></div>
+      </div>
+    </section>
+
+    <!-- Right: catalog + summary -->
+    <aside class="panel right">
+      <h2>2 · Pouches <span class="muted small">drag onto the grid</span></h2>
+      <input id="pouch-search" type="search" placeholder="Search pouches, brands, mags…">
+      <div class="filters">
+        <select id="pouch-brand"><option value="">All brands</option></select>
+        <select id="pouch-type"><option value="">All types</option></select>
+      </div>
+      <label class="check"><input type="checkbox" id="placeable-only"> Only pouches with a known footprint</label>
+      <ul id="pouch-list" class="list catalog"></ul>
+      <div id="summary" class="summary"></div>
+    </aside>
+  </main>
+
+  <dialog id="dlg">
+    <form method="dialog" id="dlg-form">
+      <h3 id="dlg-title"></h3>
+      <p id="dlg-text" class="muted"></p>
+      <div id="dlg-fields" class="dlg-fields"></div>
+      <menu><button value="cancel" class="ghost">Cancel</button><button value="ok" id="dlg-ok">Save</button></menu>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "$comment": "Controlled vocabularies. Records may only use values listed here; scripts/validate.mjs enforces it.",
+
+  "categories": {
+    "placard": "Front panel that mounts to a carrier / chest rig harness via hook backing + buckles/tubes",
+    "chest_rig": "Complete chest rig (front + harness), or a rig body sold to run with a harness",
+    "chest_rig_front": "Front body panel of a modular chest rig system; mates with a separate back",
+    "back_panel": "Back panel / harness for a modular rig",
+    "plate_carrier": "Armor carrier (complete, base, or harness of a modular carrier)",
+    "plate_bag": "Front and/or rear plate pouch sold separately from a carrier harness",
+    "flap": "Detachable front flap (Crye/ADAPT style) for a carrier's front loop panel",
+    "insert": "Mag/utility insert that goes inside a loop-lined pocket",
+    "pouch": "Pouch that mounts to PALS or a loop field",
+    "belt": "Battle / war belt with PALS",
+    "harness": "Shoulder harness / yoke for a chest rig or belt kit"
+  },
+
+  "pouch_types": ["rifle_mag", "pistol_mag", "mixed_mag", "grenade", "admin", "gp", "medical", "radio", "utility", "dump", "hanger", "knife"],
+
+  "pouch_attachments": {
+    "molle_straps": "Woven PALS straps (works on sewn and laser-cut)",
+    "malice_clips": "Malice clips (tight / reduced on thick laser-cut laminate)",
+    "laser_cut_tabs": "Integrated laser-cut tabs",
+    "half_inch_straps": "1/2in MOLLE straps (for 1/2in fields)",
+    "clips": "Proprietary clip (e.g. HSG clip)",
+    "velcro_hook": "Hook-backed; mounts to a loop field, not PALS",
+    "helium_whisper": "Blue Force Gear Helium Whisper: straps weave through PALS and close with hook/loop",
+    "velcro_sandwich": "SORD Velcro sandwich: clamps into a platform's sandwich edge",
+    "belt_only": "Belt mount only; manufacturer says it won't line up with PALS"
+  },
+
+  "field_below_types": {
+    "open": "Nothing below the field edge - pouches can hang past it (under-mounting)",
+    "blocked": "Something solid below the edge - no overhang allowed",
+    "field": "Another PALS field continues below (overhang occupies its top rows)",
+    "unknown": "Not known - overhang gets a warning"
+  },
+
+  "attachment_faces": ["front", "front_top", "front_bottom", "inside", "sides", "left_side", "right_side", "bottom", "top", "rear", "rear_bottom", "cummerbund", "harness_straps", "admin_pocket"],
+
+  "molle_webbing_types": {
+    "sewn_pals": "Traditional 1in webbing sewn at 1.5in column spacing",
+    "laser_cut": "Slots cut into laminate",
+    "half_inch": "1/2in-interval MOLLE (slots every 1/2in, e.g. HSGI Gen 2 TACO backs, Arctic Technical TCR panels, HSP TRMP AMP). Standard straps weave every other slot; 2 rows per inch",
+    "unspecified": "Source says MOLLE/PALS but not which kind"
+  },
+
+  "interfaces": {
+    "hook_backing": "Hook backing that mates to a loop field",
+    "loop_field": "Loop field that accepts hook-backed placards/flaps/pouches",
+    "velcro_sandwich": "Hook/loop sandwich panel (SORD) for velcro-sandwich pouches",
+    "buckle_1in": "1in side-release buckle (ITW Nexus pattern unless noted)",
+    "buckle_1.5in": "1.5in / 38mm side-release buckle",
+    "buckle_unspecified": "Side-release buckle, size not published",
+    "buckle_fastex_nz": "ITW NZ Fastex - per Loadout Room NOT cross-compatible with NA ITW buckles",
+    "split_bar_1in": "1in split-bar buckles",
+    "firstspear_tubes": "FirstSpear Tubes split-bar quick release",
+    "tegris_t_connector": "Arctic Technical Gear Tegris T-Connector",
+    "attach_point_half_inch": "1/2in attachment points (Arctic Technical TCR) for split-bar hardware, FS Tubes or T-Connectors",
+    "mod_belt_bolt": "Arctic Technical MOD Belt bolt-on holes (chicago screws)",
+    "g_hook": "G-hook (1in or flat)",
+    "itw_qasm": "ITW Nexus QASM buckle",
+    "cobra_mini": "AustriAlpin mini Cobra buckle",
+    "duraflex_taktic_split_bar": "Duraflex Taktic split-bar buckle",
+    "duraflex_cummerbund_qr": "Duraflex cummerbund QR split-bar",
+    "roc_80_bc": "2M ROC 80 BC buckle",
+    "tabloc": "HSP TABLOC proprietary placard attachment",
+    "velcro_shoulder_overlap": "Hook/loop shoulder join with overlapping band (SORD SCS)",
+    "hidden_webbing_loops": "Hidden vertical webbing loops for detachable chest rigs (Crye JPC)",
+    "zip_on_rear": "Side zippers on rear plate bag for zip-on back panels",
+    "shock_cord_expansion": "Shock cord + cord locks to expand a pocket",
+    "harness_x": "X-harness",
+    "harness_h": "H-harness"
+  },
+
+  "mag_formats": {
+    "ar15_stanag": "5.56x45 STANAG/AR-15 pattern (PMAG, USGI ...)",
+    "sr25_308": "7.62x51 / .308 SR-25 / M110 / SCAR-H pattern",
+    "ak": "AK pattern 7.62x39 / 5.45x39",
+    "rifle_multi": "Pocket sized for several rifle formats (see note)",
+    "smg_large": "Large-body SMG/PCC mags (Scorpion, MP7, UMP)",
+    "pistol_double_stack": "Double-stack pistol mag",
+    "pistol_or_utility": "Pistol mag / light / tool",
+    "f88_aug": "F88 AUSSTEYR / AUG 5.56 (Australian issue) - wider than STANAG; won't fit many M4 pouches",
+    "grenade_40mm": "40mm grenade round"
+  },
+
+  "mag_arrangements": {
+    "single_row": "Side by side, one deep",
+    "double_stack": "Two deep",
+    "unspecified": "Not published"
+  },
+
+  "insert_interfaces": {
+    "loop_lined_pocket": "Pocket interior is loop-lined; hook-backed inserts of fitting size work",
+    "shaw_insert_system": "Shaw RAM / SPCTR / OmniSert inserts",
+    "hsp_d3cr_inserts": "HSP D3CR inserts (MP2-backed)",
+    "spiritus_inserts": "Spiritus magazine inserts",
+    "fixed_pouches": "Integrated pouches, no inserts",
+    "open_pocket": "Plain pocket, no insert interface"
+  },
+
+  "relations": {
+    "mates_with": "Designed as a pair / system component",
+    "mounts_on": "This item mounts onto the referenced host",
+    "accepts": "This host accepts the referenced item",
+    "fits_inside": "Insert fits inside the referenced pocket",
+    "not_compatible": "Manufacturer says it does NOT fit"
+  },
+
+  "source_types": {
+    "manufacturer": "Manufacturer's own product page or spec sheet",
+    "retailer": "Retailer listing (often mirrors manufacturer copy - verify)",
+    "review": "Independent review",
+    "user_report": "Customer review / forum post",
+    "search_snippet": "Search-engine excerpt of a page we could not load directly",
+    "measured": "Measured by us"
+  },
+
+  "confidence": {
+    "confirmed": "Manufacturer-stated, or two independent sources agree",
+    "derived": "Calculated by us from other published values (e.g. PALS footprint from inches)",
+    "reported": "Single non-manufacturer source",
+    "needs_verification": "Sources conflict or value looks implausible"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$comment": "Retailers we track listings from. 'fetch_notes' records how each site behaved for automated reads on 2026-11-30, for when we build a price/stock updater.",
+  "retailers": [
+    { "id": "tacticaldistributors", "name": "Tactical Distributors", "country": "US", "currency": "USD", "url": "https://www.tacticaldistributors.com", "brands": ["Crye Precision", "Ferro Concepts", "Spiritus Systems", "Haley Strategic Partners", "Shaw Concepts"], "fetch_notes": "Shopify; HTTP 429 on every automated read" },
+    { "id": "skdtac", "name": "SKD Tactical", "country": "US", "currency": "USD", "url": "https://skdtac.com", "brands": ["Ferro Concepts", "Spiritus Systems", "Shaw Concepts"], "fetch_notes": "BigCommerce; reliable. Carries manufacturer copy + schema.org stock. No Crye/Haley brand pages found" },
+    { "id": "offbase", "name": "Offbase", "country": "US", "currency": "USD", "url": "https://offbase.co", "brands": ["Ferro Concepts", "Spiritus Systems", "Shaw Concepts"], "fetch_notes": "Shopify; intermittent 429" },
+    { "id": "optactical", "name": "OP Tactical", "country": "US", "currency": "USD", "url": "https://www.optactical.com", "brands": ["Shaw Concepts"], "fetch_notes": "HTTP 403 to automated reads" },
+    { "id": "srstactical", "name": "SRS Tactical", "country": "CA", "currency": "CAD", "url": "https://srstactical.ca", "brands": ["Ferro Concepts"], "fetch_notes": "Magento; HTTP 403 to automated reads" },
+    { "id": "rdsc", "name": "Red Deer Shooting Centre", "country": "CA", "currency": "CAD", "url": "https://www.rdsc.ca", "brands": ["Ferro Concepts"], "fetch_notes": "Magento; brand pages paginated; search URLs 403/404" },
+    { "id": "911supply", "name": "911 Supply", "country": "CA", "currency": "CAD", "url": "https://www.911supply.ca", "brands": ["Spiritus Systems", "Ferro Concepts"], "fetch_notes": "Shopify; HTTP 429. Search snippets show a bogus $49 price - don't trust scraped prices" },
+    { "id": "sdtac", "name": "SDTAC", "country": "CA", "currency": "CAD", "url": "https://www.sdtac.ca", "brands": ["Spiritus Systems"], "fetch_notes": "Reachable; search at /en/search/?q=" },
+    { "id": "sord_au", "name": "SORD Australia (direct)", "country": "AU", "currency": "AUD", "url": "https://www.sordaustralia.com", "brands": ["SORD"], "fetch_notes": "Manufacturer store, outside US/CA scope; kept because no US/CA SORD listings found. sordusa.com not yet read" },
+    { "id": "sord_us", "name": "SORD USA (direct)", "country": "US", "currency": "USD", "url": "https://www.sordusa.com", "brands": ["SORD"], "fetch_notes": "Reachable; category pages show prices, no stock status" },
+    { "id": "esstac_direct", "name": "Esstac (direct)", "country": "US", "currency": "USD", "url": "https://esstac.com", "brands": ["Esstac"], "fetch_notes": "Reachable; dimensions in description prose" },
+    { "id": "bfg_direct", "name": "Blue Force Gear (direct)", "country": "US", "currency": "USD", "url": "https://blueforcegear.com", "brands": ["Blue Force Gear"], "fetch_notes": "Reachable; some pages have a spec table with 'MOLLE Fields'" },
+    { "id": "hsgi_direct", "name": "High Speed Gear (direct)", "country": "US", "currency": "USD", "url": "https://www.highspeedgear.com", "brands": ["High Speed Gear (HSGI)"], "fetch_notes": "Shopify; HTTP 429 on most pages" },
+    { "id": "opticsplanet", "name": "OpticsPlanet", "country": "US", "currency": "USD", "url": "https://www.opticsplanet.com", "brands": ["High Speed Gear (HSGI)"], "fetch_notes": "Reachable; per-SKU prices, no stock status" },
+    { "id": "atg_direct", "name": "Arctic Technical Gear (direct)", "country": "CA", "currency": "USD", "url": "https://www.arctictechnicalgear.com", "brands": ["Arctic Technical Gear"], "fetch_notes": "Canadian maker, prices in USD; listing and product-page prices often differ (product page used); many items made to order" },
+    { "id": "haley_direct", "name": "Haley Strategic (direct)", "country": "US", "currency": "USD", "url": "https://haleystrategic.com", "brands": ["Haley Strategic Partners"], "fetch_notes": "Manufacturer store; reliable" },
+    { "id": "crye_direct", "name": "Crye Precision (direct)", "country": "US", "currency": "USD", "url": "https://www.cryeprecision.com", "brands": ["Crye Precision"], "fetch_notes": "Manufacturer store; reliable; spec-sheet PDFs not machine-readable" }
+  ]
+}
