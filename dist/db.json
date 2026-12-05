@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T03:23:04.815Z",
+ "built": "2026-12-03T05:25:10.492Z",
  "taxonomy": {
   "$comment": "Controlled vocabularies. Records may only use values listed here; scripts/validate.mjs enforces it.",
   "categories": {
@@ -2868,7 +2868,7 @@
      "face": "front",
      "webbing": "laser_cut",
      "columns": 4,
-     "rows": 3,
+     "rows": 4,
      "src": [
       "photo_ferro-fcpc-v5-base"
      ],
@@ -2876,7 +2876,7 @@
       "type": "unknown"
      },
      "confidence": "derived",
-     "note": "Loop-faced laser-cut chest panel: 4 columns x 3 slit rows"
+     "note": "Loop-faced laser-cut chest panel: 4 columns x 4 slit rows (re-counted 2026-12-03 on a zoom; earlier 3)"
     },
     {
      "id": "rear",
@@ -2979,8 +2979,8 @@
     {
      "id": "front_flap",
      "face": "front",
-     "width_in": 10.3,
-     "height_in": 5.7,
+     "width_in": 9.8,
+     "height_in": 5.5,
      "src": [
       "photo_ferro-fcpc-v5-base"
      ],
@@ -3217,7 +3217,7 @@
      "face": "left_side",
      "webbing": "laser_cut",
      "columns": 3,
-     "rows": 4,
+     "rows": 5,
      "below": {
       "type": "unknown"
      },
@@ -3225,14 +3225,14 @@
       "photo_ferro-chesty-rig-wide-v2"
      ],
      "confidence": "derived",
-     "note": "Laser-cut wing: 3 large-window columns; 4 one-inch rows from the wing height (Ferro publishes 3 columns)"
+     "note": "Laser-cut wing: 3 columns of large windows; 5 one-inch rows (band, window, band, window, band), like webbing + gaps. Ferro publishes 3 columns"
     },
     {
      "id": "sides_right",
      "face": "right_side",
      "webbing": "laser_cut",
      "columns": 3,
-     "rows": 4,
+     "rows": 5,
      "below": {
       "type": "unknown"
      },
@@ -3240,7 +3240,7 @@
       "photo_ferro-chesty-rig-wide-v2"
      ],
      "confidence": "derived",
-     "note": "Laser-cut wing: 3 large-window columns; 4 one-inch rows from the wing height (Ferro publishes 3 columns)"
+     "note": "Laser-cut wing: 3 columns of large windows; 5 one-inch rows (band, window, band, window, band), like webbing + gaps. Ferro publishes 3 columns"
     }
    ],
    "compatible": [],
@@ -3278,8 +3278,8 @@
     {
      "id": "center",
      "face": "front",
-     "width_in": 8.6,
-     "height_in": 5.4,
+     "width_in": 9.9,
+     "height_in": 6.2,
      "src": [
       "photo_ferro-chesty-rig-wide-v2"
      ],
@@ -10990,13 +10990,16 @@
    "front_pick": "straight-on platform photo chosen from the product gallery (2026-12-01)",
    "grid": {
     "outer": [
-     0.088,
+     0.082,
      0.495,
-     0.866,
+     0.847,
      0.057
     ]
    },
-   "grid_note": "Measured on the maker photo with 1% ticks"
+   "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges",
+   "grid_cols": {
+    "outer": 20
+   }
   },
   "crye-jpc-2-0": {
    "url": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -11223,19 +11226,19 @@
    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11027/images/58722/FER.180-7__23175.1732118241.1280.1280.jpg?c=1",
    "grid": {
     "front": [
-     0.152,
-     0.4,
-     0.229,
-     0.137
+     0.138,
+     0.384,
+     0.241,
+     0.161
     ],
     "rear": [
-     0.573,
+     0.568,
      0.367,
-     0.323,
+     0.337,
      0.433
     ]
    },
-   "grid_note": "Measured on the maker photo with 1% ticks",
+   "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges",
    "loops": {
     "front_flap": [
      0.058,
@@ -11290,19 +11293,19 @@
    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13282/images/62453/Screenshot_2024-03-03_134307__18450.1726257229.1280.1280.png?c=1",
    "grid": {
     "sides_left": [
-     0.16,
-     0.6,
-     0.175,
-     0.22
+     0.178,
+     0.585,
+     0.153,
+     0.245
     ],
     "sides_right": [
-     0.685,
-     0.6,
-     0.175,
-     0.22
+     0.683,
+     0.585,
+     0.152,
+     0.245
     ]
    },
-   "grid_note": "Measured on the maker photo with 1% ticks",
+   "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges",
    "loops": {
     "center": [
      0.345,
@@ -11387,13 +11390,13 @@
    "full": "https://haleystrategic.com/media/catalog/product/t/p/tpc_mp-1-base-2000x2000.png",
    "grid": {
     "front": [
-     0.2,
-     0.35,
-     0.6,
-     0.355
+     0.203,
+     0.395,
+     0.592,
+     0.33
     ]
    },
-   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+   "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges"
   },
   "haley-mod-placard": {
    "url": "https://haleystrategic.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/u/bundle_d3cr_mod1-1-3-blk-base-2000x2000.png",
@@ -11411,13 +11414,13 @@
    "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_d3cr_mod1-1-3-blk-base-2000x2000.png",
    "grid": {
     "front": [
-     0.225,
-     0.44,
-     0.54,
-     0.305
+     0.256,
+     0.451,
+     0.517,
+     0.29
     ]
    },
-   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+   "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges"
   },
   "shaw-arc-placard-v4": {
    "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13478/images/63923/Screenshot_2025-08-05_204712__49480.1754441519.386.513.png?c=1",
@@ -11485,7 +11488,10 @@
      0.222
     ]
    },
-   "grid_note": "Measured on the maker photo with 1% ticks"
+   "grid_note": "Measured on the maker photo with 1% ticks",
+   "grid_cols": {
+    "front": 16
+   }
   },
   "sord-scs-chest-rig-back": {
    "url": "https://www.sordaustralia.com/assets/full/SAPF017.jpg?20210309030320",
@@ -11577,13 +11583,13 @@
    ],
    "grid": {
     "front_panel": [
-     0.205,
+     0.191,
      0.315,
      0.43,
      0.19
     ]
    },
-   "grid_note": "Eyeballed by Claude from the photo, outer edge of the webbing"
+   "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges"
   },
   "spiritus-micro-fight-chassis-mk6": {
    "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13610/images/64703/MC__64128__94682.1775181337.386.513.jpg?c=1",
@@ -11626,12 +11632,12 @@
    "grid": {
     "front": [
      0.256,
-     0.462,
+     0.466,
      0.501,
      0.224
     ]
    },
-   "grid_note": "Measured on the maker photo with 1% ticks"
+   "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges"
   },
   "spiritus-lv119-overt-rear": {
    "url": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/11342/images/47662/SPI.141-2__58264.1698251564.386.513.jpg?c=1",

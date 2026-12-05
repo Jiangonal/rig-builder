@@ -118,24 +118,38 @@ function magsHtml(p, g) {
 }
 
 // ---------------------------------------------------------------- state
+// A build is a FRONT (the platform picked in step 1) and an optional BACK:
+//   { kind: "panel", platformId }  a separate back panel that mates with the front (SORD SCS / CR backs)
+//   { kind: "integral" }           the same carrier's own rear MOLLE, customised as its own view
+// Each view keeps its own size, grid overrides and placements; pouch ids (p1, p2...) are unique across both.
+const blankView = (platformId) => ({ platformId, size: null, overrides: {}, placements: [] });
 const EXAMPLE = {
-  platformId: "haley-mod-placard", size: null, overrides: {}, pouchOverrides: {}, seq: 4,
-  placements: [
+  step: 3, seq: 4, pouchOverrides: {}, back: null,
+  front: { ...blankView("haley-mod-placard"), placements: [
     { id: "p1", pouch: "esstac-kywi-single-shorty", field: "front", col: 0, row: 0 },
     { id: "p2", pouch: "esstac-kywi-single-shorty", field: "front", col: 2, row: 0 },
     { id: "p3", pouch: "spiritus-spud", field: "front", col: 4, row: 1 },
-  ],
+  ] },
 };
-let state = load() ?? structuredClone(EXAMPLE);
+let state = migrate(load()) ?? structuredClone(EXAMPLE);
 let selected = null;
 let aligning = false;
 let catFilter = "";
+let VIEW = "front";                 // the view being rendered right now
+const results = {};                 // checkLayout result per view
 
 function load() {
   try {
     if (location.hash.length > 1) return JSON.parse(decodeURIComponent(atob(location.hash.slice(1))));
     return JSON.parse(localStorage.getItem(STORE));
   } catch { return null; }
+}
+/** Older saves held one platform at the top level. */
+function migrate(s) {
+  if (!s) return null;
+  if (s.front) return s;
+  const { platformId, size, overrides, placements, ...rest } = s;
+  return { ...rest, step: 3, back: null, front: { platformId, size: size ?? null, overrides: overrides ?? {}, placements: placements ?? [] } };
 }
 function save() {
   localStorage.setItem(STORE, JSON.stringify(state));
@@ -144,12 +158,52 @@ function save() {
 function shareLink() {
   return `${location.origin}${location.pathname}#${btoa(encodeURIComponent(JSON.stringify(state)))}`;
 }
-const platform = () => PLATFORMS[state.platformId];
-const opts = () => ({ size: state.size ?? undefined, overrides: state.overrides, pouchOverrides: state.pouchOverrides });
+const views = () => (state.back ? ["front", "back"] : ["front"]);
+/** View state. An integral back shares the front's platform, size and overrides; it only has its own pouches. */
+function V(k = VIEW) {
+  if (k !== "back" || !state.back) return state.front;
+  const b = state.back;
+  b.placements ??= [];
+  if (b.kind === "integral") return { platformId: state.front.platformId, size: state.front.size, overrides: state.front.overrides, placements: b.placements };
+  b.overrides ??= {};
+  return b;
+}
+const platform = (k = VIEW) => PLATFORMS[V(k).platformId];
+const opts = (k = VIEW) => ({ size: V(k).size ?? undefined, overrides: V(k).overrides, pouchOverrides: state.pouchOverrides });
 const pouchWith = (id) => {
   const p = POUCHES[id], o = state.pouchOverrides[id];
   return o ? { ...p, footprint: { ...(p.footprint ?? {}), ...o } } : p;
 };
+const allPlacements = () => views().flatMap((k) => V(k).placements.map((pl) => ({ pl, view: k })));
+const findPl = (id) => allPlacements().find((x) => x.pl.id === id);
+const viewName = (k) => (k === "back" ? "Back" : "Front");
+
+// Which faces belong to which view when the back is the carrier's own rear
+const isRear = (face) => /^rear/.test(face ?? "");
+function faceFilter(k) {
+  if (state.back?.kind !== "integral") return () => true;
+  return k === "back" ? (x) => isRear(x.face) : (x) => !isRear(x.face);
+}
+const fieldsFor = (k = VIEW) => resolveFields(platform(k), opts(k)).filter(faceFilter(k));
+const loopsFor = (k = VIEW) => (platform(k).loop_fields ?? []).filter(faceFilter(k));
+
+/** What can go on the back of platform p. */
+function backOptions(p) {
+  const out = [];
+  for (const c of p.compatible ?? []) {
+    const t = c.ref && PLATFORMS[c.ref];
+    if (c.relation === "mates_with" && t?.category === "back_panel") out.push({ key: `panel:${t.id}`, kind: "panel", platformId: t.id, title: `${t.model}${t.version ? " " + t.version : ""}`, sub: `${t.brand} back panel · maker lists it as the matching back`, thumb: t.id });
+  }
+  const rear = resolveFields(p, {}).filter((f) => isRear(f.face));
+  if (rear.length && !["placard", "chest_rig_front", "flap"].includes(p.category)) {
+    const g = rear.map((f) => `${f.id.replaceAll("_", " ")} ${f.columns ?? "?"}×${f.rows ?? "?"}`).join(", ");
+    out.push({ key: "integral", kind: "integral", title: "Its own back (rear MOLLE)", sub: `Customise the rear of the ${p.model}: ${g}`, thumb: p.id });
+  }
+  const notInDb = (p.compatible ?? []).filter((c) => c.relation === "mates_with" && !c.ref && /back/i.test(c.name ?? "")).map((c) => c.name);
+  const zip = (p.accepts ?? []).some((a) => a.interface === "zip_on_rear");
+  return { out, notInDb, zip };
+}
+const backKey = () => (!state.back ? "none" : state.back.kind === "integral" ? "integral" : `panel:${state.back.platformId}`);
 
 // ---------------------------------------------------------------- helpers
 function footprintBadge(p) {
@@ -184,25 +238,44 @@ function grams(w) {
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); }
 const money = (n, c) => `${c === "USD" ? "US$" : c === "CAD" ? "C$" : c === "AUD" ? "A$" : c + " "}${n.toFixed(2)}`;
 
-// ---------------------------------------------------------------- left: platforms
+
+// ---------------------------------------------------------------- stepper
+const STEPS = [[1, "Platform"], [2, "Back"], [3, "Pouches"], [4, "Review"]];
+function renderStepper() {
+  const s = state.step ?? 1;
+  document.body.dataset.step = s;
+  $("#stepper").innerHTML = STEPS.map(([n, label]) => {
+    const sub = n === 1 ? platformName(platform("front")) : n === 2 ? backLabel() : n === 3 ? `${allPlacements().length} pouch${allPlacements().length === 1 ? "" : "es"}` : "";
+    return `<button class="stp ${n === s ? "on" : n < s ? "done" : ""}" data-step="${n}"><span class="num">${n < s ? "✓" : n}</span><span><b>${label}</b><small>${esc(sub)}</small></span></button>`;
+  }).join(`<span class="stp-sep"></span>`);
+}
+const platformName = (p) => `${p.brand} ${p.model}${p.version ? " " + p.version : ""}`;
+function backLabel() {
+  if (!state.back) return "front only";
+  return state.back.kind === "integral" ? "own rear MOLLE" : platform("back").model;
+}
+function goStep(n) { state.step = Math.max(1, Math.min(4, n)); aligning = false; render(); $(".center").scrollTop = 0; }
+
+// ---------------------------------------------------------------- step 1: platforms
 const hasGrid = (p) => (p.molle_fields ?? []).some((f) => (f.columns != null || f.columns_by_size) && f.rows != null) || (p.loop_fields ?? []).length > 0 ? 1 : 0;
 function renderPlatforms() {
   const q = $("#platform-search").value.toLowerCase();
-  const cats = [...new Set(db.platforms.map((p) => p.category))];
+  const cats = [...new Set(db.platforms.map((p) => p.category))].filter((c) => c !== "back_panel");
   $("#platform-cats").innerHTML = ["", ...cats].map((c) => `<span class="chip ${catFilter === c ? "on" : ""}" data-cat="${c}">${c ? CAT_LABEL[c] ?? c : "All"}</span>`).join("");
   const items = db.platforms
+    .filter((p) => p.category !== "back_panel")                 // backs are added in step 2
     .filter((p) => !catFilter || p.category === catFilter)
     .filter((p) => !q || `${p.brand} ${p.model} ${p.version ?? ""}`.toLowerCase().includes(q))
     .sort((a, b) => hasGrid(b) - hasGrid(a) || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model));
   $("#platform-list").innerHTML = items.map((p) => {
     const known = (p.molle_fields ?? []).some((f) => f.columns != null && (f.rows != null));
-    return `<li data-id="${p.id}" class="with-thumb ${p.id === state.platformId ? "active" : ""}">${thumb(p.id)}<div><div class="t">${esc(p.model)}${p.version ? ` ${esc(p.version)}` : ""}</div>
-      <div class="s">${esc(p.brand)} · ${esc(CAT_LABEL[p.category] ?? p.category)}${known ? "" : " · grid not published"}</div></div></li>`;
+    const hasBack = backOptions(p).out.length ? " · back available" : "";
+    return `<li data-id="${p.id}" class="with-thumb ${p.id === state.front.platformId ? "active" : ""}">${thumb(p.id)}<div><div class="t">${esc(p.model)}${p.version ? ` ${esc(p.version)}` : ""}</div>
+      <div class="s">${esc(p.brand)} · ${esc(CAT_LABEL[p.category] ?? p.category)}${known ? "" : " · grid not published"}${hasBack}</div></div></li>`;
   }).join("") || `<li class="s">No matches</li>`;
 }
 
-function renderPlatformInfo() {
-  const p = platform();
+function platformInfoHtml(p, o = {}) {
   const price = priceOf(p);
   const rel = { mates_with: "Pairs with", mounts_on: "Mounts on", accepts: "Accepts", fits_inside: "Fits inside", not_compatible: "NOT compatible" };
   const groups = {};
@@ -210,24 +283,78 @@ function renderPlatformInfo() {
   const compat = Object.entries(groups).map(([r, list]) => `<b class="${r === "not_compatible" ? "compat-no" : ""}">${rel[r] ?? r}</b><ul>${list.map((c) => {
     const target = c.ref ? ALL[c.ref] : null;
     const name = target ? `${target.brand} ${target.model}${target.version ? " " + target.version : ""}` : c.name ?? c.ref;
-    const link = target && PLATFORMS[c.ref] ? `<a href="#" data-goto="${c.ref}">${esc(name)}</a>` : esc(name);
-    return `<li>${link}${c.note ? ` <span class="muted">— ${esc(c.note)}</span>` : ""}</li>`;
+    return `<li>${esc(name)}${c.note ? ` <span class="muted">— ${esc(c.note)}</span>` : ""}</li>`;
   }).join("")}</ul>`).join("");
-  const iface = (arr) => (arr ?? []).map((x) => esc(db.taxonomy.interfaces[x.interface] ? x.interface.replaceAll("_", " ") : x.interface)).join(", ");
+  const iface = (arr) => (arr ?? []).map((x) => esc(x.interface.replaceAll("_", " "))).join(", ");
   const mount = p.mounting?.connectors?.length ? iface(p.mounting.connectors) : "";
   const hook = p.mounting?.hook_backing?.width_in ? `${p.mounting.hook_backing.width_in}×${p.mounting.hook_backing.height_in}in hook backing` : "";
   const cap = (p.storage ?? []).flatMap((s) => s.capacity ?? []).filter((c) => c.count).map((c) => `${c.count}× ${c.mag_format.replaceAll("_", " ")}${c.note ? ` (${c.note})` : ""}`);
-  $("#platform-info").innerHTML = `
-    <h3>${esc(p.brand)} ${esc(p.model)} ${esc(p.version ?? "")}</h3>
-    <div class="kv">
+  const grids = resolveFields(p, o).filter((f) => !f.needs_size).map((f) => `${f.id.replaceAll("_", " ")} ${f.columns ?? "?"}×${f.rows ?? "?"}`).join(", ");
+  return `<div class="kv">
       ${price ? `<b>Price</b><span>${money(price.amount, price.currency)} ${price.url ? `<a href="${esc(price.url)}" target="_blank" rel="noopener">${esc(price.retailer)}</a>` : `<span class="muted">${esc(price.retailer)}</span>`}</span>` : ""}
+      ${grids ? `<b>MOLLE</b><span>${esc(grids)}</span>` : ""}
       ${mount || hook ? `<b>Attaches by</b><span>${[hook, mount].filter(Boolean).join("; ")}</span>` : ""}
       ${p.accepts?.length ? `<b>Accepts</b><span>${iface(p.accepts)}</span>` : ""}
       ${p.armor?.plate_sizes ? `<b>Plates</b><span>${esc([].concat(p.armor.plate_sizes).join(", "))}</span>` : ""}
       ${cap.length ? `<b>Holds</b><span>${esc(cap.join("; "))}</span>` : ""}
-    </div>
-    ${compat}
+    </div>${compat}
     ${p.unknowns?.length ? `<details><summary class="muted">Not published (${p.unknowns.length})</summary><ul>${p.unknowns.map((u) => `<li>${esc(u)}</li>`).join("")}</ul></details>` : ""}`;
+}
+
+function sizePicker(k) {
+  const p = platform(k), sizes = sizesOf(p);
+  if (sizes.length < 2) return "";
+  const cur = V(k).size ?? "";
+  return `<label class="sizepick">Size <select data-size="${k}">${["", ...sizes.map((s) => s.name)].map((n) => `<option ${n === cur ? "selected" : ""} value="${esc(n)}">${n || (sizeMatters(p) ? "choose…" : "any")}</option>`).join("")}</select></label>`;
+}
+
+function renderStep1() {
+  const p = platform("front");
+  const back = backOptions(p);
+  $("#step-body").innerHTML = `<div class="card pick-card">
+    <div class="pick-photo">${IMAGES[p.id]?.url ? stageHtml(p, resolveFields(p, opts("front")), p.loop_fields ?? [], null).html : photoHtml(p.id, 1.25, "big")}</div>
+    <div class="pick-info">
+      <div class="eyebrow">${esc(p.brand)} · ${esc(CAT_LABEL[p.category] ?? p.category)}</div>
+      <h1>${esc(p.model)} ${esc(p.version ?? "")}</h1>
+      <div class="row-gap">${sizePicker("front")} ${sizeInfoHtml(p, "front")}</div>
+      ${platformInfoHtml(p, opts("front"))}
+      ${back.out.length ? `<div class="hint good">Next you can add ${back.out.map((o) => esc(o.title)).join(" or ")} and fit pouches to both sides.</div>` : ""}
+      <div class="actions"><button class="primary" data-step="2">Save platform &amp; continue →</button></div>
+    </div></div>`;
+}
+
+// ---------------------------------------------------------------- step 2: back
+function renderStep2() {
+  const p = platform("front"), { out, notInDb, zip } = backOptions(p), cur = backKey();
+  const opt = (o) => `<button class="opt ${cur === o.key ? "on" : ""}" data-back="${o.key}">${o.thumb ? thumb(o.thumb) : `<div class="photo thumb none-back">✕</div>`}
+      <span><b>${esc(o.title)}</b><small>${esc(o.sub)}</small></span></button>`;
+  const backSize = state.back?.kind === "panel" && sizesOf(platform("back")).length > 1 ? `<div class="row-gap">Back panel ${sizePicker("back")}</div>` : "";
+  const notes = [
+    notInDb.length ? `Also pairs with ${notInDb.map(esc).join(", ")} — not in our database yet.` : "",
+    zip ? `Takes zip-on back panels — none are in our database yet.` : "",
+  ].filter(Boolean).map((n) => `<div class="muted small">${n}</div>`).join("");
+  $("#step-body").innerHTML = `<div class="card">
+    <h2 class="step"><span class="num">2</span> Add a back to the ${esc(p.model)}</h2>
+    <p class="muted">Pick what goes on the back. You'll fit pouches to the front and the back side by side in the next step.</p>
+    <div class="opts">${opt({ key: "none", title: "Front only", sub: out.length ? "No back panel" : "Nothing in our data mounts on the back of this one" })}${out.map(opt).join("")}</div>
+    ${backSize}${notes}
+    <div class="actions"><button class="ghost" data-step="1">← Platform</button><button class="primary" data-step="3">Continue to pouches →</button></div></div>`;
+}
+function setBack(key) {
+  const had = state.back?.placements?.length;
+  if (key === backKey()) return;
+  if (had && !confirm("Change the back? Pouches on the current back will be cleared.")) return;
+  if (key === "none") state.back = null;
+  else if (key === "integral") state.back = { kind: "integral", placements: [] };
+  else state.back = { kind: "panel", ...blankView(key.slice(6)) };
+  // when the back becomes the rear view, pouches already on rear fields move to it
+  if (state.back?.kind === "integral") {
+    const move = state.front.placements.filter((pl) => fieldsFor("back").some((f) => f.id === pl.field) || loopsFor("back").some((l) => l.id === pl.field));
+    const ids = new Set(move.map((m) => m.id));
+    state.front.placements = state.front.placements.filter((pl) => !ids.has(pl.id) && !ids.has(pl.host));
+    state.back.placements = [...move];
+  }
+  render();
 }
 
 // ---------------------------------------------------------------- right: catalog
@@ -252,49 +379,67 @@ function renderCatalog() {
   }).join("") || `<li class="s">No matches</li>`;
 }
 
-// ---------------------------------------------------------------- center: board
-let result = null;
+// ---------------------------------------------------------------- step 3: boards (front + back side by side)
+const result = () => results[VIEW];
 function levelOf(id) {
-  return LEVELS.find((l) => result.checks.some((c) => (c.placement?.id === id || c.placement?.ids?.includes(id)) && c.level === l)) ?? "ok";
+  for (const k of views()) {
+    const r = results[k];
+    if (r && V(k).placements.some((pl) => pl.id === id)) return LEVELS.find((l) => r.checks.some((c) => (c.placement?.id === id || c.placement?.ids?.includes(id)) && c.level === l)) ?? "ok";
+  }
+  return "ok";
+}
+function runChecks() {
+  const pouches = Object.fromEntries(Object.keys(POUCHES).map((id) => [id, pouchWith(id)]));
+  for (const k of ["front", "back"]) delete results[k];
+  for (const k of views()) {
+    const p = platform(k);
+    const placements = V(k).placements;
+    const r = checkLayout(p, pouches, placements, opts(k));
+    // with an integral back, each view only reports on its own faces
+    const own = new Set([...fieldsFor(k).map((f) => f.id), ...loopsFor(k).map((l) => l.id)]);
+    if (state.back?.kind === "integral") r.checks = r.checks.filter((c) => !c.field || own.has(c.field) || c.placement);
+    results[k] = r;
+  }
 }
 
-function renderBoard() {
-  const p = platform();
-  result = checkLayout(p, Object.fromEntries(Object.keys(POUCHES).map((id) => [id, pouchWith(id)])), state.placements, opts());
+function renderBoards() {
+  const vs = views();
+  state.show ??= "both";
+  const show = vs.length < 2 ? ["front"] : state.show === "both" ? vs : [state.show];
+  const tabs = vs.length > 1 ? `<div class="seg">${[["both", "Front + back"], ["front", "Front"], ["back", "Back"]].map(([k, l]) => `<button class="${state.show === k ? "on" : ""}" data-show="${k}">${l}</button>`).join("")}</div>` : "";
+  $("#board-toolbar").innerHTML = `${tabs}<label class="magtoggle"><input type="checkbox" id="showmags" ${state.showMags === false ? "" : "checked"}> Show mags</label>
+    <span class="muted small">Drag pouches from the right onto ${show.length > 1 ? "either photo" : "the photo"} · click a pouch for options · arrow keys nudge · Delete removes</span>`;
+  $("#boards").className = `boards n${show.length}`;
+  $("#boards").innerHTML = show.map((k) => { VIEW = k; return boardHtml(k); }).join("");
+  VIEW = "front";
+  renderSelection();
+  applyQuads($("#boards"));
+}
 
-  // header: name + size
-  const sizes = sizesOf(p);
-  $("#board-head").innerHTML = `<h1>${esc(p.brand)} ${esc(p.model)} ${esc(p.version ?? "")}</h1>
-    ${sizes.length > 1 ? `<label class="sizepick">Size <select id="size">${["", ...sizes.map((s) => s.name)].map((n) => `<option ${n === (state.size ?? "") ? "selected" : ""} value="${esc(n)}">${n || (sizeMatters(p) ? "choose…" : "any")}</option>`).join("")}</select></label>` : ""}
-    ${sizeInfoHtml(p)}
-    <label class="magtoggle"><input type="checkbox" id="showmags" ${state.showMags === false ? "" : "checked"}> Show mags</label>
-    ${IMAGES[p.id]?.url ? "" : `<span class="muted small">Drag pouches from the right onto a grid · click a pouch for options · Delete removes it</span>`}`;
-
+function boardHtml(k) {
+  const p = platform(k);
+  const label = state.back ? `<span class="view-tag ${k}">${viewName(k)}</span>` : "";
+  const head = `<div class="board-head">${label}<h1>${esc(p.brand)} ${esc(p.model)} ${esc(p.version ?? "")}</h1>
+    ${k === "back" && state.back.kind === "integral" ? `<span class="muted small">rear of the carrier · size follows the front</span>` : sizePicker(k)} ${sizeInfoHtml(p, k)}</div>`;
   const parts = [];
-  const allFields = resolveFields(p, opts());
+  const fields = fieldsFor(k), loops = loopsFor(k);
   if (IMAGES[p.id]?.url) {
-    const st = stageHtml(p, allFields);
+    const st = stageHtml(p, fields, loops, k);
     parts.push(st.html);
-    parts.push(surfaceHtml({ key: "platform", label: "Other faces (not on the photo)", fields: allFields.filter((f) => !st.on.has(f.id)), loops: (p.loop_fields ?? []).filter((l) => !st.loopsOn.has(l.id)), host: false }));
+    parts.push(surfaceHtml({ key: "platform", label: "Other faces (not on the photo)", fields: fields.filter((f) => !st.on.has(f.id)), loops: loops.filter((l) => !st.loopsOn.has(l.id)), host: false }));
   } else {
-    parts.push(surfaceHtml({ key: "platform", label: `${p.model} · no photo yet`, fields: allFields, loops: p.loop_fields ?? [], host: false }));
+    parts.push(surfaceHtml({ key: "platform", label: `${p.model} · no photo yet`, fields, loops, host: false }));
   }
-  // Every placed pouch with its own MOLLE / loop becomes a drop surface (pouch-on-pouch)
-  for (const pl of state.placements) {
+  for (const pl of V(k).placements) {
     const hp = pouchWith(pl.pouch);
     if (!hp?.molle_fields?.length && !hp?.loop_fields?.length) continue;
     parts.push(surfaceHtml({ key: pl.id, label: `On ${hp.model} (${pl.id})`, fields: resolveFields(hp), loops: hp.loop_fields ?? [], host: true }));
   }
-  $("#board").innerHTML = parts.join("") || `<div class="empty">This platform has no MOLLE or loop fields in the data.</div>`;
-
-  renderSelection();
-  applyQuads($("#board"));
-  renderChecks();
-  renderSummary();
+  return `<div class="board-col" data-view="${k}">${head}<div class="board">${parts.join("") || `<div class="empty">No MOLLE or loop fields on this side in our data.</div>`}</div></div>`;
 }
 
 function surfaceHtml(s) {
-  const placed = state.placements.filter((pl) => (pl.host ?? "platform") === s.key);
+  const placed = V().placements.filter((pl) => (pl.host ?? "platform") === s.key);
   const fieldsHtml = s.fields.map((f) => fieldHtml(s, f, placed.filter((pl) => pl.field === f.id))).join("");
   const loopsHtml = s.loops.map((l) => loopHtml(s, l, placed.filter((pl) => pl.field === l.id))).join("");
   if (!fieldsHtml && !loopsHtml) return "";
@@ -325,7 +470,6 @@ function belowText(f) {
   const below = f.below?.type ?? "unknown";
   return below === "field" ? `continues onto ${f.below.field}` : below === "open" ? "open edge — pouches may hang below" : below === "blocked" ? `blocked${f.below.note ? `: ${f.below.note}` : ""}` : "unknown below";
 }
-/** The PALS grid + its pouches. Everything inside is laid out in % of the grid, so it scales onto any photo. */
 /**
  * On a photo, how tall one real inch-row is compared with one row of the aligned grid.
  * Pouch size comes from the column scale (1 column = 1.5in, the reliable measurement on a photo), so pouches
@@ -333,10 +477,11 @@ function belowText(f) {
  * r = aligned rect [x, y, w, h] in stage fractions; stageAspect = stage width / height.
  */
 function physicalRowScale(f, r, stageAspect) {
-  const inchPerStageH = ((r[2] * stageAspect) / (f.columns * 1.5));   // one inch, in stage-height units
-  const gridRowPerStageH = r[3] / f.rows;                              // one grid row (k-units), in stage-height units
+  const inchPerStageH = ((r[2] * stageAspect) / (f.columns * 1.5));
+  const gridRowPerStageH = r[3] / f.rows;
   return +((inchPerStageH / kOf(f)) / gridRowPerStageH).toFixed(4);
 }
+/** The PALS grid + its pouches. Everything inside is laid out in % of the grid, so it scales onto any photo. */
 function gridHtml(s, f, placed, geo, sizeStyle, rowScale = 1) {
   const pouches = placed.map((pl, i) => pouchEl(pl, geo[i], f, rowScale)).join("");
   return `<div class="grid" data-surface="${s.key}" data-field="${f.id}" data-cols="${f.columns}" data-rows="${f.rows}" data-k="${kOf(f)}" data-rowscale="${rowScale}" style="${sizeStyle};--cols:${f.columns};--rows:${f.rows}">
@@ -350,35 +495,53 @@ function defaultRect(f, i, aspect) {
   return [(1 - w) / 2, Math.min(0.9 - h, 0.3 + i * (h + 0.04)), w, h];
 }
 /** The part of the platform photo the stage shows: the product plus a small margin (fractions of the photo). */
-function viewOf(p) {
+function viewOf(p, k = null) {
   const t = IMAGES[p.id]?.trim ?? [0, 0, 1, 1], pad = 0.04;
   const vx = Math.max(0, t[0] - pad), vy = Math.max(0, t[1] - pad);
-  return [vx, vy, Math.min(1 - vx, t[2] + 2 * pad), Math.min(1 - vy, t[3] + 2 * pad)];
+  const full = [vx, vy, Math.min(1 - vx, t[2] + 2 * pad), Math.min(1 - vy, t[3] + 2 * pad)];
+  // A carrier customised front and back from one photo that shows both sides: each view zooms to its own side
+  if (!k || state.back?.kind !== "integral") return full;
+  const cal = calibOf(p), loops = IMAGES[p.id]?.loops ?? {};
+  const rs = [...fieldsFor(k).map((f) => cal[f.id]), ...loopsFor(k).map((l) => loops[l.id])].filter(Boolean);
+  if (!rs.length) return full;
+  const m = 0.07, x0 = Math.max(full[0], Math.min(...rs.map((r) => r[0])) - m), y0 = Math.max(full[1], Math.min(...rs.map((r) => r[1])) - m);
+  const x1 = Math.min(full[0] + full[2], Math.max(...rs.map((r) => r[0] + r[2])) + m), y1 = Math.min(full[1] + full[3], Math.max(...rs.map((r) => r[1] + r[3])) + m);
+  return [x0, y0, x1 - x0, y1 - y0];
 }
 const toView = (r, v) => [(r[0] - v[0]) / v[2], (r[1] - v[1]) / v[3], r[2] / v[2], r[3] / v[3]];
 const fromView = (r, v) => [v[0] + r[0] * v[2], v[1] + r[1] * v[3], r[2] * v[2], r[3] * v[3]].map((x) => +x.toFixed(4));
 function calibOf(p) { return { ...(IMAGES[p.id]?.grid ?? {}), ...(state.calib?.[p.id] ?? {}) }; }
-function stageHtml(p, fields) {
+/**
+ * Aligned rect for field f. When the photo shows one size of a grid whose column count changes with size
+ * (grid_cols = columns the photo holds), the rect keeps the photo's column pitch and grows/shrinks about its centre.
+ */
+function rectFor(p, f) {
+  const r = calibOf(p)[f.id], gc = IMAGES[p.id]?.grid_cols?.[f.id];
+  if (!r || !gc || state.calib?.[p.id]?.[f.id] || gc === f.columns) return r;
+  const w = (r[2] * f.columns) / gc;
+  return [r[0] + (r[2] - w) / 2, r[1], w, r[3]];
+}
+function stageHtml(p, fields, loops, k) {
   const im = IMAGES[p.id], aspect = im.size ? im.size[0] / im.size[1] : 1.25;
-  const v = viewOf(p), viewAspect = (aspect * v[2]) / v[3];
+  const v = viewOf(p, k), viewAspect = (aspect * v[2]) / v[3];
   const cal = calibOf(p);
   const anyCal = Object.keys(cal).length > 0;   // once a photo is aligned, only aligned fields go on it
-  const on = fields.filter((f) => f.columns != null && f.rows != null && !f.needs_size && (anyCal ? cal[f.id] : FRONT_FACES.has(f.face)));
+  const on = fields.filter((f) => f.columns != null && f.rows != null && !f.needs_size && (anyCal ? cal[f.id] : FRONT_FACES.has(f.face) || (k === "back" && isRear(f.face))));
   const s = { key: "platform" };
   let guessed = 0;
   const overlays = on.map((f, i) => {
-    const r = toView(cal[f.id] ?? (guessed++, defaultRect(f, i, aspect)), v);
-    const placed = state.placements.filter((pl) => (pl.host ?? "platform") === "platform" && pl.field === f.id);
+    const r = toView(rectFor(p, f) ?? (guessed++, defaultRect(f, i, aspect)), v);
+    const placed = V().placements.filter((pl) => (pl.host ?? "platform") === "platform" && pl.field === f.id);
     const geo = placed.map((pl) => drawGeom(pl, kOf(f)));
     return `<div class="ov ${cal[f.id] ? "" : "guess"}" data-ovf="${f.id}" style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${r[2] * 100}%;height:${r[3] * 100}%">
       ${gridHtml(s, f, placed, geo, "width:100%;height:100%", physicalRowScale(f, r, viewAspect))}
-      <span class="ovlabel">${esc(f.id)} · ${f.columns}×${f.rows}${f.webbing === "half_inch" ? " (½in)" : ""}</span>
+      <span class="ovlabel">${esc(f.id.replaceAll("_", " "))} · ${f.columns}×${f.rows}${f.webbing === "half_inch" ? " (½in)" : ""}</span>
       ${aligning ? `<i class="hdl" data-h="se"></i><i class="hdl nw" data-h="nw"></i>` : ""}</div>`;
   }).join("");
-  const loopsOn = (p.loop_fields ?? []).filter((l) => im.loops?.[l.id]);
+  const loopsOn = loops.filter((l) => im.loops?.[l.id]);
   const loopOverlays = loopsOn.map((l) => {
     const r = toView(im.loops[l.id], v);
-    const placed = state.placements.filter((pl) => (pl.host ?? "platform") === "platform" && pl.field === l.id);
+    const placed = V().placements.filter((pl) => (pl.host ?? "platform") === "platform" && pl.field === l.id);
     const chips = placed.map((pl) => `<span class="tag-pouch chip-photo" data-pid="${pl.id}" style="border-color:${LEVEL_COLOR[levelOf(pl.id)]}">${thumb(pl.pouch)}<b>${esc(pl.id)}</b> ${esc(POUCHES[pl.pouch]?.model)}</span>`).join("");
     const size = l.width_in && l.height_in ? ` · ${l.width_in}×${l.height_in}in` : "";
     return `<div class="ov-loop loopzone" data-surface="platform" data-loop="${l.id}" style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${r[2] * 100}%;height:${r[3] * 100}%">
@@ -386,10 +549,10 @@ function stageHtml(p, fields) {
   }).join("");
   const tools = on.length ? `<div class="stage-tools">
       <button class="ghost small-btn ${aligning ? "on" : ""}" data-align="toggle">${aligning ? "Done aligning" : "Align grid to photo"}</button>
-      ${state.calib?.[p.id] ? `<button class="ghost small-btn" data-align="reset">Reset</button><button class="ghost small-btn" data-align="copy">Copy alignment</button>` : ""}
+      ${state.calib?.[p.id] ? `<button class="ghost small-btn" data-align="reset" data-pid="${p.id}">Reset</button><button class="ghost small-btn" data-align="copy" data-pid="${p.id}">Copy alignment</button>` : ""}
       <span class="muted small">${aligning ? "Drag a grid to move it, drag its corners to resize. Match the outer edge of the webbing." : guessed ? `${guessed === on.length ? "Grid position is estimated" : "Some grids are estimated"} — align it to the photo for an accurate preview.` : ""}</span></div>` : "";
   const src = im.page ? `<a class="photo-credit" href="${esc(im.page)}" target="_blank" rel="noopener">Photo: ${esc(new URL(im.page).host.replace(/^www\./, ""))}</a>` : "";
-  const legend = `<div class="legend"><span><i class="lg-pals"></i>MOLLE / PALS grid</span>${loopsOn.length ? `<span><i class="lg-loop"></i>Velcro loop zone</span>` : ""}${guessed ? `<span><i class="lg-guess"></i>estimated position</span>` : ""}<span class="muted">Drag pouches from the right onto the photo · drop lower to under-mount · click a pouch for options</span></div>`;
+  const legend = `<div class="legend"><span><i class="lg-pals"></i>MOLLE / PALS grid</span>${loopsOn.length ? `<span><i class="lg-loop"></i>Velcro loop zone</span>` : ""}${guessed ? `<span><i class="lg-guess"></i>estimated position</span>` : ""}</div>`;
   return { on: new Set(on.map((f) => f.id)), loopsOn: new Set(loopsOn.map((l) => l.id)), html: `<div class="surface photo-surface">${tools}
     <div class="stage ${aligning ? "aligning" : ""}" style="aspect-ratio:${viewAspect}"><div class="stage-clip"><img src="${esc(im.full ?? im.url)}" alt="${esc(p.brand + " " + p.model)}" draggable="false" referrerpolicy="no-referrer"
       style="left:${(-v[0] / v[2]) * 100}%;top:${(-v[1] / v[3]) * 100}%;width:${100 / v[2]}%;height:${100 / v[3]}%"></div>${loopOverlays}${overlays}</div>${legend}${src}</div>` };
@@ -430,15 +593,16 @@ function loopHtml(s, l, placed) {
 
 // ---------------------------------------------------------------- selection toolbar
 function renderSelection() {
-  const pl = state.placements.find((x) => x.id === selected);
-  if (!pl) { $("#selection").innerHTML = ""; return; }
+  const hit = findPl(selected);
+  if (!hit) { $("#selection").innerHTML = ""; return; }
+  const { pl, view } = hit;
   const p = pouchWith(pl.pouch), fp = footprint(p, pl.orientation, pl.columns ?? null), price = priceOf(POUCHES[pl.pouch]);
   const canRotate = (p.orientations ?? []).includes("horizontal");
-  const opts = fp.options;
-  $("#selection").innerHTML = `<div class="grow"><b>${esc(pl.id)} · ${esc(p.brand)} ${esc(p.model)}</b><div class="muted small">
+  const o = fp.options;
+  $("#selection").innerHTML = `<div class="grow"><b>${state.back ? `${viewName(view)} · ` : ""}${esc(pl.id)} · ${esc(p.brand)} ${esc(p.model)}</b><div class="muted small">
       ${fp.w != null ? `${fp.w} col × ${fp.h} rows${fp.derived ? " (estimated)" : ""}` : "footprint unknown"} · ${esc(capacityText(p) || p.pouch_type)}
       ${price ? ` · ${money(price.amount, price.currency)}${price.url ? ` <a href="${esc(price.url)}" target="_blank" rel="noopener">${esc(price.retailer)}</a>` : ""}` : ""}</div></div>
-    ${opts ? `<label class="small">Columns <select data-act="columns">${opts.map((o) => `<option ${o === (pl.columns ?? opts[0]) ? "selected" : ""}>${o}</option>`).join("")}</select></label>` : ""}
+    ${o ? `<label class="small">Columns <select data-act="columns">${o.map((x) => `<option ${x === (pl.columns ?? o[0]) ? "selected" : ""}>${x}</option>`).join("")}</select></label>` : ""}
     ${canRotate ? `<button class="ghost" data-act="rotate">Rotate (${pl.orientation === "horizontal" ? "horizontal" : "vertical"})</button>` : ""}
     <button class="ghost" data-act="footprint">${state.pouchOverrides[pl.pouch] ? "Edit" : "Enter"} footprint</button>
     <button class="ghost" data-act="dup">Duplicate</button>
@@ -447,17 +611,20 @@ function renderSelection() {
 
 // ---------------------------------------------------------------- checks + summary
 function renderChecks() {
-  const lv = result.level;
-  const fine = lv === "ok" || lv === "info";
-  const n = result.checks.filter((c) => c.level === lv).length;
-  $("#overall").textContent = !state.placements.length ? "Empty" : fine ? "No problems" : lv === "unknown" ? `${n} can't be checked` : `${n} ${LEVEL_LABEL[lv].toLowerCase()}${n > 1 ? "s" : ""}`;
-  $("#overall").style.background = fine ? LEVEL_COLOR.ok : LEVEL_COLOR[lv];
-  const sorted = [...result.checks].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  const all = views().flatMap((k) => results[k].checks.map((c) => ({ ...c, view: k })));
+  const worst = LEVELS.find((l) => all.some((c) => c.level === l)) ?? "ok";
+  const fine = worst === "ok" || worst === "info";
+  const n = all.filter((c) => c.level === worst).length;
+  const count = allPlacements().length;
+  const msg = !count ? "Empty" : fine ? "No problems" : worst === "unknown" ? `${n} can't be checked` : `${n} ${LEVEL_LABEL[worst].toLowerCase()}${n > 1 ? "s" : ""}`;
+  for (const el of document.querySelectorAll(".overall")) { el.textContent = msg; el.style.background = fine ? LEVEL_COLOR.ok : LEVEL_COLOR[worst]; }
+  const sorted = [...all].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
   const main = sorted.filter((c) => ["error", "warn", "unknown"].includes(c.level));
   const rest = sorted.filter((c) => !["error", "warn", "unknown"].includes(c.level));
-  const row = (c) => `<div class="chk" data-pid="${c.placement?.id ?? ""}"><span class="badge" style="background:${LEVEL_COLOR[c.level]}">${LEVEL_LABEL[c.level]}</span><span>${c.placement?.id ? `<b>${esc(c.placement.id)}</b> · ` : ""}${esc(c.msg)}</span></div>`;
-  $("#checks").innerHTML = (state.placements.length ? "" : `<div class="muted">Add pouches to check the layout.</div>`) +
-    (main.length ? main.map(row).join("") : state.placements.length ? `<div class="muted">No problems found.</div>` : "") +
+  const tag = (c) => (state.back ? `<span class="view-tag ${c.view}">${viewName(c.view)}</span> ` : "");
+  const row = (c) => `<div class="chk" data-pid="${c.placement?.id ?? ""}"><span class="badge" style="background:${LEVEL_COLOR[c.level]}">${LEVEL_LABEL[c.level]}</span><span>${tag(c)}${c.placement?.id ? `<b>${esc(c.placement.id)}</b> · ` : ""}${esc(c.msg)}</span></div>`;
+  $("#checks").innerHTML = (count ? "" : `<div class="muted">Add pouches to check the layout.</div>`) +
+    (main.length ? main.map(row).join("") : count ? `<div class="muted">No problems found.</div>` : "") +
     (rest.length ? `<details class="more"><summary>${rest.length} notes and passes</summary>${rest.map(row).join("")}</details>` : "");
 }
 
@@ -466,10 +633,10 @@ function renderChecks() {
 const sizesOf = (p) => (Array.isArray(p.sizes) ? p.sizes.map((s) => (typeof s === "string" ? { name: s } : s)).filter((s) => s.name && !/^one size$/i.test(s.name)) : []);
 /** Does the MOLLE grid change with size? (only where the maker publishes per-size counts) */
 const sizeMatters = (p) => sizesOf(p).some((s) => s.molle_overrides) || (p.molle_fields ?? []).some((f) => f.columns_by_size);
-function sizeInfoHtml(p) {
+function sizeInfoHtml(p, k = VIEW) {
   const sizes = sizesOf(p);
   if (sizes.length < 2) return "";
-  const s = sizes.find((x) => x.name === state.size);
+  const s = sizes.find((x) => x.name === V(k).size);
   const facts = s ? [s.plate_in && `plates ${s.plate_in}in`, s.waist_in && `waist ${s.waist_in}in`, s.dimensions_in && `${s.dimensions_in}in`].filter(Boolean) : [];
   const grid = s?.molle_overrides ? Object.entries(s.molle_overrides).map(([f, o]) => `${f} ${o.columns ?? "?"} columns`).join(", ") : "";
   const note = sizeMatters(p)
@@ -480,27 +647,32 @@ function sizeInfoHtml(p) {
 }
 
 function renderSummary() {
-  const p = platform();
-  const items = [p, PLATFORMS[state.mountOn], ...chosenInserts(), ...state.placements.map((pl) => POUCHES[pl.pouch])].filter(Boolean);
-  const totals = {}; let g = 0, gUnknown = 0;
-  const rows = items.map((it) => {
+  const rows = [], totals = {}; let g = 0, gUnknown = 0;
+  const line = (it, sz, tag) => {
     const pr = priceOf(it);
     if (pr) totals[pr.currency] = (totals[pr.currency] ?? 0) + pr.amount;
     const w = grams(it.weight); if (w != null) g += w; else gUnknown++;
-    const sz = it === p && state.size ? ` <b>(${esc(state.size)})</b>` : "";
-    return `<tr><td>${esc(it.brand)} ${esc(it.model)}${it.version ? " " + esc(it.version) : ""}${sz}${pr?.url ? `<br><a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(pr.retailer)}</a>` : ""}</td><td>${pr ? money(pr.amount, pr.currency) : "—"}</td></tr>`;
-  }).join("");
-  const sum = summaryCells();
-  $("#summary").innerHTML = `<h2 class="step"><span class="num">3</span> Your build</h2><table>${rows}</table>
+    rows.push(`<tr><td>${tag ?? ""}${esc(it.brand)} ${esc(it.model)}${it.version ? " " + esc(it.version) : ""}${sz ? ` <b>(${esc(sz)})</b>` : ""}${pr?.url ? `<br><a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(pr.retailer)}</a>` : ""}</td><td>${pr ? money(pr.amount, pr.currency) : "—"}</td></tr>`);
+  };
+  const tag = (k) => (state.back ? `<span class="view-tag ${k}">${viewName(k)}</span> ` : "");
+  line(platform("front"), state.front.size, tag("front"));
+  if (state.back?.kind === "panel") line(platform("back"), state.back.size, tag("back"));
+  if (PLATFORMS[state.mountOn]) line(PLATFORMS[state.mountOn], null, `<span class="muted">mounted on </span>`);
+  for (const it of chosenInserts().filter(Boolean)) line(it);
+  for (const k of views()) for (const pl of V(k).placements) if (POUCHES[pl.pouch]) line(POUCHES[pl.pouch], null, tag(k));
+  const sum = views().map((k) => { const s = summaryCells(k); return s ? `${state.back ? viewName(k) + " " : ""}${s}` : ""; }).filter(Boolean).join(" · ");
+  const html = `<table>${rows.join("")}</table>
     <div class="totals">${Object.entries(totals).map(([c, n]) => money(n, c)).join(" + ") || "—"}</div>
     <div class="muted small">Weight: ${g ? `${Math.round(g)} g` : "—"}${gUnknown ? ` (+ ${gUnknown} item${gUnknown > 1 ? "s" : ""} unpublished)` : ""}${sum ? ` · MOLLE used: ${sum}` : ""}</div>
     <div class="muted small">Prices are the cheapest US/Canada listing we have, else MSRP; currencies are not converted.</div>`;
+  $("#summary").innerHTML = html;
 }
-function summaryCells() {
-  return Object.entries(result.summary).filter(([k, v]) => k !== "_hosts" && v.known).map(([k, v]) => `${k} ${v.used}/${v.cells}`).join(", ");
+function summaryCells(k) {
+  const own = new Set(fieldsFor(k).map((f) => f.id));
+  return Object.entries(results[k].summary).filter(([id, v]) => id !== "_hosts" && v.known && own.has(id)).map(([id, v]) => `${id.replaceAll("_", " ")} ${v.used}/${v.cells}`).join(", ");
 }
 
-// ---------------------------------------------------------------- mounting + inserts
+// ---------------------------------------------------------------- mounting + inserts (front platform)
 const VERDICT = { stated: ["Maker says fits", LEVEL_COLOR.ok], matched: ["Interfaces match", LEVEL_COLOR.info], unknown: ["Can't tell", LEVEL_COLOR.unknown], no: ["Won't fit", LEVEL_COLOR.error] };
 const VERDICT_ORDER = ["stated", "matched", "unknown", "no"];
 const fullName = (x) => `${x.brand} ${x.model}${x.version ? " " + x.version : ""}`;
@@ -516,7 +688,7 @@ function groupedOptions(list, key, text, current) {
   }).join("");
 }
 function chosenInserts() {
-  const p = platform();
+  const p = platform("front");
   return Object.entries(state.inserts ?? {}).map(([sid, k]) => {
     if (!(p.storage ?? []).some((s) => s.id === sid)) return null;
     const [iid, vid] = k.split("|"), ins = ALL[iid], v = ins?.variants?.find((x) => x.id === vid);
@@ -526,7 +698,7 @@ function chosenInserts() {
   });
 }
 function renderFit() {
-  const p = platform(); const parts = [];
+  const p = platform("front"); const parts = [];
   if (MOUNTABLE.has(p.category)) {
     const list = mountCandidates(p, db.platforms);
     const cur = list.find((r) => r.host.id === state.mountOn);
@@ -554,7 +726,20 @@ function renderFit() {
 }
 
 // ---------------------------------------------------------------- render all
-function render() { renderPlatforms(); renderPlatformInfo(); renderFit(); renderBoard(); renderCatalog(); save(); }
+function render() {
+  state.step ??= 1;
+  runChecks();
+  renderStepper();
+  renderPlatforms();
+  $("#platform-info").innerHTML = `<h3>${esc(platformName(platform("front")))}</h3>${platformInfoHtml(platform("front"))}`;
+  if (state.step === 1) renderStep1();
+  else if (state.step === 2) renderStep2();
+  else $("#step-body").innerHTML = "";
+  if (state.step === 3) renderBoards(); else { $("#boards").innerHTML = ""; $("#board-toolbar").innerHTML = ""; $("#selection").innerHTML = ""; }
+  renderChecks(); renderFit(); renderSummary(); renderCatalog();
+  if (state.step === 1) applyQuads($("#step-body"));
+  save();
+}
 
 // ---------------------------------------------------------------- drag & drop (pointer events: mouse + touch)
 let drag = null; // { kind: "new"|"move", pouch, pid, ghost, grabCol, grabRow }
@@ -602,16 +787,18 @@ function target(e) {
   drag.ghost.style.display = "none";
   const el = document.elementFromPoint(e.clientX, e.clientY);
   drag.ghost.style.display = "";
-  const loop = el?.closest(".loopzone");
-  if (loop) return { loop, surface: loop.dataset.surface, field: loop.dataset.loop };
-  const grid = el?.closest(".grid") ?? el?.closest(".gridwrap, .ov")?.querySelector(".grid");
+  const view = el?.closest("[data-view]")?.dataset.view;
+  if (!view) return null;
+  const loop = el.closest(".loopzone");
+  if (loop) return { loop, view, surface: loop.dataset.surface, field: loop.dataset.loop };
+  const grid = el.closest(".grid") ?? el.closest(".gridwrap, .ov")?.querySelector(".grid");
   if (!grid) return null;
   if (drag.kind === "move" && grid.dataset.surface === drag.pid) return null; // can't drop a pouch on itself
   const r = grid.getBoundingClientRect(), k = Number(grid.dataset.k);
   const cols = Number(grid.dataset.cols), rows = Number(grid.dataset.rows);
   const col = Math.max(0, Math.min(cols - 1, Math.floor((e.clientX - r.left) / (r.width / cols)) - drag.grabCol));
   const row = Math.max(0, Math.min(rows - 1, Math.floor((e.clientY - r.top) / (r.height / rows)) - drag.grabRow));
-  return { grid, surface: grid.dataset.surface, field: grid.dataset.field, col, row, cols, rows, k, rowScale: Number(grid.dataset.rowscale) || 1 };
+  return { grid, view, surface: grid.dataset.surface, field: grid.dataset.field, col, row, cols, rows, k, rowScale: Number(grid.dataset.rowscale) || 1 };
 }
 function endDrag(e) {
   if (!drag) return;
@@ -622,22 +809,31 @@ function endDrag(e) {
   if (d.kind === "move" && !d.moved) { select(d.pid); return; }
   if (!t) return;
   const host = t.surface === "platform" ? undefined : t.surface;
+  const dest = V(t.view).placements;
   if (d.kind === "new") {
     const id = `p${state.seq++}`;
-    state.placements.push({ id, pouch: d.pouch, field: t.field, col: t.col ?? 0, row: t.row ?? 0, ...(host ? { host } : {}) });
+    dest.push({ id, pouch: d.pouch, field: t.field, col: t.col ?? 0, row: t.row ?? 0, ...(host ? { host } : {}) });
     selected = id;
     const fp = footprint(pouchWith(d.pouch));
     const att = POUCHES[d.pouch].attachment;
     if (!t.loop && (fp.w == null || fp.h == null) && !["velcro_hook", "velcro_sandwich", "belt_only"].includes(att)) askFootprint(d.pouch);
   } else {
-    const pl = state.placements.find((x) => x.id === d.pid);
+    const hit = findPl(d.pid);
+    const pl = hit.pl;
     Object.assign(pl, { field: t.field, col: t.col ?? 0, row: t.row ?? 0 });
     if (host) pl.host = host; else delete pl.host;
+    if (hit.view !== t.view) {                               // moved to the other side: take what's mounted on it along
+      const src = V(hit.view).placements, moving = new Set([pl.id]);
+      for (const x of src) if (x.host && moving.has(x.host)) moving.add(x.id);
+      const list = src.filter((x) => moving.has(x.id));
+      V(hit.view).placements.splice(0, src.length, ...src.filter((x) => !moving.has(x.id)));
+      dest.push(...list);
+    }
     selected = pl.id;
   }
   render();
 }
-function select(id) { selected = id; renderBoard(); }
+function select(id) { selected = id; renderBoards(); }
 
 // ---------------------------------------------------------------- dialogs
 function askFootprint(pouchId) {
@@ -663,25 +859,38 @@ function askFootprint(pouchId) {
 $("#platform-search").addEventListener("input", renderPlatforms);
 $("#platform-cats").addEventListener("click", (e) => { const c = e.target.closest("[data-cat]"); if (!c) return; catFilter = c.dataset.cat; renderPlatforms(); });
 $("#platform-list").addEventListener("click", (e) => { const li = e.target.closest("[data-id]"); if (li) switchPlatform(li.dataset.id); });
-$("#platform-info").addEventListener("click", (e) => { const a = e.target.closest("[data-goto]"); if (a) { e.preventDefault(); switchPlatform(a.dataset.goto); } });
-function switchPlatform(id) {
-  if (id === state.platformId) return;
-  if (state.placements.length && !confirm("Switch platform? Pouches on the current one will be cleared.")) return;
-  state = { ...state, platformId: id, size: null, overrides: {}, placements: [], mountOn: null, inserts: {} };
-  aligning = false;
-  selected = null; render();
+function switchPlatform(id, step = 1) {
+  if (id !== state.front.platformId) {
+    if (allPlacements().length && !confirm("Switch platform? Pouches on the current build will be cleared.")) return;
+    state = { ...state, front: blankView(id), back: null, mountOn: null, inserts: {} };
+    aligning = false; selected = null;
+  }
+  state.step = step;
+  render();
 }
 for (const id of ["#pouch-search", "#pouch-brand", "#pouch-type", "#placeable-only"]) $(id).addEventListener("input", renderCatalog);
+
+// steps, back choice, size pickers, view tabs
+document.addEventListener("click", (e) => {
+  const s = e.target.closest("[data-step]"); if (s) { e.preventDefault(); goStep(Number(s.dataset.step)); return; }
+  const b = e.target.closest("[data-back]"); if (b) { setBack(b.dataset.back); return; }
+  const v = e.target.closest("[data-show]"); if (v) { state.show = v.dataset.show; render(); }
+});
+document.addEventListener("change", (e) => {
+  const k = e.target.dataset?.size;
+  if (k) { (k === "back" ? state.back : state.front).size = e.target.value || null; render(); }
+  if (e.target.id === "showmags") { state.showMags = e.target.checked; renderBoards(); save(); }
+});
 
 $("#pouch-list").addEventListener("pointerdown", (e) => { const li = e.target.closest("[data-pouch]"); if (!li) return; e.preventDefault(); startDrag(e, "new", li.dataset.pouch); });
 // Align mode: move / resize a grid overlay on the photo; saved per platform in state.calib (fractions of the photo).
 let align = null;
-$("#board").addEventListener("pointerdown", (e) => {
+$("#boards").addEventListener("pointerdown", (e) => {
   if (!aligning) return;
   const ov = e.target.closest(".stage .ov"); if (!ov) return;
   e.preventDefault(); e.stopImmediatePropagation();
   const st = ov.parentElement.getBoundingClientRect(), r = ov.getBoundingClientRect();
-  align = { ov, fid: ov.dataset.ovf, mode: e.target.dataset.h ?? "move", x0: e.clientX, y0: e.clientY, st,
+  align = { ov, view: ov.closest("[data-view]")?.dataset.view ?? "front", fid: ov.dataset.ovf, mode: e.target.dataset.h ?? "move", x0: e.clientX, y0: e.clientY, st,
     r0: [(r.left - st.left) / st.width, (r.top - st.top) / st.height, r.width / st.width, r.height / st.height] };
 }, true);
 window.addEventListener("pointermove", (e) => {
@@ -697,50 +906,48 @@ window.addEventListener("pointermove", (e) => {
 });
 window.addEventListener("pointerup", () => {
   if (!align) return;
-  if (align.rect) { state.calib ??= {}; (state.calib[state.platformId] ??= {})[align.fid] = fromView(align.rect, viewOf(platform())); }
+  const p = platform(align.view);
+  if (align.rect) { state.calib ??= {}; (state.calib[p.id] ??= {})[align.fid] = fromView(align.rect, viewOf(p, align.view)); }
   align = null; render();
 });
-$("#board").addEventListener("click", async (e) => {
+$("#boards").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-align]"); if (!b) return;
-  const act = b.dataset.align;
+  const act = b.dataset.align, pid = b.dataset.pid;
   if (act === "toggle") { aligning = !aligning; selected = null; }
-  if (act === "reset") { delete state.calib?.[state.platformId]; }
+  if (act === "reset") { delete state.calib?.[pid]; }
   if (act === "copy") {
-    const txt = JSON.stringify({ [state.platformId]: { grid: calibOf(platform()) } });
+    const txt = JSON.stringify({ [pid]: { grid: calibOf(PLATFORMS[pid]) } });
     try { await navigator.clipboard.writeText(txt); toast("Alignment copied — paste it to add it to the database"); } catch { prompt("Alignment:", txt); }
     return;
   }
   render();
 });
-$("#board").addEventListener("pointerdown", (e) => {
+$("#boards").addEventListener("pointerdown", (e) => {
   const el = e.target.closest(".pouch, .tag-pouch"); if (!el) return;
   e.preventDefault();
-  const pl = state.placements.find((x) => x.id === el.dataset.pid);
-  startDrag(e, "move", pl.pouch, pl.id);
+  const hit = findPl(el.dataset.pid); if (!hit) return;
+  startDrag(e, "move", hit.pl.pouch, hit.pl.id);
 });
 window.addEventListener("pointermove", moveGhost);
 window.addEventListener("pointerup", endDrag);
 
-$("#board-head").addEventListener("change", (e) => {
-  if (e.target.id === "size") { state.size = e.target.value || null; render(); }
-  if (e.target.id === "showmags") { state.showMags = e.target.checked; renderBoard(); save(); }
-});
-$("#board").addEventListener("click", (e) => {
+$("#boards").addEventListener("click", (e) => {
   const b = e.target.closest("[data-ovsave]"); if (!b) return;
-  const id = b.dataset.ovsave, o = {};
-  document.querySelectorAll(`[data-ov="${id}"]`).forEach((inp) => { if (Number(inp.value) > 0) o[inp.dataset.k] = Number(inp.value); });
-  state.overrides[id] = { ...(state.overrides[id] ?? {}), ...o }; render();
+  const view = b.closest("[data-view]").dataset.view, id = b.dataset.ovsave, o = {};
+  b.closest(".field-card").querySelectorAll(`[data-ov="${id}"]`).forEach((inp) => { if (Number(inp.value) > 0) o[inp.dataset.k] = Number(inp.value); });
+  const ov = V(view).overrides; ov[id] = { ...(ov[id] ?? {}), ...o }; render();
 });
 $("#selection").addEventListener("click", (e) => {
   const act = e.target.closest("[data-act]")?.dataset.act; if (!act || act === "columns") return;
-  const i = state.placements.findIndex((x) => x.id === selected), pl = state.placements[i];
+  const hit = findPl(selected); if (!hit) return;
+  const pl = hit.pl;
   if (act === "remove") { removePlacement(pl.id); }
   if (act === "rotate") { pl.orientation = pl.orientation === "horizontal" ? "vertical" : "horizontal"; }
   if (act === "footprint") { askFootprint(pl.pouch); return; }
-  if (act === "dup") { const id = `p${state.seq++}`; state.placements.push({ ...pl, id, col: pl.col + (footprint(pouchWith(pl.pouch)).w ?? 1) }); selected = id; }
+  if (act === "dup") { const id = `p${state.seq++}`; V(hit.view).placements.push({ ...pl, id, col: pl.col + (footprint(pouchWith(pl.pouch)).w ?? 1) }); selected = id; }
   render();
 });
-$("#selection").addEventListener("change", (e) => { if (e.target.dataset.act === "columns") { state.placements.find((x) => x.id === selected).columns = Number(e.target.value); render(); } });
+$("#selection").addEventListener("change", (e) => { if (e.target.dataset.act === "columns") { findPl(selected).pl.columns = Number(e.target.value); render(); } });
 $("#fit").addEventListener("change", (e) => {
   const t = e.target;
   if (t.dataset.fit === "mount") state.mountOn = t.value || null;
@@ -751,32 +958,38 @@ $("#fit").addEventListener("click", (e) => {
   const a = e.target.closest("[data-goto], [data-mount]"); if (!a) return;
   e.preventDefault();
   if (a.dataset.goto) return switchPlatform(a.dataset.goto);
-  const host = state.platformId; switchPlatform(a.dataset.mount);       // open the item, pre-mounted on this host
-  if (state.platformId === a.dataset.mount) { state.mountOn = host; render(); }
+  const host = state.front.platformId; switchPlatform(a.dataset.mount);       // open the item, pre-mounted on this host
+  if (state.front.platformId === a.dataset.mount) { state.mountOn = host; render(); }
 });
-$("#checks").addEventListener("click", (e) => { const r = e.target.closest("[data-pid]"); if (r?.dataset.pid) select(r.dataset.pid); });
+$("#checks").addEventListener("click", (e) => {
+  const r = e.target.closest("[data-pid]"); if (!r?.dataset.pid) return;
+  selected = r.dataset.pid;
+  if (state.step !== 3) goStep(3); else renderBoards();
+});
 function removePlacement(id) {
   // removing a host also removes what's mounted on it
   const doomed = new Set([id]);
-  let grew = true;
-  while (grew) { grew = false; for (const p of state.placements) if (p.host && doomed.has(p.host) && !doomed.has(p.id)) { doomed.add(p.id); grew = true; } }
-  state.placements = state.placements.filter((p) => !doomed.has(p.id));
+  for (const k of views()) {
+    let grew = true;
+    while (grew) { grew = false; for (const p of V(k).placements) if (p.host && doomed.has(p.host) && !doomed.has(p.id)) { doomed.add(p.id); grew = true; } }
+    const list = V(k).placements; list.splice(0, list.length, ...list.filter((p) => !doomed.has(p.id)));
+  }
   selected = null;
 }
 window.addEventListener("keydown", (e) => {
   if (!selected || ["INPUT", "SELECT"].includes(document.activeElement?.tagName)) return;
-  const pl = state.placements.find((x) => x.id === selected); if (!pl) return;
+  const pl = findPl(selected)?.pl; if (!pl) return;
   const mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (mv) { e.preventDefault(); pl.col = Math.max(0, pl.col + mv[0]); pl.row = Math.max(0, pl.row + mv[1]); render(); }
   if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removePlacement(selected); render(); }
-  if (e.key === "Escape") { selected = null; renderBoard(); }
+  if (e.key === "Escape") { selected = null; renderBoards(); }
 });
 
 $("#btn-example").addEventListener("click", () => { state = structuredClone(EXAMPLE); selected = null; render(); toast("Example loaded"); });
-$("#btn-clear").addEventListener("click", () => { state.placements = []; selected = null; render(); });
-$("#btn-share").addEventListener("click", async () => { try { await navigator.clipboard.writeText(shareLink()); toast("Share link copied"); } catch { prompt("Copy this link:", shareLink()); } });
+$("#btn-clear").addEventListener("click", () => { for (const k of views()) V(k).placements.splice(0); selected = null; render(); });
+for (const b of ["#btn-share", "#btn-share2"]) $(b).addEventListener("click", async () => { try { await navigator.clipboard.writeText(shareLink()); toast("Share link copied"); } catch { prompt("Copy this link:", shareLink()); } });
 
 // ---------------------------------------------------------------- boot
-if (!PLATFORMS[state.platformId]) state = structuredClone(EXAMPLE);
+if (!PLATFORMS[state.front?.platformId] || (state.back?.kind === "panel" && !PLATFORMS[state.back.platformId])) state = structuredClone(EXAMPLE);
 renderCatalogFilters();
 render();

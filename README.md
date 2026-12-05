@@ -65,6 +65,11 @@ large platform photo, and `page` for credit). Photos are never copied into the r
 - `grid`: where each MOLLE field sits on a platform photo, as `{ fieldId: [x, y, w, h] }` fractions of the full photo.
   The builder draws the PALS grid over the photo there, and pouches are drawn as their photos at true footprint scale.
   Near-white is keyed out with an SVG filter so they sit on the rig.
+- `grid_cols`: when the photo shows one size of a grid whose column count changes with size (ATG belt, SORD SCS
+  front), the number of columns the aligned rect holds. Other sizes keep the photo's column pitch and grow or
+  shrink about the centre.
+- Grids are aligned with column lines on the bar tacks or slit centres. Rows are 1in: on sewn PALS a strap and a gap
+  are one row each (n straps = 2n-1 rows); on laser-cut, each slit row is a row centred on its slits.
 - Fields without a `grid` entry go on the photo at an estimated spot (front faces only). Use **Align grid to photo**
   in the builder, then **Copy alignment** and paste the JSON into `images.json`.
 
@@ -72,6 +77,17 @@ large platform photo, and `page` for credit). Photos are never copied into the r
 node scripts/fetch-images.mjs      # find og:image for items missing a photo (keeps existing entries)
 python scripts/trim-images.py      # measure size + trim box (needs Pillow; downloads to a temp dir only)
 ```
+
+## Builder flow (`web/`)
+1. **Platform**: pick a rig, placard or carrier (photo with its grids, size, specs), then save it.
+2. **Back**: add what goes on the back: a back panel the maker pairs with it (`compatible` `mates_with` a
+   `back_panel`, e.g. SORD SCS / Chest Rig backs), or the carrier's **own rear MOLLE** (rear faces become their own
+   view, and a photo that shows both sides is zoomed to each side). Zip-on backs and backs not in the data are listed.
+3. **Pouches**: front and back boards side by side (or one at a time); drag pouches onto either, or between them.
+4. **Review**: fit check for both sides, mounting and inserts, parts list with prices and weight, share link.
+
+State is `{ step, front: {platformId, size, overrides, placements}, back: null | {kind: "panel", ...view} |
+{kind: "integral", placements} }`; older single-platform saves and share links are migrated.
 
 ## Build, test, render
 ```

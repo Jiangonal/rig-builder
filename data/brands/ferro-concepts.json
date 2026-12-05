@@ -369,7 +369,7 @@
           "face": "front",
           "webbing": "laser_cut",
           "columns": 4,
-          "rows": 3,
+          "rows": 4,
           "src": [
             "photo_ferro-fcpc-v5-base"
           ],
@@ -377,7 +377,7 @@
             "type": "unknown"
           },
           "confidence": "derived",
-          "note": "Loop-faced laser-cut chest panel: 4 columns x 3 slit rows"
+          "note": "Loop-faced laser-cut chest panel: 4 columns x 4 slit rows (re-counted 2026-12-03 on a zoom; earlier 3)"
         },
         {
           "id": "rear",
@@ -480,8 +480,8 @@
         {
           "id": "front_flap",
           "face": "front",
-          "width_in": 10.3,
-          "height_in": 5.7,
+          "width_in": 9.8,
+          "height_in": 5.5,
           "src": [
             "photo_ferro-fcpc-v5-base"
           ],
@@ -714,7 +714,7 @@
           "face": "left_side",
           "webbing": "laser_cut",
           "columns": 3,
-          "rows": 4,
+          "rows": 5,
           "below": {
             "type": "unknown"
           },
@@ -722,14 +722,14 @@
             "photo_ferro-chesty-rig-wide-v2"
           ],
           "confidence": "derived",
-          "note": "Laser-cut wing: 3 large-window columns; 4 one-inch rows from the wing height (Ferro publishes 3 columns)"
+          "note": "Laser-cut wing: 3 columns of large windows; 5 one-inch rows (band, window, band, window, band), like webbing + gaps. Ferro publishes 3 columns"
         },
         {
           "id": "sides_right",
           "face": "right_side",
           "webbing": "laser_cut",
           "columns": 3,
-          "rows": 4,
+          "rows": 5,
           "below": {
             "type": "unknown"
           },
@@ -737,7 +737,7 @@
             "photo_ferro-chesty-rig-wide-v2"
           ],
           "confidence": "derived",
-          "note": "Laser-cut wing: 3 large-window columns; 4 one-inch rows from the wing height (Ferro publishes 3 columns)"
+          "note": "Laser-cut wing: 3 columns of large windows; 5 one-inch rows (band, window, band, window, band), like webbing + gaps. Ferro publishes 3 columns"
         }
       ],
       "compatible": [],
@@ -775,8 +775,8 @@
         {
           "id": "center",
           "face": "front",
-          "width_in": 8.6,
-          "height_in": 5.4,
+          "width_in": 9.9,
+          "height_in": 6.2,
           "src": [
             "photo_ferro-chesty-rig-wide-v2"
           ],

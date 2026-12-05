@@ -19,8 +19,9 @@
     </div>
   </header>
 
+  <nav id="stepper" class="stepper" aria-label="Build steps"></nav>
   <main class="layout">
-    <!-- Left: platforms -->
+    <!-- Left: platforms (step 1) -->
     <aside class="panel left">
       <h2 class="step"><span class="num">1</span> Pick a rig, placard or carrier</h2>
       <input id="platform-search" type="search" placeholder="Search rigs, placards, carriers…">
@@ -29,24 +30,29 @@
       <div id="platform-info" class="info"></div>
     </aside>
 
-    <!-- Center: board -->
+    <!-- Center -->
     <section class="center">
-      <div id="board-head" class="board-head"></div>
-      <div id="board" class="board"></div>
+      <div id="step-body"></div>
+      <div id="board-toolbar" class="board-toolbar"></div>
+      <div id="boards" class="boards"></div>
       <div id="selection" class="selection"></div>
+      <div class="review-head"><h2 class="step"><span class="num">4</span> Review your build</h2>
+        <div class="actions"><button class="ghost" data-step="3">← Back to pouches</button><button id="btn-share2" class="primary">Copy share link</button></div></div>
       <div class="checks-wrap">
-        <h2 class="status-head">Fit check <span id="overall" class="pill"></span></h2>
+        <h2 class="status-head">Fit check <span class="pill overall"></span></h2>
         <div id="checks"></div>
       </div>
       <div class="checks-wrap fit-wrap">
         <h2>Mounting &amp; inserts <span class="muted small">placard → host · insert → pocket</span></h2>
         <div id="fit"></div>
       </div>
+      <div class="checks-wrap summary-wrap"><h2>Parts list</h2><div id="summary" class="summary"></div></div>
+      <div class="next-bar"><button class="ghost" data-step="2">← Back</button><span class="grow"></span><span class="muted small">Fit check: <span class="pill overall"></span></span><button class="primary" data-step="4">Review build →</button></div>
     </section>
 
-    <!-- Right: catalog + summary -->
+    <!-- Right: catalog (step 3) -->
     <aside class="panel right">
-      <h2 class="step"><span class="num">2</span> Drag pouches onto the photo</h2>
+      <h2 class="step"><span class="num">3</span> Drag pouches onto the photo</h2>
       <input id="pouch-search" type="search" placeholder="Search pouches, brands, mags…">
       <div class="filters">
         <select id="pouch-brand"><option value="">All brands</option></select>
@@ -54,7 +60,6 @@
       </div>
       <label class="check"><input type="checkbox" id="placeable-only"> Only pouches with a known footprint</label>
       <ul id="pouch-list" class="list catalog"></ul>
-      <div id="summary" class="summary"></div>
     </aside>
   </main>
 
