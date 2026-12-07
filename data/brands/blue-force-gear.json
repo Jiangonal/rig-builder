@@ -8,7 +8,8 @@
     { "id": "b_m4_3", "type": "manufacturer", "url": "https://blueforcegear.com/ten-speed-triple-m4-mag-pouch" },
     { "id": "b_pistol", "type": "manufacturer", "url": "https://blueforcegear.com/ten-speed-single-pistol-mag-pouch-html" },
     { "id": "b_dump", "type": "manufacturer", "url": "https://blueforcegear.com/ten-speed-ultralight-dump-pouch" },
-    { "id": "b_mtk", "type": "manufacturer", "url": "https://blueforcegear.com/micro-trauma-kit" }
+    { "id": "b_mtk", "type": "manufacturer", "url": "https://blueforcegear.com/micro-trauma-kit" },
+    { "id": "photo_bfg-micro-trauma-kit-now", "type": "measured", "url": "https://blueforcegear.com/micro-trauma-kit", "note": "Front product photo; used to tell which way the pouch is oriented" }
   ],
   "records": [],
   "inserts": [],
@@ -74,7 +75,7 @@
       "id": "bfg-micro-trauma-kit-now", "model": "Micro Trauma Kit NOW! (MOLLE)", "category": "pouch", "pouch_type": "medical",
       "sku": { "value": "TKN-MTKN", "src": ["b_mtk"] }, "msrp": { "amount": 69.97, "currency": "USD", "src": ["b_mtk"], "note": "Empty kit" },
       "weight": { "value": 108, "unit": "g", "kind": "net", "src": ["b_mtk"], "note": "Page also says 103 g" },
-      "dimensions_in": { "h": 6, "w": 3.5, "d": 2.5, "src": ["b_mtk"], "confidence": "reported", "note": "Listed '6 x 3.5 x 2.5' unlabeled; assumed H x W x D" },
+      "dimensions_in": { "h": 3.5, "w": 6, "d": 2.5, "src": ["b_mtk", "photo_bfg-micro-trauma-kit-now"], "confidence": "derived", "note": "Listed '6 x 3.5 x 2.5' unlabeled. The front photo shows a horizontal pouch about 1.7x wider than tall, so 6in wide x 3.5in tall (was read as H x W, which made it 2x6 columns x rows; now about 4x4)" },
       "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
       "attachment": "helium_whisper", "attachment_note": "MOLLE version; a belt version uses hook/loop tabs", "opening": "front", "orientations": ["vertical"],
       "capacity": [], "src": ["b_mtk"],

@@ -68,6 +68,10 @@ large platform photo, and `page` for credit). Photos are never copied into the r
 - `grid_cols`: when the photo shows one size of a grid whose column count changes with size (ATG belt, SORD SCS
   front), the number of columns the aligned rect holds. Other sizes keep the photo's column pitch and grow or
   shrink about the centre.
+- `photo_size`: the size the photo shows (SORD SCS front: Small, ATG belt: Medium). A new build starts at that size,
+  so the default grid sits on the photo's webbing.
+- Pouches whose footprint is estimated from the published size round the height to the nearest inch-row and are
+  drawn at that true size, centred on their columns.
 - Grids are aligned with column lines on the bar tacks or slit centres. Rows are 1in: on sewn PALS a strap and a gap
   are one row each (n straps = 2n-1 rows); on laser-cut, each slit row is a row centred on its slits.
 - Fields without a `grid` entry go on the photo at an estimated spot (front faces only). Use **Align grid to photo**

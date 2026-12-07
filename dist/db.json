@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T05:25:10.492Z",
+ "built": "2026-12-06T23:55:00.225Z",
  "taxonomy": {
   "$comment": "Controlled vocabularies. Records may only use values listed here; scripts/validate.mjs enforces it.",
   "categories": {
@@ -468,6 +468,12 @@
     "id": "b_mtk",
     "type": "manufacturer",
     "url": "https://blueforcegear.com/micro-trauma-kit"
+   },
+   {
+    "id": "photo_bfg-micro-trauma-kit-now",
+    "type": "measured",
+    "url": "https://blueforcegear.com/micro-trauma-kit",
+    "note": "Front product photo; used to tell which way the pouch is oriented"
    }
   ],
   "Crye Precision": [
@@ -4750,7 +4756,7 @@
      "webbing": "sewn_pals",
      "columns": null,
      "columns_by_size": true,
-     "rows": 6,
+     "rows": 5,
      "below": {
       "type": "open",
       "note": "Bottom of the bib"
@@ -4760,22 +4766,25 @@
       "photo_sord-scs-chest-rig-front"
      ],
      "confidence": "confirmed",
-     "note": "S14/M16/L18 columns; rows not published. Wide bib fits Commander Panel, 4x40mm horizontal Rows: 6 one-inch rows counted on the photo (SORD doesn't publish rows)."
+     "note": "S14/M16/L18 columns; rows not published. Wide bib fits Commander Panel, 4x40mm horizontal. Rows: 3 straps with 1in gaps = 5 one-inch rows, counted on the photo 2026-12-06 (SORD doesn't publish rows; earlier 6 counted the plain band above the top strap). The photo shows 14 columns, i.e. a Small."
     },
     {
      "id": "front_upper",
      "face": "front_top",
      "webbing": "sewn_pals",
      "columns": 8,
-     "rows": 8,
+     "rows": 7,
      "below": {
-      "type": "unknown"
+      "type": "field",
+      "field": "front",
+      "gap_rows": 1,
+      "note": "About 1in of plain fabric between the upper panel's last strap and the bib's first strap"
      },
      "src": [
       "photo_sord-scs-chest-rig-front"
      ],
      "confidence": "derived",
-     "note": "Upper bib: 8 columns x 8 rows of 1in webbing"
+     "note": "Upper bib: 8 columns between bar tacks; 4 straps with 1in gaps = 7 one-inch rows (re-counted 2026-12-06 from an edge profile; earlier 8)"
     }
    ],
    "compatible": [
@@ -7513,14 +7522,15 @@
     "note": "Page also says 103 g"
    },
    "dimensions_in": {
-    "h": 6,
-    "w": 3.5,
+    "h": 3.5,
+    "w": 6,
     "d": 2.5,
     "src": [
-     "b_mtk"
+     "b_mtk",
+     "photo_bfg-micro-trauma-kit-now"
     ],
-    "confidence": "reported",
-    "note": "Listed '6 x 3.5 x 2.5' unlabeled; assumed H x W x D"
+    "confidence": "derived",
+    "note": "Listed '6 x 3.5 x 2.5' unlabeled. The front photo shows a horizontal pouch about 1.7x wider than tall, so 6in wide x 3.5in tall (was read as H x W, which made it 2x6 columns x rows; now about 4x4)"
    },
    "footprint": {
     "columns": null,
@@ -10992,14 +11002,15 @@
     "outer": [
      0.082,
      0.495,
-     0.847,
+     0.866,
      0.057
     ]
    },
    "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges",
    "grid_cols": {
     "outer": 20
-   }
+   },
+   "photo_size": "Medium"
   },
   "crye-jpc-2-0": {
    "url": "https://www.cryeprecision.com/site/crye/items/BLC066_100-02-MULTICAM-01.DEFAULT.png?resizeid=5&resizeh=687&resizew=687",
@@ -11414,10 +11425,10 @@
    "full": "https://haleystrategic.com/media/catalog/product/b/u/bundle_d3cr_mod1-1-3-blk-base-2000x2000.png",
    "grid": {
     "front": [
-     0.256,
-     0.451,
-     0.517,
-     0.29
+     0.241,
+     0.455,
+     0.519,
+     0.289
     ]
    },
    "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges"
@@ -11438,10 +11449,10 @@
    "full": "https://cdn11.bigcommerce.com/s-6h9400zs31/products/13478/images/63923/Screenshot_2025-08-05_204712__49480.1754441519.1280.1280.png?c=1",
    "grid": {
     "front": [
-     0.22,
-     0.35,
-     0.59,
-     0.325
+     0.221,
+     0.351,
+     0.587,
+     0.311
     ]
    },
    "grid_note": "Measured from zoomed photo: outer bar tacks / slits, 1% ticks"
@@ -11476,22 +11487,23 @@
    ],
    "grid": {
     "front_upper": [
-     0.282,
-     0.365,
-     0.44,
-     0.271
+     0.286,
+     0.3675,
+     0.433,
+     0.2385
     ],
     "front": [
-     0.11,
-     0.64,
-     0.771,
-     0.222
+     0.118,
+     0.644,
+     0.761,
+     0.176
     ]
    },
-   "grid_note": "Measured on the maker photo with 1% ticks",
+   "grid_note": "Measured 2026-12-06 from edge profiles: bar tacks at 5.4% pitch (14 columns on the bib = Small), 4 straps on the upper panel and 3 on the bib",
    "grid_cols": {
-    "front": 16
-   }
+    "front": 14
+   },
+   "photo_size": "Small"
   },
   "sord-scs-chest-rig-back": {
    "url": "https://www.sordaustralia.com/assets/full/SAPF017.jpg?20210309030320",
@@ -11532,15 +11544,15 @@
    "grid": {
     "front_top": [
      0.249,
-     0.282,
+     0.276,
      0.502,
-     0.265
+     0.282
     ],
     "front_mid": [
      0.173,
-     0.598,
+     0.603,
      0.654,
-     0.248
+     0.265
     ]
    },
    "grid_note": "Measured from zoomed photo: outer bar tacks / slits, 1% ticks"
@@ -11583,10 +11595,10 @@
    ],
    "grid": {
     "front_panel": [
-     0.191,
-     0.315,
-     0.43,
-     0.19
+     0.18,
+     0.331,
+     0.449,
+     0.155
     ]
    },
    "grid_note": "Re-checked 2026-12-03 on 1000px zooms: column lines on bar tacks / slit centres, rows centred on slits or strap edges"

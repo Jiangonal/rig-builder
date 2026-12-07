@@ -73,10 +73,11 @@ export function footprint(pouch, orientation = "vertical", chosenColumns = null)
   let strapRows = fp.strap_rows ?? null;
   let derived = false;
   // Prefer the maker's published footprint (e.g. Spiritus 'Molle Columns' / 'Molle Rows').
-  // Only when that's missing, estimate from inches: width / 1.5in per column, height rounded up to whole rows.
+  // Only when that's missing, estimate from inches: width / 1.5in per column, height to the nearest whole row.
   const d = dimsIn(pouch);
   if (w == null && d.w != null) { w = Math.max(1, Math.round(d.w / COL_IN)); derived = true; }
-  if (h == null && d.h != null) { h = Math.ceil(d.h / ROW_IN); derived = true; }
+  // Nearest whole row: a 7.48in pouch sits on 7 rows (rounding up made every estimated pouch look a row too tall).
+  if (h == null && d.h != null) { h = Math.max(1, Math.round(d.h / ROW_IN)); derived = true; }
   if (orientation === "horizontal") {
     if (!(pouch.orientations ?? ["vertical"]).includes("horizontal"))
       return { error: `${pouch.model} is not rated for horizontal mounting` };

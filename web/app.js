@@ -47,7 +47,7 @@ const thumb = (id) => photoHtml(id, 1, "thumb");
  *   column and row lines. The SHOW box (body + antenna, tabs...) is drawn around it.
  * Magazines in the photo are always cropped away (mag pouches draw only the body); drawn mags are optional.
  */
-function pouchPhotoHtml(id, boxAspect) {
+function pouchPhotoHtml(id, boxAspect, real = null) {
   const im = IMAGES[id];
   if (im?.quad) {
     const [W, H] = im.size ?? [1000, 1000];
@@ -56,7 +56,10 @@ function pouchPhotoHtml(id, boxAspect) {
   }
   if (!im?.body) return photoHtml(id, boxAspect);
   const [bx, by, bw, bh] = im.body, s = magsOf(POUCHES[id]) ? im.body : (im.show ?? im.body);
-  return `<div class="photo fitted"><div class="crop" style="left:${((s[0] - bx) / bw) * 100}%;top:${((s[1] - by) / bh) * 100}%;width:${(s[2] / bw) * 100}%;height:${(s[3] / bh) * 100}%;${bgRegion(im.url, s)}"></div></div>`;
+  // real = [width, height] of the pouch's published size as a fraction of its footprint: the photo is drawn at true size,
+  // centred on its columns (a 3.5in-wide pouch on 2 columns overhangs a little either side instead of being squeezed).
+  const at = real ? ` style="inset:auto;left:${((1 - real[0]) / 2) * 100}%;top:0;width:${real[0] * 100}%;height:${real[1] * 100}%"` : "";
+  return `<div class="photo fitted"${at}><div class="crop" style="left:${((s[0] - bx) / bw) * 100}%;top:${((s[1] - by) / bh) * 100}%;width:${(s[2] / bw) * 100}%;height:${(s[3] / bh) * 100}%;${bgRegion(im.url, s)}"></div></div>`;
 }
 
 // ---------------------------------------------------------------- perspective correction
@@ -122,7 +125,9 @@ function magsHtml(p, g) {
 //   { kind: "panel", platformId }  a separate back panel that mates with the front (SORD SCS / CR backs)
 //   { kind: "integral" }           the same carrier's own rear MOLLE, customised as its own view
 // Each view keeps its own size, grid overrides and placements; pouch ids (p1, p2...) are unique across both.
-const blankView = (platformId) => ({ platformId, size: null, overrides: {}, placements: [] });
+// A platform starts at the size its photo shows (images.json photo_size), so the default grid lines up with the photo.
+const photoSize = (platformId) => IMAGES[platformId]?.photo_size ?? null;
+const blankView = (platformId) => ({ platformId, size: photoSize(platformId), overrides: {}, placements: [] });
 const EXAMPLE = {
   step: 3, seq: 4, pouchOverrides: {}, back: null,
   front: { ...blankView("haley-mod-placard"), placements: [
@@ -147,9 +152,12 @@ function load() {
 /** Older saves held one platform at the top level. */
 function migrate(s) {
   if (!s) return null;
-  if (s.front) return s;
+  if (s.front) {
+    for (const v of [s.front, s.back?.kind === "panel" ? s.back : null]) if (v && v.size == null) v.size = photoSize(v.platformId);
+    return s;
+  }
   const { platformId, size, overrides, placements, ...rest } = s;
-  return { ...rest, step: 3, back: null, front: { platformId, size: size ?? null, overrides: overrides ?? {}, placements: placements ?? [] } };
+  return { ...rest, step: 3, back: null, front: { platformId, size: size ?? photoSize(platformId), overrides: overrides ?? {}, placements: placements ?? [] } };
 }
 function save() {
   localStorage.setItem(STORE, JSON.stringify(state));
@@ -578,9 +586,17 @@ function pouchEl(pl, g, f, rowScale = 1) {
     straps += `<div class="strap ${r < R ? "" : "miss"}" style="top:${top}%"></div>`;
   }
   const aspect = (g.w * 1.5) / (g.h / g.k);
+  let real = null;
+  // Only where the footprint was itself estimated from the published size (a maker footprint wins over outer dimensions,
+  // which often include lids, cords or the mag).
+  if (!g.unknown && g.est && !state.pouchOverrides[pl.pouch]) {
+    const d = dimsIn(pouch), hz = pl.orientation === "horizontal", rw = hz ? d.h : d.w, rh = hz ? d.w : d.h;
+    const r = rw && rh ? [rw / (g.w * 1.5), rh / (g.h / g.k)] : null;
+    if (r && r.every((x) => x > 0.6 && x < 1.6)) real = r;
+  }
   return `<div class="pouch lvl-${lvl} ${hasImg ? "has-img" : ""} ${g.est || g.unknown ? "est" : ""} ${selected === pl.id ? "sel" : ""}" data-pid="${pl.id}" data-w="${g.w}" data-h="${g.h}"
     style="left:${(g.col / C) * 100}%;top:${(g.row / R) * 100}%;width:${(g.w / C) * 100}%;height:${(g.h / R) * rowScale * 100}%" title="${esc(pl.id + " · " + pouch.model)}">
-    ${magsHtml(pouch, g)}${hasImg ? pouchPhotoHtml(pl.pouch, aspect) : ""}${straps}<div class="pl">${esc(pl.id)}</div><div class="pm">${esc(pouch.model)}</div>${g.unknown ? "<div><b>? size</b></div>" : ""}</div>`;
+    ${magsHtml(pouch, g)}${hasImg ? pouchPhotoHtml(pl.pouch, aspect, real) : ""}${straps}<div class="pl">${esc(pl.id)}</div><div class="pm">${esc(pouch.model)}</div>${g.unknown ? "<div><b>? size</b></div>" : ""}</div>`;
 }
 
 function loopHtml(s, l, placed) {

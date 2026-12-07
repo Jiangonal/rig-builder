@@ -260,7 +260,7 @@
           "webbing": "sewn_pals",
           "columns": null,
           "columns_by_size": true,
-          "rows": 6,
+          "rows": 5,
           "below": {
             "type": "open",
             "note": "Bottom of the bib"
@@ -270,22 +270,25 @@
             "photo_sord-scs-chest-rig-front"
           ],
           "confidence": "confirmed",
-          "note": "S14/M16/L18 columns; rows not published. Wide bib fits Commander Panel, 4x40mm horizontal Rows: 6 one-inch rows counted on the photo (SORD doesn't publish rows)."
+          "note": "S14/M16/L18 columns; rows not published. Wide bib fits Commander Panel, 4x40mm horizontal. Rows: 3 straps with 1in gaps = 5 one-inch rows, counted on the photo 2026-12-06 (SORD doesn't publish rows; earlier 6 counted the plain band above the top strap). The photo shows 14 columns, i.e. a Small."
         },
         {
           "id": "front_upper",
           "face": "front_top",
           "webbing": "sewn_pals",
           "columns": 8,
-          "rows": 8,
+          "rows": 7,
           "below": {
-            "type": "unknown"
+            "type": "field",
+            "field": "front",
+            "gap_rows": 1,
+            "note": "About 1in of plain fabric between the upper panel's last strap and the bib's first strap"
           },
           "src": [
             "photo_sord-scs-chest-rig-front"
           ],
           "confidence": "derived",
-          "note": "Upper bib: 8 columns x 8 rows of 1in webbing"
+          "note": "Upper bib: 8 columns between bar tacks; 4 straps with 1in gaps = 7 one-inch rows (re-counted 2026-12-06 from an edge profile; earlier 8)"
         }
       ],
       "compatible": [
