@@ -59,6 +59,24 @@
       "type": "measured",
       "url": "https://skdtac.com/shaw-concepts-arc-placard-v4/",
       "note": "Counted from the retailer's product photo, 2026-12-01: laser-cut slits"
+    },
+    {
+      "id": "shaw_carrier_v2",
+      "type": "manufacturer",
+      "url": "https://shaw-concepts.com/products/arc-carrier-v2-full-kit",
+      "note": "Base kit page, read 2026-12-06"
+    },
+    {
+      "id": "shaw_crv2",
+      "type": "manufacturer",
+      "url": "https://shaw-concepts.com/products/slok-chest-rig-complete",
+      "note": "Read 2026-12-06"
+    },
+    {
+      "id": "shaw_carrier_v2c",
+      "type": "manufacturer",
+      "url": "https://shaw-concepts.com/products/the-arc-carrier-v2-complete-preorder",
+      "note": "Complete kit page, read 2026-12-06"
     }
   ],
   "records": [
@@ -116,11 +134,10 @@
           "width_in": 9.25,
           "height_in": 5,
           "src": [
-            "shaw",
-            "skd_v4",
-            "geartown_v4"
+            "shaw_v4"
           ],
-          "confidence": "confirmed"
+          "confidence": "confirmed",
+          "note": "Maker: '9.25\" x 5\" Hook Backing'"
         },
         "connectors": [
           {
@@ -327,11 +344,12 @@
         ]
       },
       "msrp": {
-        "amount": 225,
+        "amount": 235,
         "currency": "USD",
         "src": [
-          "skd_arc_rig"
-        ]
+          "shaw_crv2"
+        ],
+        "note": "Maker price 2026-12-06 (was 225)"
       },
       "weight": {
         "value": 17.5,
@@ -416,12 +434,12 @@
       "category": "plate_carrier",
       "sku": null,
       "msrp": {
-        "amount": 605,
+        "amount": 590,
         "currency": "USD",
         "src": [
-          "shaw_arc_carrier"
+          "shaw_carrier_v2c"
         ],
-        "note": "Homepage says 'From $590'; sold out / preorder"
+        "note": "ARC Carrier V2 - Complete $590 2026-12-06 (Base without cummerbund $400; earlier figure 605)"
       },
       "weight": {
         "value": 2.25,
@@ -430,7 +448,7 @@
         "src": [
           "shaw_arc_carrier"
         ],
-        "note": "Bags, cummerbund, pontoons, pads, straps"
+        "note": "Bags, cummerbund, pontoons, pads, straps; Base kit (no cummerbund) is listed at 1 lb 12 oz"
       },
       "materials": "Tegris in cummerbund; StratusFit pads",
       "dimensions": null,
@@ -490,7 +508,8 @@
           "src": [
             "shaw_arc_carrier"
           ],
-          "confidence": "confirmed"
+          "confidence": "confirmed",
+          "note": " Maker (rear plate bag): '6 Columns & 6 Rows of MOLLE/PALS for Pouches & Back Panels'."
         },
         {
           "id": "front",
@@ -514,7 +533,15 @@
           "note": "Inferred from 'industry standard placards' wording"
         }
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "shaw_direct",
+          "url": "https://shaw-concepts.com/products/the-arc-carrier-v2-complete-preorder",
+          "price": 590,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
         "SKU",
         "Plate pocket inch dimensions",

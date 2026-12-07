@@ -114,6 +114,24 @@
       "type": "measured",
       "url": "https://skdtac.com/spiritus-systems-micro-fight-chassis-mk5/",
       "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+    },
+    {
+      "id": "ssd_emp",
+      "type": "review",
+      "url": "https://soldiersystems.net/2025/05/23/spiritus-systems-releases-triple-elastic-mag-pouch-temp-elastic-mag-pouch-emp/",
+      "note": "Spiritus release copy: 'the TEMP is a three-cell pouch that takes up six columns of MOLLE and the EMP is a single-cell and only needs two columns of MOLLE'"
+    },
+    {
+      "id": "photo_spiritus-emp",
+      "type": "measured",
+      "url": "https://www.spiritussystems.com/",
+      "note": "Height measured on the maker's front photo, scaled from the published column count"
+    },
+    {
+      "id": "photo_spiritus-temp",
+      "type": "measured",
+      "url": "https://www.spiritussystems.com/",
+      "note": "Height measured on the maker's front photo, scaled from the published column count"
     }
   ],
   "records": [
@@ -364,7 +382,8 @@
         }
       ],
       "unknowns": [
-        "Specs - stub; footprint identical to Mk6"
+        "Specs - stub; footprint identical to Mk6",
+        "Maker product page returns Not Found (2026-12-06); likely discontinued, data from dealer pages"
       ]
     },
     {
@@ -578,7 +597,8 @@
       "unknowns": [
         "LV-119 front bag not found",
         "MOLLE counts",
-        "Discontinued"
+        "Discontinued",
+        "Maker product page returns Not Found (2026-12-06); likely discontinued, data from dealer pages"
       ]
     },
     {
@@ -844,7 +864,16 @@
           "spi_jsta"
         ]
       },
-      "dimensions_in": null,
+      "dimensions_in": {
+        "w": 5,
+        "h": 6,
+        "d": 2.5,
+        "src": [
+          "spi_jsta"
+        ],
+        "confidence": "reported",
+        "note": "Main flap pocket INTERNAL: height 6in, length 5in, width 2.5in (outer size not published)"
+      },
       "internal_dims_in": {
         "main": {
           "h": 6,
@@ -893,11 +922,17 @@
           "note": "Pistol inserts"
         }
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "spiritus_direct",
+          "url": "https://www.spiritussystems.com/jsta-pouch/",
+          "price": 84.95,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
-        "Weight",
-        "External dimensions",
-        "Retailer listings"
+        "Weight"
       ]
     },
     {
@@ -943,7 +978,15 @@
       "src": [
         "spi_sgp"
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "spiritus_direct",
+          "url": "https://www.spiritussystems.com/small-gp-pouch/",
+          "price": 69.95,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
         "Strap rows",
         "Weight"
@@ -991,7 +1034,15 @@
       "src": [
         "spi_mgp"
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "spiritus_direct",
+          "url": "https://www.spiritussystems.com/medium-gp-pouch-mk3/",
+          "price": 79.95,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
         "Strap rows",
         "Weight"
@@ -1038,7 +1089,15 @@
       "src": [
         "spi_spud"
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "spiritus_direct",
+          "url": "https://www.spiritussystems.com/spud-pouch/",
+          "price": 69.95,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
         "Strap rows",
         "Weight"
@@ -1072,8 +1131,8 @@
         "src": [
           "spi_tko"
         ],
-        "confidence": "reported",
-        "note": "'Mounts to a single column of MOLLE'; height_rows taken from max 7in internal height"
+        "confidence": "derived",
+        "note": "Maker: mounts to a single column of MOLLE; internal height adjusts 5-7in, so 7 rows at full height"
       },
       "attachment": "molle_straps",
       "materials": "Nylon laminate",
@@ -1088,7 +1147,15 @@
       "src": [
         "spi_tko"
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "spiritus_direct",
+          "url": "https://www.spiritussystems.com/tko-pouch-all-colors/",
+          "price": 31.95,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
         "External height",
         "Strap rows"
@@ -1108,9 +1175,15 @@
       },
       "dimensions_in": null,
       "footprint": {
-        "columns": null,
-        "height_rows": null,
-        "strap_rows": null
+        "columns": 2,
+        "height_rows": 5,
+        "strap_rows": null,
+        "src": [
+          "ssd_emp",
+          "photo_spiritus-emp"
+        ],
+        "confidence": "derived",
+        "note": "EMP: 2 columns (Spiritus release). Height not published; about 5in from the front photo at 2 columns wide"
       },
       "attachment": "molle_straps",
       "attachment_note": "Runs on the Mk6 front, MOLLE cummerbunds, back panels; loop outside for a Pangolin flap",
@@ -1131,9 +1204,16 @@
       "src": [
         "spi_emp"
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "spiritus_direct",
+          "url": "https://www.spiritussystems.com/elastic-magazine-pouch-emp/",
+          "price": 29.95,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
-        "Footprint (no spec tab)",
         "Dimensions"
       ]
     },
@@ -1151,9 +1231,15 @@
       },
       "dimensions_in": null,
       "footprint": {
-        "columns": null,
-        "height_rows": null,
-        "strap_rows": null
+        "columns": 6,
+        "height_rows": 5,
+        "strap_rows": null,
+        "src": [
+          "ssd_emp",
+          "photo_spiritus-temp"
+        ],
+        "confidence": "derived",
+        "note": "TEMP: 6 columns (Spiritus release). Height not published; about 5in from the front photo at 6 columns wide"
       },
       "attachment": "molle_straps",
       "attachment_note": "MOLLE cummerbunds, back panels, Thing 3 front, 34 Alpha sides",
@@ -1174,9 +1260,16 @@
       "src": [
         "spi_temp"
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "spiritus_direct",
+          "url": "https://www.spiritussystems.com/triple-elastic-magazine-pouch-temp/",
+          "price": 59.95,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
-        "Footprint (no spec tab)",
         "Dimensions"
       ]
     },
@@ -1202,9 +1295,14 @@
         "note": "Flat; expands to fit M4-sized items"
       },
       "footprint": {
-        "columns": null,
-        "height_rows": null,
-        "strap_rows": null
+        "columns": 3,
+        "height_rows": 6,
+        "strap_rows": null,
+        "src": [
+          "spi_esc"
+        ],
+        "confidence": "derived",
+        "note": "Maker: 4.25in wide x 5.5in tall when flat: about 3 columns x 6 rows (no spec tab)"
       },
       "attachment": "molle_straps",
       "opening": "top",
@@ -1224,7 +1322,15 @@
       "src": [
         "spi_esc"
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "spiritus_direct",
+          "url": "https://www.spiritussystems.com/esc-single-pouch/",
+          "price": 44.95,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
         "PALS footprint (no spec tab) - estimated from flat dimensions"
       ]
@@ -1266,7 +1372,15 @@
       "src": [
         "spi_epmp"
       ],
-      "listings": [],
+      "listings": [
+        {
+          "retailer": "spiritus_direct",
+          "url": "https://www.spiritussystems.com/elastic-pistol-magazine-pouch/",
+          "price": 34.95,
+          "currency": "USD",
+          "in_stock": null
+        }
+      ],
       "unknowns": [
         "Footprint",
         "Dimensions",
@@ -1318,7 +1432,8 @@
       ],
       "unknowns": [
         "Overall dimensions",
-        "Weight"
+        "Weight",
+        "Maker product page returns Not Found (2026-12-06); likely discontinued, data from dealer pages"
       ]
     }
   ]

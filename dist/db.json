@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T23:55:00.225Z",
+ "built": "2026-12-07T00:19:05.881Z",
  "taxonomy": {
   "$comment": "Controlled vocabularies. Records may only use values listed here; scripts/validate.mjs enforces it.",
   "categories": {
@@ -142,6 +142,28 @@
   }
  },
  "retailers": [
+  {
+   "id": "spiritus_direct",
+   "name": "Spiritus Systems (direct)",
+   "country": "US",
+   "currency": "USD",
+   "url": "https://www.spiritussystems.com",
+   "brands": [
+    "Spiritus Systems"
+   ],
+   "fetch_notes": "BigCommerce; product pages readable 2026-12-06, spec tab carries Molle Columns / Molle Rows"
+  },
+  {
+   "id": "shaw_direct",
+   "name": "Shaw Concepts (direct)",
+   "country": "US",
+   "currency": "USD",
+   "url": "https://shaw-concepts.com",
+   "brands": [
+    "Shaw Concepts"
+   ],
+   "fetch_notes": "Shopify; /products/<handle>.json readable 2026-12-06"
+  },
   {
    "id": "tacticaldistributors",
    "name": "Tactical Distributors",
@@ -474,6 +496,42 @@
     "type": "measured",
     "url": "https://blueforcegear.com/micro-trauma-kit",
     "note": "Front product photo; used to tell which way the pouch is oriented"
+   },
+   {
+    "id": "b_ss_m4_1",
+    "type": "manufacturer",
+    "url": "https://blueforcegear.com/content/SpecSheets/HW-TSP-M4-1.pdf",
+    "note": "BFG spec sheet, read 2026-12-06"
+   },
+   {
+    "id": "b_ss_m4_2",
+    "type": "manufacturer",
+    "url": "https://blueforcegear.com/content/SpecSheets/HW-TSP-M4-2.pdf",
+    "note": "BFG spec sheet, read 2026-12-06"
+   },
+   {
+    "id": "b_ss_m4_3",
+    "type": "manufacturer",
+    "url": "https://blueforcegear.com/content/SpecSheets/HW-TSP-M4-3.pdf",
+    "note": "BFG spec sheet, read 2026-12-06"
+   },
+   {
+    "id": "b_ss_pistol",
+    "type": "manufacturer",
+    "url": "https://blueforcegear.com/content/SpecSheets/HW-TSP-PISTOL-1.pdf",
+    "note": "BFG spec sheet, read 2026-12-06"
+   },
+   {
+    "id": "b_ss_mtk",
+    "type": "manufacturer",
+    "url": "https://blueforcegear.com/content/SpecSheets/TKN-MTKN-EMPTY.pdf",
+    "note": "BFG spec sheet, read 2026-12-06"
+   },
+   {
+    "id": "b_stack",
+    "type": "manufacturer",
+    "url": "https://blueforcegear.com/stackable-ten-speed-m4-mag-pouch",
+    "note": "Ten-Speed MOLLE fields stated as rows x columns: single 3x2, double 3x4, triple 3x6"
    }
   ],
   "Crye Precision": [
@@ -540,6 +598,12 @@
     "type": "measured",
     "url": "https://www.cryeprecision.com/AVS-MBAV-Plate-Pouch-Set",
     "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "varuste_df_m4",
+    "type": "retailer",
+    "url": "https://varuste.net/en/p69581/crye-precision-avs-detachable-flap-m4",
+    "note": "Dealer weight 0,142 kg (0,2 kg packed), read 2026-12-06. Same dealer lists the MOLLE flap at 0,7 kg, which is implausible, so dealer weights are only 'reported'"
    }
   ],
   "Esstac": [
@@ -800,6 +864,66 @@
     "id": "op_dpistol",
     "type": "retailer",
     "url": "https://www.opticsplanet.com/high-speed-gear-double-pistol-taco-molle-mag-pouch.html"
+   },
+   {
+    "id": "h_taco",
+    "type": "manufacturer",
+    "url": "https://www.highspeedgear.com/products/rifle-taco%C2%AE-mag-pouch",
+    "note": "Price read from the store's product data 2026-12-06"
+   },
+   {
+    "id": "h_x2r",
+    "type": "manufacturer",
+    "url": "https://www.highspeedgear.com/products/x2r-taco%C2%AE-rifle-mag-pouch",
+    "note": "Price read from the store's product data 2026-12-06"
+   },
+   {
+    "id": "h_dd",
+    "type": "manufacturer",
+    "url": "https://www.highspeedgear.com/products/double-decker%C2%AE-taco%C2%AE-rifle-mag-pouch",
+    "note": "Price read from the store's product data 2026-12-06"
+   },
+   {
+    "id": "h_g2x2r",
+    "type": "manufacturer",
+    "url": "https://www.highspeedgear.com/products/gen2-x2r-rifle-taco",
+    "note": "Price read from the store's product data 2026-12-06"
+   },
+   {
+    "id": "h_g2pistol",
+    "type": "manufacturer",
+    "url": "https://www.highspeedgear.com/products/gen2-single-pistol-taco",
+    "note": "Price read from the store's product data 2026-12-06"
+   },
+   {
+    "id": "h_dpistol",
+    "type": "manufacturer",
+    "url": "https://www.highspeedgear.com/products/double-pistol-taco-pouch",
+    "note": "Price read from the store's product data 2026-12-06"
+   },
+   {
+    "id": "ad_x2r",
+    "type": "retailer",
+    "url": "https://www.atomicdefense.com/products/high-speed-gear-x2r-taco",
+    "note": "Dealer spec list, read 2026-12-06"
+   },
+   {
+    "id": "ad_g2rifle",
+    "type": "retailer",
+    "url": "https://www.atomicdefense.com/products/high-speed-gear-gen-2-rifle-taco",
+    "note": "Dealer spec list, read 2026-12-06"
+   },
+   {
+    "id": "ad_g2x2r",
+    "type": "retailer",
+    "url": "https://www.atomicdefense.com/products/high-speed-gear-gen-2-x2r-taco",
+    "note": "Dealer spec list, read 2026-12-06"
+   },
+   {
+    "id": "ad_g2pistol",
+    "type": "retailer",
+    "url": "https://www.atomicdefense.com/products/high-speed-gear-gen-2-pistol-taco",
+    "note": "Dealer spec list, read 2026-12-06"
    }
   ],
   "Shaw Concepts": [
@@ -860,6 +984,24 @@
     "type": "measured",
     "url": "https://skdtac.com/shaw-concepts-arc-placard-v4/",
     "note": "Counted from the retailer's product photo, 2026-12-01: laser-cut slits"
+   },
+   {
+    "id": "shaw_carrier_v2",
+    "type": "manufacturer",
+    "url": "https://shaw-concepts.com/products/arc-carrier-v2-full-kit",
+    "note": "Base kit page, read 2026-12-06"
+   },
+   {
+    "id": "shaw_crv2",
+    "type": "manufacturer",
+    "url": "https://shaw-concepts.com/products/slok-chest-rig-complete",
+    "note": "Read 2026-12-06"
+   },
+   {
+    "id": "shaw_carrier_v2c",
+    "type": "manufacturer",
+    "url": "https://shaw-concepts.com/products/the-arc-carrier-v2-complete-preorder",
+    "note": "Complete kit page, read 2026-12-06"
    }
   ],
   "SORD": [
@@ -1002,6 +1144,12 @@
     "type": "measured",
     "url": "https://www.sordaustralia.com/scs-chest-rig-front",
     "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "photo_sord-commander-panel-large",
+    "type": "measured",
+    "url": "https://www.sordaustralia.com/commander-panel-large",
+    "note": "Front photo 2026-12-06: 6 columns between bar tacks, 3 webbing straps"
    }
   ],
   "Spiritus Systems": [
@@ -1116,6 +1264,24 @@
     "type": "measured",
     "url": "https://skdtac.com/spiritus-systems-micro-fight-chassis-mk5/",
     "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+   },
+   {
+    "id": "ssd_emp",
+    "type": "review",
+    "url": "https://soldiersystems.net/2025/05/23/spiritus-systems-releases-triple-elastic-mag-pouch-temp-elastic-mag-pouch-emp/",
+    "note": "Spiritus release copy: 'the TEMP is a three-cell pouch that takes up six columns of MOLLE and the EMP is a single-cell and only needs two columns of MOLLE'"
+   },
+   {
+    "id": "photo_spiritus-emp",
+    "type": "measured",
+    "url": "https://www.spiritussystems.com/",
+    "note": "Height measured on the maker's front photo, scaled from the published column count"
+   },
+   {
+    "id": "photo_spiritus-temp",
+    "type": "measured",
+    "url": "https://www.spiritussystems.com/",
+    "note": "Height measured on the maker's front photo, scaled from the published column count"
    }
   ]
  },
@@ -2385,9 +2551,18 @@
     }
    ],
    "unknowns": [
-    "Dimensions",
-    "Weight"
+    "Dimensions"
    ],
+   "weight": {
+    "value": 142,
+    "unit": "g",
+    "kind": "net",
+    "src": [
+     "varuste_df_m4"
+    ],
+    "confidence": "reported",
+    "note": "Dealer figure; Crye publishes no weight"
+   },
    "brand": "Crye Precision",
    "as_of": "2026-11-30"
   },
@@ -3954,8 +4129,8 @@
      "src": [
       "hsp_thorax_placard"
      ],
-     "confidence": "reported",
-     "note": "HSP page contradicts itself: spec 'Mounting Platform: 6 Columns and 5 Rows' vs description '6 Columns and 3 Rows'. Using the spec table: Medium is 6.5in tall (room for 5 rows) and the 6in-tall MOD Placard is also 6x5. Confirm from a photo."
+     "confidence": "confirmed",
+     "note": "Maker spec table 2026-12-06: Medium and Large both '6 Columns and 5 Rows of 1\" MOLLE' (the old '3 Rows' line is gone). Photo agrees."
     }
    ],
    "compatible": [
@@ -3999,8 +4174,7 @@
    ],
    "unknowns": [
     "Hook backing size",
-    "Webbing type",
-    "MOLLE row count conflict"
+    "Webbing type"
    ],
    "molle_same_all_sizes": {
     "src": [
@@ -4172,6 +4346,16 @@
     "Webbing type",
     "Side/bottom MOLLE counts"
    ],
+   "dimensions_in": {
+    "w": 10.75,
+    "h": 6,
+    "d": 1.5,
+    "src": [
+     "hsp_mod"
+    ],
+    "confidence": "confirmed",
+    "note": "Overall Placard: 10.75\" (L) x 6\" (H) x 1.5\" (W)"
+   },
    "brand": "Haley Strategic Partners",
    "as_of": "2026-11-30"
   },
@@ -4229,11 +4413,10 @@
      "width_in": 9.25,
      "height_in": 5,
      "src": [
-      "shaw",
-      "skd_v4",
-      "geartown_v4"
+      "shaw_v4"
      ],
-     "confidence": "confirmed"
+     "confidence": "confirmed",
+     "note": "Maker: '9.25\" x 5\" Hook Backing'"
     },
     "connectors": [
      {
@@ -4442,11 +4625,12 @@
     ]
    },
    "msrp": {
-    "amount": 225,
+    "amount": 235,
     "currency": "USD",
     "src": [
-     "skd_arc_rig"
-    ]
+     "shaw_crv2"
+    ],
+    "note": "Maker price 2026-12-06 (was 225)"
    },
    "weight": {
     "value": 17.5,
@@ -4533,12 +4717,12 @@
    "category": "plate_carrier",
    "sku": null,
    "msrp": {
-    "amount": 605,
+    "amount": 590,
     "currency": "USD",
     "src": [
-     "shaw_arc_carrier"
+     "shaw_carrier_v2c"
     ],
-    "note": "Homepage says 'From $590'; sold out / preorder"
+    "note": "ARC Carrier V2 - Complete $590 2026-12-06 (Base without cummerbund $400; earlier figure 605)"
    },
    "weight": {
     "value": 2.25,
@@ -4547,7 +4731,7 @@
     "src": [
      "shaw_arc_carrier"
     ],
-    "note": "Bags, cummerbund, pontoons, pads, straps"
+    "note": "Bags, cummerbund, pontoons, pads, straps; Base kit (no cummerbund) is listed at 1 lb 12 oz"
    },
    "materials": "Tegris in cummerbund; StratusFit pads",
    "dimensions": null,
@@ -4607,7 +4791,8 @@
      "src": [
       "shaw_arc_carrier"
      ],
-     "confidence": "confirmed"
+     "confidence": "confirmed",
+     "note": " Maker (rear plate bag): '6 Columns & 6 Rows of MOLLE/PALS for Pouches & Back Panels'."
     },
     {
      "id": "front",
@@ -4631,7 +4816,15 @@
      "note": "Inferred from 'industry standard placards' wording"
     }
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "shaw_direct",
+     "url": "https://shaw-concepts.com/products/the-arc-carrier-v2-complete-preorder",
+     "price": 590,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
     "SKU",
     "Plate pocket inch dimensions",
@@ -5626,7 +5819,8 @@
     }
    ],
    "unknowns": [
-    "Specs - stub; footprint identical to Mk6"
+    "Specs - stub; footprint identical to Mk6",
+    "Maker product page returns Not Found (2026-12-06); likely discontinued, data from dealer pages"
    ],
    "brand": "Spiritus Systems",
    "as_of": "2026-11-30"
@@ -5844,7 +6038,8 @@
    "unknowns": [
     "LV-119 front bag not found",
     "MOLLE counts",
-    "Discontinued"
+    "Discontinued",
+    "Maker product page returns Not Found (2026-12-06); likely discontinued, data from dealer pages"
    ],
    "brand": "Spiritus Systems",
    "as_of": "2026-11-30"
@@ -7165,11 +7360,12 @@
     ]
    },
    "msrp": {
-    "amount": 24.46,
+    "amount": 34.95,
     "currency": "USD",
     "src": [
      "b_m4_1"
-    ]
+    ],
+    "note": "BFG list price 2026-12-06 (earlier figure was a sale price)"
    },
    "weight": {
     "value": 32,
@@ -7179,11 +7375,26 @@
      "b_m4_1"
     ]
    },
-   "dimensions_in": null,
+   "dimensions_in": {
+    "w": 3,
+    "h": 6,
+    "d": 0.125,
+    "src": [
+     "b_ss_m4_1"
+    ],
+    "confidence": "confirmed",
+    "note": "Spec sheet 'Size .125\" x 3\" x 6\"' (flat; elastic stretches around the mag)"
+   },
    "footprint": {
-    "columns": null,
-    "height_rows": null,
-    "strap_rows": null
+    "columns": 2,
+    "height_rows": 6,
+    "strap_rows": 3,
+    "src": [
+     "b_ss_m4_1",
+     "b_stack"
+    ],
+    "confidence": "derived",
+    "note": "3in wide = 2 columns, 6in tall. BFG gives Ten-Speed MOLLE fields as 3 rows x N columns (triple '3 x 6 MOLLE field required')"
    },
    "attachment": "helium_whisper",
    "opening": "top",
@@ -7204,15 +7415,12 @@
     {
      "retailer": "bfg_direct",
      "url": "https://blueforcegear.com/ten-speed-single-m4-mag-pouch-html",
-     "price": 24.46,
+     "price": 34.95,
      "currency": "USD",
      "in_stock": true
     }
    ],
-   "unknowns": [
-    "MOLLE field (not on this page)",
-    "Dimensions"
-   ],
+   "unknowns": [],
    "brand": "Blue Force Gear",
    "as_of": "2026-11-30"
   },
@@ -7228,11 +7436,12 @@
     ]
    },
    "msrp": {
-    "amount": 34.96,
+    "amount": 49.95,
     "currency": "USD",
     "src": [
      "b_m4_2"
-    ]
+    ],
+    "note": "BFG list price 2026-12-06 (earlier figure was a sale price)"
    },
    "weight": {
     "value": 61,
@@ -7242,11 +7451,26 @@
      "b_m4_2"
     ]
    },
-   "dimensions_in": null,
+   "dimensions_in": {
+    "w": 6,
+    "h": 6,
+    "d": 0.125,
+    "src": [
+     "b_ss_m4_2"
+    ],
+    "confidence": "confirmed",
+    "note": "Spec sheet 'Size .125\" x 6\" x 6\"' (flat; elastic stretches around the mag)"
+   },
    "footprint": {
-    "columns": null,
-    "height_rows": null,
-    "strap_rows": null
+    "columns": 4,
+    "height_rows": 6,
+    "strap_rows": 3,
+    "src": [
+     "b_ss_m4_2",
+     "b_stack"
+    ],
+    "confidence": "derived",
+    "note": "6in wide = 4 columns, 6in tall. BFG gives Ten-Speed MOLLE fields as 3 rows x N columns (triple '3 x 6 MOLLE field required')"
    },
    "attachment": "helium_whisper",
    "opening": "top",
@@ -7267,15 +7491,12 @@
     {
      "retailer": "bfg_direct",
      "url": "https://blueforcegear.com/ten-speed-double-m4-mag-pouch-html",
-     "price": 34.96,
+     "price": 49.95,
      "currency": "USD",
      "in_stock": true
     }
    ],
-   "unknowns": [
-    "MOLLE field",
-    "Dimensions"
-   ],
+   "unknowns": [],
    "brand": "Blue Force Gear",
    "as_of": "2026-11-30"
   },
@@ -7291,11 +7512,12 @@
     ]
    },
    "msrp": {
-    "amount": 45.46,
+    "amount": 64.95,
     "currency": "USD",
     "src": [
      "b_m4_3"
-    ]
+    ],
+    "note": "BFG list price 2026-12-06"
    },
    "weight": {
     "value": 78,
@@ -7319,9 +7541,10 @@
     "height_rows": 6,
     "strap_rows": 3,
     "src": [
-     "b_m4_3"
+     "b_m4_3",
+     "b_ss_m4_3"
     ],
-    "confidence": "reported",
+    "confidence": "confirmed",
     "note": "'3 x 6 MOLLE field required'. Read as 6 columns (9in wide) x 3 rows of straps; body 6in tall"
    },
    "attachment": "helium_whisper",
@@ -7344,14 +7567,12 @@
     {
      "retailer": "bfg_direct",
      "url": "https://blueforcegear.com/ten-speed-triple-m4-mag-pouch",
-     "price": 45.46,
+     "price": 64.95,
      "currency": "USD",
      "in_stock": true
     }
    ],
-   "unknowns": [
-    "Which of '3 x 6' is columns (inferred from 9in width)"
-   ],
+   "unknowns": [],
    "brand": "Blue Force Gear",
    "as_of": "2026-11-30"
   },
@@ -7367,11 +7588,12 @@
     ]
    },
    "msrp": {
-    "amount": 24.46,
+    "amount": 34.95,
     "currency": "USD",
     "src": [
      "b_pistol"
-    ]
+    ],
+    "note": "BFG list price 2026-12-06 (earlier figure was a sale price)"
    },
    "weight": {
     "value": 14,
@@ -7381,11 +7603,25 @@
      "b_pistol"
     ]
    },
-   "dimensions_in": null,
+   "dimensions_in": {
+    "w": 2,
+    "h": 4,
+    "d": 0.125,
+    "src": [
+     "b_ss_pistol"
+    ],
+    "confidence": "confirmed",
+    "note": "Spec sheet 'Size .125\" x 2\" x 4\"' (flat; elastic stretches around the mag)"
+   },
    "footprint": {
-    "columns": null,
-    "height_rows": null,
-    "strap_rows": null
+    "columns": 1,
+    "height_rows": 4,
+    "strap_rows": null,
+    "src": [
+     "b_ss_pistol"
+    ],
+    "confidence": "derived",
+    "note": "2in wide: one column of PALS; 4in tall"
    },
    "attachment": "helium_whisper",
    "opening": "top",
@@ -7407,15 +7643,12 @@
     {
      "retailer": "bfg_direct",
      "url": "https://blueforcegear.com/ten-speed-single-pistol-mag-pouch-html",
-     "price": 24.46,
+     "price": 34.95,
      "currency": "USD",
      "in_stock": true
     }
    ],
-   "unknowns": [
-    "MOLLE field",
-    "Dimensions"
-   ],
+   "unknowns": [],
    "brand": "Blue Force Gear",
    "as_of": "2026-11-30"
   },
@@ -7431,11 +7664,12 @@
     ]
    },
    "msrp": {
-    "amount": 41.96,
+    "amount": 59.95,
     "currency": "USD",
     "src": [
      "b_dump"
-    ]
+    ],
+    "note": "BFG list price 2026-12-06"
    },
    "weight": {
     "value": 61,
@@ -7456,13 +7690,13 @@
    },
    "footprint": {
     "columns": 2,
-    "height_rows": null,
+    "height_rows": 4,
     "strap_rows": 2,
     "src": [
      "b_dump"
     ],
     "confidence": "confirmed",
-    "note": "'2 x 2 MOLLE field required'"
+    "note": "'2 x 2 MOLLE field required'; stowed pouch 3in x 3.5in, so 2 columns x about 4 rows"
    },
    "attachment": "helium_whisper",
    "opening": "top",
@@ -7484,7 +7718,7 @@
     {
      "retailer": "bfg_direct",
      "url": "https://blueforcegear.com/ten-speed-ultralight-dump-pouch",
-     "price": 41.96,
+     "price": 59.95,
      "currency": "USD",
      "in_stock": true
     }
@@ -7505,21 +7739,21 @@
     ]
    },
    "msrp": {
-    "amount": 69.97,
+    "amount": 99.95,
     "currency": "USD",
     "src": [
      "b_mtk"
     ],
-    "note": "Empty kit"
+    "note": "BFG list price 2026-12-06 (empty kit)"
    },
    "weight": {
-    "value": 108,
+    "value": 103,
     "unit": "g",
     "kind": "net",
     "src": [
-     "b_mtk"
+     "b_ss_mtk"
     ],
-    "note": "Page also says 103 g"
+    "note": "Spec sheet 103 g; product page also says 108 g empty"
    },
    "dimensions_in": {
     "h": 3.5,
@@ -7527,15 +7761,20 @@
     "d": 2.5,
     "src": [
      "b_mtk",
-     "photo_bfg-micro-trauma-kit-now"
+     "b_ss_mtk"
     ],
-    "confidence": "derived",
-    "note": "Listed '6 x 3.5 x 2.5' unlabeled. The front photo shows a horizontal pouch about 1.7x wider than tall, so 6in wide x 3.5in tall (was read as H x W, which made it 2x6 columns x rows; now about 4x4)"
+    "confidence": "confirmed",
+    "note": "Spec sheet 'Size 6\" x 3.5\" x 2.5\"' and 'designed to be worn horizontally', so 6in wide x 3.5in tall"
    },
    "footprint": {
-    "columns": null,
-    "height_rows": null,
-    "strap_rows": null
+    "columns": 4,
+    "height_rows": 4,
+    "strap_rows": null,
+    "src": [
+     "b_ss_mtk"
+    ],
+    "confidence": "derived",
+    "note": "Horizontal pouch, 6in wide = 4 columns; 3.5in tall"
    },
    "attachment": "helium_whisper",
    "attachment_note": "MOLLE version; a belt version uses hook/loop tabs",
@@ -7551,14 +7790,12 @@
     {
      "retailer": "bfg_direct",
      "url": "https://blueforcegear.com/micro-trauma-kit",
-     "price": 69.97,
+     "price": 99.95,
      "currency": "USD",
      "in_stock": true
     }
    ],
-   "unknowns": [
-    "MOLLE field (estimated from width)"
-   ],
+   "unknowns": [],
    "brand": "Blue Force Gear",
    "as_of": "2026-11-30"
   },
@@ -8048,9 +8285,16 @@
      "in_stock": null
     }
    ],
-   "unknowns": [
-    "Weight"
-   ],
+   "unknowns": [],
+   "weight": {
+    "value": 2.8,
+    "unit": "oz",
+    "kind": "net",
+    "src": [
+     "hp_base556"
+    ],
+    "note": "Maker spec tab"
+   },
    "brand": "Haley Strategic Partners",
    "as_of": "2026-11-30"
   },
@@ -8526,11 +8770,12 @@
     ]
    },
    "msrp": {
-    "amount": 44,
+    "amount": 48,
     "currency": "USD",
     "src": [
-     "skd_taco"
-    ]
+     "h_taco"
+    ],
+    "note": "HSGI direct 2026-12-06"
    },
    "dimensions_in": {
     "w": 3,
@@ -8581,6 +8826,13 @@
      "price": 44,
      "currency": "USD",
      "in_stock": false
+    },
+    {
+     "retailer": "hsgi_direct",
+     "url": "https://www.highspeedgear.com/products/rifle-taco%C2%AE-mag-pouch",
+     "price": 48,
+     "currency": "USD",
+     "in_stock": null
     }
    ],
    "unknowns": [
@@ -8602,13 +8854,23 @@
     ]
    },
    "msrp": {
-    "amount": 54,
+    "amount": 60,
     "currency": "USD",
     "src": [
-     "skd_x2r"
-    ]
+     "h_x2r"
+    ],
+    "note": "HSGI direct 2026-12-06"
    },
-   "dimensions_in": null,
+   "dimensions_in": {
+    "w": 3,
+    "h": 5,
+    "d": 1.75,
+    "src": [
+     "ad_x2r"
+    ],
+    "confidence": "reported",
+    "note": "Dealer: 3\"L x 1.75\"W x 5\"H, .3 lbs (two mags stacked front to back, so 3in wide)"
+   },
    "footprint": {
     "columns": null,
     "height_rows": null,
@@ -8638,12 +8900,26 @@
      "price": 54,
      "currency": "USD",
      "in_stock": false
+    },
+    {
+     "retailer": "hsgi_direct",
+     "url": "https://www.highspeedgear.com/products/x2r-taco%C2%AE-rifle-mag-pouch",
+     "price": 60,
+     "currency": "USD",
+     "in_stock": null
     }
    ],
    "unknowns": [
-    "Dimensions",
     "PALS footprint"
    ],
+   "weight": {
+    "value": 136,
+    "unit": "g",
+    "kind": "net",
+    "src": [
+     "ad_x2r"
+    ]
+   },
    "brand": "High Speed Gear (HSGI)",
    "as_of": "2026-11-30"
   },
@@ -8723,11 +8999,12 @@
     ]
    },
    "msrp": {
-    "amount": 53,
+    "amount": 60,
     "currency": "USD",
     "src": [
-     "skd_dd"
-    ]
+     "h_dd"
+    ],
+    "note": "HSGI direct 2026-12-06"
    },
    "dimensions_in": {
     "w": 3,
@@ -8780,6 +9057,13 @@
      "currency": "USD",
      "in_stock": null,
      "note": "Gen 2 version (24DD00); laser-cut laminate"
+    },
+    {
+     "retailer": "hsgi_direct",
+     "url": "https://www.highspeedgear.com/products/double-decker%C2%AE-taco%C2%AE-rifle-mag-pouch",
+     "price": 60,
+     "currency": "USD",
+     "in_stock": null
     }
    ],
    "unknowns": [
@@ -8877,22 +9161,22 @@
     "note": "HSGI direct (unavailable at read); OpticsPlanet list $47, sale $38.54"
    },
    "weight": {
-    "value": 0.139,
-    "unit": "lb",
+    "value": 63,
+    "unit": "g",
     "kind": "net",
     "src": [
-     "h_g2rifle"
+     "ad_g2rifle"
     ]
    },
    "dimensions_in": {
-    "h": 5,
     "w": 3,
+    "h": 5,
     "d": 1.25,
     "src": [
-     "h_g2rifle"
+     "ad_g2rifle"
     ],
-    "confidence": "confirmed",
-    "note": "HSGI: '5\" L x 3\" W x 1.25\" H' (L = height)"
+    "confidence": "reported",
+    "note": "Dealer: 5\" x 3\" x 1.25\", 2.23 oz / 63 g"
    },
    "footprint": {
     "columns": null,
@@ -8950,14 +9234,23 @@
     ]
    },
    "msrp": {
-    "amount": 59,
+    "amount": 60,
     "currency": "USD",
     "src": [
-     "op_g2x2r"
+     "h_g2x2r"
     ],
-    "note": "Some colours $48.38 on sale"
+    "note": "HSGI direct 2026-12-06"
    },
-   "dimensions_in": null,
+   "dimensions_in": {
+    "w": 3,
+    "h": 5,
+    "d": 2,
+    "src": [
+     "ad_g2x2r"
+    ],
+    "confidence": "reported",
+    "note": "Dealer: 5\" x 3\" x 2\", 3.14 oz / 89 g"
+   },
    "footprint": {
     "columns": null,
     "height_rows": null,
@@ -8986,12 +9279,26 @@
      "price": 48.38,
      "currency": "USD",
      "in_stock": null
+    },
+    {
+     "retailer": "hsgi_direct",
+     "url": "https://www.highspeedgear.com/products/gen2-x2r-rifle-taco",
+     "price": 60,
+     "currency": "USD",
+     "in_stock": null
     }
    ],
    "unknowns": [
-    "Dimensions",
     "PALS footprint"
    ],
+   "weight": {
+    "value": 89,
+    "unit": "g",
+    "kind": "net",
+    "src": [
+     "ad_g2x2r"
+    ]
+   },
    "brand": "High Speed Gear (HSGI)",
    "as_of": "2026-11-30"
   },
@@ -9008,13 +9315,23 @@
     "note": "Double version 24PT02"
    },
    "msrp": {
-    "amount": 39,
+    "amount": 40,
     "currency": "USD",
     "src": [
-     "op_g2pistol"
-    ]
+     "h_g2pistol"
+    ],
+    "note": "HSGI direct 2026-12-06"
    },
-   "dimensions_in": null,
+   "dimensions_in": {
+    "w": 1.75,
+    "h": 4.25,
+    "d": 1.25,
+    "src": [
+     "ad_g2pistol"
+    ],
+    "confidence": "reported",
+    "note": "Dealer: 4.25\" x 1.75\" x 1.25\", 1.26 oz / 36 g"
+   },
    "footprint": {
     "columns": null,
     "height_rows": null,
@@ -9042,12 +9359,26 @@
      "price": 39,
      "currency": "USD",
      "in_stock": null
+    },
+    {
+     "retailer": "hsgi_direct",
+     "url": "https://www.highspeedgear.com/products/gen2-single-pistol-taco",
+     "price": 40,
+     "currency": "USD",
+     "in_stock": null
     }
    ],
    "unknowns": [
-    "Dimensions",
     "PALS footprint"
    ],
+   "weight": {
+    "value": 36,
+    "unit": "g",
+    "kind": "net",
+    "src": [
+     "ad_g2pistol"
+    ]
+   },
    "brand": "High Speed Gear (HSGI)",
    "as_of": "2026-11-30"
   },
@@ -9063,12 +9394,12 @@
     ]
    },
    "msrp": {
-    "amount": 61,
+    "amount": 62,
     "currency": "USD",
     "src": [
-     "op_dpistol"
+     "h_dpistol"
     ],
-    "note": "$50.02-61.00 by colour"
+    "note": "HSGI direct 2026-12-06"
    },
    "dimensions_in": null,
    "footprint": {
@@ -9098,6 +9429,13 @@
      "retailer": "opticsplanet",
      "url": "https://www.opticsplanet.com/high-speed-gear-double-pistol-taco-molle-mag-pouch.html",
      "price": 50.02,
+     "currency": "USD",
+     "in_stock": null
+    },
+    {
+     "retailer": "hsgi_direct",
+     "url": "https://www.highspeedgear.com/products/double-pistol-taco-pouch",
+     "price": 62,
      "currency": "USD",
      "in_stock": null
     }
@@ -9668,6 +10006,24 @@
    ],
    "unknowns": [
     "Rows"
+   ],
+   "molle_fields": [
+    {
+     "id": "front",
+     "face": "front",
+     "webbing": "sewn_pals",
+     "columns": 6,
+     "rows": 5,
+     "below": {
+      "type": "open"
+     },
+     "src": [
+      "p_cmdr",
+      "photo_sord-commander-panel-large"
+     ],
+     "confidence": "derived",
+     "note": "Maker: 'Six PALS columns wide on the front allows sufficient space for the attachment of extra pouches'. Photo: 3 straps with 1in gaps = 5 one-inch rows"
+    }
    ],
    "brand": "SORD",
    "as_of": "2026-11-30"
@@ -10428,7 +10784,16 @@
      "spi_jsta"
     ]
    },
-   "dimensions_in": null,
+   "dimensions_in": {
+    "w": 5,
+    "h": 6,
+    "d": 2.5,
+    "src": [
+     "spi_jsta"
+    ],
+    "confidence": "reported",
+    "note": "Main flap pocket INTERNAL: height 6in, length 5in, width 2.5in (outer size not published)"
+   },
    "internal_dims_in": {
     "main": {
      "h": 6,
@@ -10477,11 +10842,17 @@
      "note": "Pistol inserts"
     }
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "spiritus_direct",
+     "url": "https://www.spiritussystems.com/jsta-pouch/",
+     "price": 84.95,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
-    "Weight",
-    "External dimensions",
-    "Retailer listings"
+    "Weight"
    ],
    "brand": "Spiritus Systems",
    "as_of": "2026-11-30"
@@ -10529,7 +10900,15 @@
    "src": [
     "spi_sgp"
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "spiritus_direct",
+     "url": "https://www.spiritussystems.com/small-gp-pouch/",
+     "price": 69.95,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
     "Strap rows",
     "Weight"
@@ -10579,7 +10958,15 @@
    "src": [
     "spi_mgp"
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "spiritus_direct",
+     "url": "https://www.spiritussystems.com/medium-gp-pouch-mk3/",
+     "price": 79.95,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
     "Strap rows",
     "Weight"
@@ -10628,7 +11015,15 @@
    "src": [
     "spi_spud"
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "spiritus_direct",
+     "url": "https://www.spiritussystems.com/spud-pouch/",
+     "price": 69.95,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
     "Strap rows",
     "Weight"
@@ -10664,8 +11059,8 @@
     "src": [
      "spi_tko"
     ],
-    "confidence": "reported",
-    "note": "'Mounts to a single column of MOLLE'; height_rows taken from max 7in internal height"
+    "confidence": "derived",
+    "note": "Maker: mounts to a single column of MOLLE; internal height adjusts 5-7in, so 7 rows at full height"
    },
    "attachment": "molle_straps",
    "materials": "Nylon laminate",
@@ -10680,7 +11075,15 @@
    "src": [
     "spi_tko"
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "spiritus_direct",
+     "url": "https://www.spiritussystems.com/tko-pouch-all-colors/",
+     "price": 31.95,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
     "External height",
     "Strap rows"
@@ -10702,9 +11105,15 @@
    },
    "dimensions_in": null,
    "footprint": {
-    "columns": null,
-    "height_rows": null,
-    "strap_rows": null
+    "columns": 2,
+    "height_rows": 5,
+    "strap_rows": null,
+    "src": [
+     "ssd_emp",
+     "photo_spiritus-emp"
+    ],
+    "confidence": "derived",
+    "note": "EMP: 2 columns (Spiritus release). Height not published; about 5in from the front photo at 2 columns wide"
    },
    "attachment": "molle_straps",
    "attachment_note": "Runs on the Mk6 front, MOLLE cummerbunds, back panels; loop outside for a Pangolin flap",
@@ -10725,9 +11134,16 @@
    "src": [
     "spi_emp"
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "spiritus_direct",
+     "url": "https://www.spiritussystems.com/elastic-magazine-pouch-emp/",
+     "price": 29.95,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
-    "Footprint (no spec tab)",
     "Dimensions"
    ],
    "brand": "Spiritus Systems",
@@ -10747,9 +11163,15 @@
    },
    "dimensions_in": null,
    "footprint": {
-    "columns": null,
-    "height_rows": null,
-    "strap_rows": null
+    "columns": 6,
+    "height_rows": 5,
+    "strap_rows": null,
+    "src": [
+     "ssd_emp",
+     "photo_spiritus-temp"
+    ],
+    "confidence": "derived",
+    "note": "TEMP: 6 columns (Spiritus release). Height not published; about 5in from the front photo at 6 columns wide"
    },
    "attachment": "molle_straps",
    "attachment_note": "MOLLE cummerbunds, back panels, Thing 3 front, 34 Alpha sides",
@@ -10770,9 +11192,16 @@
    "src": [
     "spi_temp"
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "spiritus_direct",
+     "url": "https://www.spiritussystems.com/triple-elastic-magazine-pouch-temp/",
+     "price": 59.95,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
-    "Footprint (no spec tab)",
     "Dimensions"
    ],
    "brand": "Spiritus Systems",
@@ -10800,9 +11229,14 @@
     "note": "Flat; expands to fit M4-sized items"
    },
    "footprint": {
-    "columns": null,
-    "height_rows": null,
-    "strap_rows": null
+    "columns": 3,
+    "height_rows": 6,
+    "strap_rows": null,
+    "src": [
+     "spi_esc"
+    ],
+    "confidence": "derived",
+    "note": "Maker: 4.25in wide x 5.5in tall when flat: about 3 columns x 6 rows (no spec tab)"
    },
    "attachment": "molle_straps",
    "opening": "top",
@@ -10822,7 +11256,15 @@
    "src": [
     "spi_esc"
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "spiritus_direct",
+     "url": "https://www.spiritussystems.com/esc-single-pouch/",
+     "price": 44.95,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
     "PALS footprint (no spec tab) - estimated from flat dimensions"
    ],
@@ -10866,7 +11308,15 @@
    "src": [
     "spi_epmp"
    ],
-   "listings": [],
+   "listings": [
+    {
+     "retailer": "spiritus_direct",
+     "url": "https://www.spiritussystems.com/elastic-pistol-magazine-pouch/",
+     "price": 34.95,
+     "currency": "USD",
+     "in_stock": null
+    }
+   ],
    "unknowns": [
     "Footprint",
     "Dimensions",
@@ -10920,7 +11370,8 @@
    ],
    "unknowns": [
     "Overall dimensions",
-    "Weight"
+    "Weight",
+    "Maker product page returns Not Found (2026-12-06); likely discontinued, data from dealer pages"
    ],
    "brand": "Spiritus Systems",
    "as_of": "2026-11-30"

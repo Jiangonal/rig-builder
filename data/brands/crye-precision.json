@@ -65,6 +65,12 @@
       "type": "measured",
       "url": "https://www.cryeprecision.com/AVS-MBAV-Plate-Pouch-Set",
       "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+    },
+    {
+      "id": "varuste_df_m4",
+      "type": "retailer",
+      "url": "https://varuste.net/en/p69581/crye-precision-avs-detachable-flap-m4",
+      "note": "Dealer weight 0,142 kg (0,2 kg packed), read 2026-12-06. Same dealer lists the MOLLE flap at 0,7 kg, which is implausible, so dealer weights are only 'reported'"
     }
   ],
   "$note": "Crye pages are prose-only; spec-sheet PDFs not machine-readable, so weights/MOLLE grids are mostly null. No US/CA retailer listing could be read.",
@@ -724,9 +730,18 @@
         }
       ],
       "unknowns": [
-        "Dimensions",
-        "Weight"
-      ]
+        "Dimensions"
+      ],
+      "weight": {
+        "value": 142,
+        "unit": "g",
+        "kind": "net",
+        "src": [
+          "varuste_df_m4"
+        ],
+        "confidence": "reported",
+        "note": "Dealer figure; Crye publishes no weight"
+      }
     },
     {
       "id": "crye-avs-flap-762",

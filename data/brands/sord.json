@@ -141,6 +141,12 @@
       "type": "measured",
       "url": "https://www.sordaustralia.com/scs-chest-rig-front",
       "note": "Counted from the maker's product photo (2026-12-01): bar tacks / laser slits for columns (1.5in), rows at 1in"
+    },
+    {
+      "id": "photo_sord-commander-panel-large",
+      "type": "measured",
+      "url": "https://www.sordaustralia.com/commander-panel-large",
+      "note": "Front photo 2026-12-06: 6 columns between bar tacks, 3 webbing straps"
     }
   ],
   "$note": "SORD pouch pages state the PALS columns required ('Requires two PALS columns') but rarely rows; heights come from the cm dimensions. AU prices read during a Black Friday sale (ends 2026-11-30); listing-page and product-page prices sometimes differ - product page used. US prices from sordusa.com category pages.",
@@ -1421,6 +1427,24 @@
       ],
       "unknowns": [
         "Rows"
+      ],
+      "molle_fields": [
+        {
+          "id": "front",
+          "face": "front",
+          "webbing": "sewn_pals",
+          "columns": 6,
+          "rows": 5,
+          "below": {
+            "type": "open"
+          },
+          "src": [
+            "p_cmdr",
+            "photo_sord-commander-panel-large"
+          ],
+          "confidence": "derived",
+          "note": "Maker: 'Six PALS columns wide on the front allows sufficient space for the attachment of extra pouches'. Photo: 3 straps with 1in gaps = 5 one-inch rows"
+        }
       ]
     },
     {

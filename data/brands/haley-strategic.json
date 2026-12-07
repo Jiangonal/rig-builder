@@ -735,8 +735,8 @@
           "src": [
             "hsp_thorax_placard"
           ],
-          "confidence": "reported",
-          "note": "HSP page contradicts itself: spec 'Mounting Platform: 6 Columns and 5 Rows' vs description '6 Columns and 3 Rows'. Using the spec table: Medium is 6.5in tall (room for 5 rows) and the 6in-tall MOD Placard is also 6x5. Confirm from a photo."
+          "confidence": "confirmed",
+          "note": "Maker spec table 2026-12-06: Medium and Large both '6 Columns and 5 Rows of 1\" MOLLE' (the old '3 Rows' line is gone). Photo agrees."
         }
       ],
       "compatible": [
@@ -780,8 +780,7 @@
       ],
       "unknowns": [
         "Hook backing size",
-        "Webbing type",
-        "MOLLE row count conflict"
+        "Webbing type"
       ],
       "molle_same_all_sizes": {
         "src": [
@@ -950,7 +949,17 @@
         "Hook backing size",
         "Webbing type",
         "Side/bottom MOLLE counts"
-      ]
+      ],
+      "dimensions_in": {
+        "w": 10.75,
+        "h": 6,
+        "d": 1.5,
+        "src": [
+          "hsp_mod"
+        ],
+        "confidence": "confirmed",
+        "note": "Overall Placard: 10.75\" (L) x 6\" (H) x 1.5\" (W)"
+      }
     }
   ],
   "inserts": [
@@ -1128,9 +1137,16 @@
           "in_stock": null
         }
       ],
-      "unknowns": [
-        "Weight"
-      ]
+      "unknowns": [],
+      "weight": {
+        "value": 2.8,
+        "unit": "oz",
+        "kind": "net",
+        "src": [
+          "hp_base556"
+        ],
+        "note": "Maker spec tab"
+      }
     },
     {
       "id": "haley-single-rifle-mag",

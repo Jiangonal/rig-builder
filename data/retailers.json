@@ -1,6 +1,8 @@
 {
   "$comment": "Retailers we track listings from. 'fetch_notes' records how each site behaved for automated reads on 2026-11-30, for when we build a price/stock updater.",
   "retailers": [
+    { "id": "spiritus_direct", "name": "Spiritus Systems (direct)", "country": "US", "currency": "USD", "url": "https://www.spiritussystems.com", "brands": ["Spiritus Systems"], "fetch_notes": "BigCommerce; product pages readable 2026-12-06, spec tab carries Molle Columns / Molle Rows" },
+    { "id": "shaw_direct", "name": "Shaw Concepts (direct)", "country": "US", "currency": "USD", "url": "https://shaw-concepts.com", "brands": ["Shaw Concepts"], "fetch_notes": "Shopify; /products/<handle>.json readable 2026-12-06" },
     { "id": "tacticaldistributors", "name": "Tactical Distributors", "country": "US", "currency": "USD", "url": "https://www.tacticaldistributors.com", "brands": ["Crye Precision", "Ferro Concepts", "Spiritus Systems", "Haley Strategic Partners", "Shaw Concepts"], "fetch_notes": "Shopify; HTTP 429 on every automated read" },
     { "id": "skdtac", "name": "SKD Tactical", "country": "US", "currency": "USD", "url": "https://skdtac.com", "brands": ["Ferro Concepts", "Spiritus Systems", "Shaw Concepts"], "fetch_notes": "BigCommerce; reliable. Carries manufacturer copy + schema.org stock. No Crye/Haley brand pages found" },
     { "id": "offbase", "name": "Offbase", "country": "US", "currency": "USD", "url": "https://offbase.co", "brands": ["Ferro Concepts", "Spiritus Systems", "Shaw Concepts"], "fetch_notes": "Shopify; intermittent 429" },

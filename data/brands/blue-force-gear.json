@@ -3,84 +3,520 @@
   "as_of": "2026-11-30",
   "$note": "BFG publishes 'MOLLE Fields: N x M MOLLE field required' on some spec tables. Helium Whisper straps weave through PALS and close with hook/loop.",
   "sources": [
-    { "id": "b_m4_1", "type": "manufacturer", "url": "https://blueforcegear.com/ten-speed-single-m4-mag-pouch-html" },
-    { "id": "b_m4_2", "type": "manufacturer", "url": "https://blueforcegear.com/ten-speed-double-m4-mag-pouch-html" },
-    { "id": "b_m4_3", "type": "manufacturer", "url": "https://blueforcegear.com/ten-speed-triple-m4-mag-pouch" },
-    { "id": "b_pistol", "type": "manufacturer", "url": "https://blueforcegear.com/ten-speed-single-pistol-mag-pouch-html" },
-    { "id": "b_dump", "type": "manufacturer", "url": "https://blueforcegear.com/ten-speed-ultralight-dump-pouch" },
-    { "id": "b_mtk", "type": "manufacturer", "url": "https://blueforcegear.com/micro-trauma-kit" },
-    { "id": "photo_bfg-micro-trauma-kit-now", "type": "measured", "url": "https://blueforcegear.com/micro-trauma-kit", "note": "Front product photo; used to tell which way the pouch is oriented" }
+    {
+      "id": "b_m4_1",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/ten-speed-single-m4-mag-pouch-html"
+    },
+    {
+      "id": "b_m4_2",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/ten-speed-double-m4-mag-pouch-html"
+    },
+    {
+      "id": "b_m4_3",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/ten-speed-triple-m4-mag-pouch"
+    },
+    {
+      "id": "b_pistol",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/ten-speed-single-pistol-mag-pouch-html"
+    },
+    {
+      "id": "b_dump",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/ten-speed-ultralight-dump-pouch"
+    },
+    {
+      "id": "b_mtk",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/micro-trauma-kit"
+    },
+    {
+      "id": "photo_bfg-micro-trauma-kit-now",
+      "type": "measured",
+      "url": "https://blueforcegear.com/micro-trauma-kit",
+      "note": "Front product photo; used to tell which way the pouch is oriented"
+    },
+    {
+      "id": "b_ss_m4_1",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/content/SpecSheets/HW-TSP-M4-1.pdf",
+      "note": "BFG spec sheet, read 2026-12-06"
+    },
+    {
+      "id": "b_ss_m4_2",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/content/SpecSheets/HW-TSP-M4-2.pdf",
+      "note": "BFG spec sheet, read 2026-12-06"
+    },
+    {
+      "id": "b_ss_m4_3",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/content/SpecSheets/HW-TSP-M4-3.pdf",
+      "note": "BFG spec sheet, read 2026-12-06"
+    },
+    {
+      "id": "b_ss_pistol",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/content/SpecSheets/HW-TSP-PISTOL-1.pdf",
+      "note": "BFG spec sheet, read 2026-12-06"
+    },
+    {
+      "id": "b_ss_mtk",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/content/SpecSheets/TKN-MTKN-EMPTY.pdf",
+      "note": "BFG spec sheet, read 2026-12-06"
+    },
+    {
+      "id": "b_stack",
+      "type": "manufacturer",
+      "url": "https://blueforcegear.com/stackable-ten-speed-m4-mag-pouch",
+      "note": "Ten-Speed MOLLE fields stated as rows x columns: single 3x2, double 3x4, triple 3x6"
+    }
   ],
   "records": [],
   "inserts": [],
   "pouches": [
     {
-      "id": "bfg-ten-speed-m4-single", "model": "Ten-Speed Single M4 Mag Pouch", "category": "pouch", "pouch_type": "rifle_mag",
-      "sku": { "value": "319100", "src": ["b_m4_1"] }, "msrp": { "amount": 24.46, "currency": "USD", "src": ["b_m4_1"] },
-      "weight": { "value": 32, "unit": "g", "kind": "net", "src": ["b_m4_1"] },
-      "dimensions_in": null, "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
-      "attachment": "helium_whisper", "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "ar15_stanag", "count": 1, "arrangement": "single_row" } ],
-      "src": ["b_m4_1"],
-      "listings": [ { "retailer": "bfg_direct", "url": "https://blueforcegear.com/ten-speed-single-m4-mag-pouch-html", "price": 24.46, "currency": "USD", "in_stock": true } ],
-      "unknowns": ["MOLLE field (not on this page)", "Dimensions"]
-    },
-    {
-      "id": "bfg-ten-speed-m4-double", "model": "Ten-Speed Double M4 Mag Pouch", "category": "pouch", "pouch_type": "rifle_mag",
-      "sku": { "value": "319500", "src": ["b_m4_2"] }, "msrp": { "amount": 34.96, "currency": "USD", "src": ["b_m4_2"] },
-      "weight": { "value": 61, "unit": "g", "kind": "net", "src": ["b_m4_2"] },
-      "dimensions_in": null, "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
-      "attachment": "helium_whisper", "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "ar15_stanag", "count": 2, "arrangement": "single_row" } ],
-      "src": ["b_m4_2"],
-      "listings": [ { "retailer": "bfg_direct", "url": "https://blueforcegear.com/ten-speed-double-m4-mag-pouch-html", "price": 34.96, "currency": "USD", "in_stock": true } ],
-      "unknowns": ["MOLLE field", "Dimensions"]
-    },
-    {
-      "id": "bfg-ten-speed-m4-triple", "model": "Ten-Speed Triple M4 Mag Pouch", "category": "pouch", "pouch_type": "rifle_mag",
-      "sku": { "value": "319800", "src": ["b_m4_3"] }, "msrp": { "amount": 45.46, "currency": "USD", "src": ["b_m4_3"] },
-      "weight": { "value": 78, "unit": "g", "kind": "net", "src": ["b_m4_3"] },
-      "dimensions_in": { "w": 9, "h": 6, "d": 0.125, "src": ["b_m4_3"], "note": "Listed '.125 x 9 x 6' unlabeled; flat (stretches to fit mags)" },
-      "footprint": { "columns": 6, "height_rows": 6, "strap_rows": 3, "src": ["b_m4_3"], "confidence": "reported", "note": "'3 x 6 MOLLE field required'. Read as 6 columns (9in wide) x 3 rows of straps; body 6in tall" },
-      "attachment": "helium_whisper", "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "ar15_stanag", "count": 3, "arrangement": "single_row", "note": "AR/M4/M16, polymer or metal" } ],
-      "src": ["b_m4_3"],
-      "listings": [ { "retailer": "bfg_direct", "url": "https://blueforcegear.com/ten-speed-triple-m4-mag-pouch", "price": 45.46, "currency": "USD", "in_stock": true } ],
-      "unknowns": ["Which of '3 x 6' is columns (inferred from 9in width)"]
-    },
-    {
-      "id": "bfg-ten-speed-pistol-single", "model": "Ten-Speed Single Pistol Mag Pouch", "category": "pouch", "pouch_type": "pistol_mag",
-      "sku": { "value": "320500", "src": ["b_pistol"] }, "msrp": { "amount": 24.46, "currency": "USD", "src": ["b_pistol"] },
-      "weight": { "value": 14, "unit": "g", "kind": "net", "src": ["b_pistol"] },
-      "dimensions_in": null, "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
-      "attachment": "helium_whisper", "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "pistol_double_stack", "count": 1, "arrangement": "single_row", "note": "Single or double stack up to HK45" } ],
-      "src": ["b_pistol"],
-      "listings": [ { "retailer": "bfg_direct", "url": "https://blueforcegear.com/ten-speed-single-pistol-mag-pouch-html", "price": 24.46, "currency": "USD", "in_stock": true } ],
-      "unknowns": ["MOLLE field", "Dimensions"]
-    },
-    {
-      "id": "bfg-ten-speed-dump-ultralight", "model": "Ten-Speed Ultralight Dump Pouch", "category": "pouch", "pouch_type": "dump",
-      "sku": { "value": "312200", "src": ["b_dump"] }, "msrp": { "amount": 41.96, "currency": "USD", "src": ["b_dump"] },
-      "weight": { "value": 61, "unit": "g", "kind": "net", "src": ["b_dump"] },
-      "dimensions_in": { "w": 3, "h": 3.5, "d": 1, "src": ["b_dump"], "note": "Stowed, unlabeled axes; deployed ~3.5L" },
-      "footprint": { "columns": 2, "height_rows": null, "strap_rows": 2, "src": ["b_dump"], "confidence": "confirmed", "note": "'2 x 2 MOLLE field required'" },
-      "attachment": "helium_whisper", "opening": "top", "orientations": ["vertical"],
-      "capacity": [ { "mag_format": "ar15_stanag", "count": 10, "arrangement": "unspecified", "note": "Deployed" } ],
-      "src": ["b_dump"],
-      "listings": [ { "retailer": "bfg_direct", "url": "https://blueforcegear.com/ten-speed-ultralight-dump-pouch", "price": 41.96, "currency": "USD", "in_stock": true } ],
+      "id": "bfg-ten-speed-m4-single",
+      "model": "Ten-Speed Single M4 Mag Pouch",
+      "category": "pouch",
+      "pouch_type": "rifle_mag",
+      "sku": {
+        "value": "319100",
+        "src": [
+          "b_m4_1"
+        ]
+      },
+      "msrp": {
+        "amount": 34.95,
+        "currency": "USD",
+        "src": [
+          "b_m4_1"
+        ],
+        "note": "BFG list price 2026-12-06 (earlier figure was a sale price)"
+      },
+      "weight": {
+        "value": 32,
+        "unit": "g",
+        "kind": "net",
+        "src": [
+          "b_m4_1"
+        ]
+      },
+      "dimensions_in": {
+        "w": 3,
+        "h": 6,
+        "d": 0.125,
+        "src": [
+          "b_ss_m4_1"
+        ],
+        "confidence": "confirmed",
+        "note": "Spec sheet 'Size .125\" x 3\" x 6\"' (flat; elastic stretches around the mag)"
+      },
+      "footprint": {
+        "columns": 2,
+        "height_rows": 6,
+        "strap_rows": 3,
+        "src": [
+          "b_ss_m4_1",
+          "b_stack"
+        ],
+        "confidence": "derived",
+        "note": "3in wide = 2 columns, 6in tall. BFG gives Ten-Speed MOLLE fields as 3 rows x N columns (triple '3 x 6 MOLLE field required')"
+      },
+      "attachment": "helium_whisper",
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "ar15_stanag",
+          "count": 1,
+          "arrangement": "single_row"
+        }
+      ],
+      "src": [
+        "b_m4_1"
+      ],
+      "listings": [
+        {
+          "retailer": "bfg_direct",
+          "url": "https://blueforcegear.com/ten-speed-single-m4-mag-pouch-html",
+          "price": 34.95,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
       "unknowns": []
     },
     {
-      "id": "bfg-micro-trauma-kit-now", "model": "Micro Trauma Kit NOW! (MOLLE)", "category": "pouch", "pouch_type": "medical",
-      "sku": { "value": "TKN-MTKN", "src": ["b_mtk"] }, "msrp": { "amount": 69.97, "currency": "USD", "src": ["b_mtk"], "note": "Empty kit" },
-      "weight": { "value": 108, "unit": "g", "kind": "net", "src": ["b_mtk"], "note": "Page also says 103 g" },
-      "dimensions_in": { "h": 3.5, "w": 6, "d": 2.5, "src": ["b_mtk", "photo_bfg-micro-trauma-kit-now"], "confidence": "derived", "note": "Listed '6 x 3.5 x 2.5' unlabeled. The front photo shows a horizontal pouch about 1.7x wider than tall, so 6in wide x 3.5in tall (was read as H x W, which made it 2x6 columns x rows; now about 4x4)" },
-      "footprint": { "columns": null, "height_rows": null, "strap_rows": null },
-      "attachment": "helium_whisper", "attachment_note": "MOLLE version; a belt version uses hook/loop tabs", "opening": "front", "orientations": ["vertical"],
-      "capacity": [], "src": ["b_mtk"],
-      "listings": [ { "retailer": "bfg_direct", "url": "https://blueforcegear.com/micro-trauma-kit", "price": 69.97, "currency": "USD", "in_stock": true } ],
-      "unknowns": ["MOLLE field (estimated from width)"]
+      "id": "bfg-ten-speed-m4-double",
+      "model": "Ten-Speed Double M4 Mag Pouch",
+      "category": "pouch",
+      "pouch_type": "rifle_mag",
+      "sku": {
+        "value": "319500",
+        "src": [
+          "b_m4_2"
+        ]
+      },
+      "msrp": {
+        "amount": 49.95,
+        "currency": "USD",
+        "src": [
+          "b_m4_2"
+        ],
+        "note": "BFG list price 2026-12-06 (earlier figure was a sale price)"
+      },
+      "weight": {
+        "value": 61,
+        "unit": "g",
+        "kind": "net",
+        "src": [
+          "b_m4_2"
+        ]
+      },
+      "dimensions_in": {
+        "w": 6,
+        "h": 6,
+        "d": 0.125,
+        "src": [
+          "b_ss_m4_2"
+        ],
+        "confidence": "confirmed",
+        "note": "Spec sheet 'Size .125\" x 6\" x 6\"' (flat; elastic stretches around the mag)"
+      },
+      "footprint": {
+        "columns": 4,
+        "height_rows": 6,
+        "strap_rows": 3,
+        "src": [
+          "b_ss_m4_2",
+          "b_stack"
+        ],
+        "confidence": "derived",
+        "note": "6in wide = 4 columns, 6in tall. BFG gives Ten-Speed MOLLE fields as 3 rows x N columns (triple '3 x 6 MOLLE field required')"
+      },
+      "attachment": "helium_whisper",
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "ar15_stanag",
+          "count": 2,
+          "arrangement": "single_row"
+        }
+      ],
+      "src": [
+        "b_m4_2"
+      ],
+      "listings": [
+        {
+          "retailer": "bfg_direct",
+          "url": "https://blueforcegear.com/ten-speed-double-m4-mag-pouch-html",
+          "price": 49.95,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "bfg-ten-speed-m4-triple",
+      "model": "Ten-Speed Triple M4 Mag Pouch",
+      "category": "pouch",
+      "pouch_type": "rifle_mag",
+      "sku": {
+        "value": "319800",
+        "src": [
+          "b_m4_3"
+        ]
+      },
+      "msrp": {
+        "amount": 64.95,
+        "currency": "USD",
+        "src": [
+          "b_m4_3"
+        ],
+        "note": "BFG list price 2026-12-06"
+      },
+      "weight": {
+        "value": 78,
+        "unit": "g",
+        "kind": "net",
+        "src": [
+          "b_m4_3"
+        ]
+      },
+      "dimensions_in": {
+        "w": 9,
+        "h": 6,
+        "d": 0.125,
+        "src": [
+          "b_m4_3"
+        ],
+        "note": "Listed '.125 x 9 x 6' unlabeled; flat (stretches to fit mags)"
+      },
+      "footprint": {
+        "columns": 6,
+        "height_rows": 6,
+        "strap_rows": 3,
+        "src": [
+          "b_m4_3",
+          "b_ss_m4_3"
+        ],
+        "confidence": "confirmed",
+        "note": "'3 x 6 MOLLE field required'. Read as 6 columns (9in wide) x 3 rows of straps; body 6in tall"
+      },
+      "attachment": "helium_whisper",
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "ar15_stanag",
+          "count": 3,
+          "arrangement": "single_row",
+          "note": "AR/M4/M16, polymer or metal"
+        }
+      ],
+      "src": [
+        "b_m4_3"
+      ],
+      "listings": [
+        {
+          "retailer": "bfg_direct",
+          "url": "https://blueforcegear.com/ten-speed-triple-m4-mag-pouch",
+          "price": 64.95,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "bfg-ten-speed-pistol-single",
+      "model": "Ten-Speed Single Pistol Mag Pouch",
+      "category": "pouch",
+      "pouch_type": "pistol_mag",
+      "sku": {
+        "value": "320500",
+        "src": [
+          "b_pistol"
+        ]
+      },
+      "msrp": {
+        "amount": 34.95,
+        "currency": "USD",
+        "src": [
+          "b_pistol"
+        ],
+        "note": "BFG list price 2026-12-06 (earlier figure was a sale price)"
+      },
+      "weight": {
+        "value": 14,
+        "unit": "g",
+        "kind": "net",
+        "src": [
+          "b_pistol"
+        ]
+      },
+      "dimensions_in": {
+        "w": 2,
+        "h": 4,
+        "d": 0.125,
+        "src": [
+          "b_ss_pistol"
+        ],
+        "confidence": "confirmed",
+        "note": "Spec sheet 'Size .125\" x 2\" x 4\"' (flat; elastic stretches around the mag)"
+      },
+      "footprint": {
+        "columns": 1,
+        "height_rows": 4,
+        "strap_rows": null,
+        "src": [
+          "b_ss_pistol"
+        ],
+        "confidence": "derived",
+        "note": "2in wide: one column of PALS; 4in tall"
+      },
+      "attachment": "helium_whisper",
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "pistol_double_stack",
+          "count": 1,
+          "arrangement": "single_row",
+          "note": "Single or double stack up to HK45"
+        }
+      ],
+      "src": [
+        "b_pistol"
+      ],
+      "listings": [
+        {
+          "retailer": "bfg_direct",
+          "url": "https://blueforcegear.com/ten-speed-single-pistol-mag-pouch-html",
+          "price": 34.95,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "bfg-ten-speed-dump-ultralight",
+      "model": "Ten-Speed Ultralight Dump Pouch",
+      "category": "pouch",
+      "pouch_type": "dump",
+      "sku": {
+        "value": "312200",
+        "src": [
+          "b_dump"
+        ]
+      },
+      "msrp": {
+        "amount": 59.95,
+        "currency": "USD",
+        "src": [
+          "b_dump"
+        ],
+        "note": "BFG list price 2026-12-06"
+      },
+      "weight": {
+        "value": 61,
+        "unit": "g",
+        "kind": "net",
+        "src": [
+          "b_dump"
+        ]
+      },
+      "dimensions_in": {
+        "w": 3,
+        "h": 3.5,
+        "d": 1,
+        "src": [
+          "b_dump"
+        ],
+        "note": "Stowed, unlabeled axes; deployed ~3.5L"
+      },
+      "footprint": {
+        "columns": 2,
+        "height_rows": 4,
+        "strap_rows": 2,
+        "src": [
+          "b_dump"
+        ],
+        "confidence": "confirmed",
+        "note": "'2 x 2 MOLLE field required'; stowed pouch 3in x 3.5in, so 2 columns x about 4 rows"
+      },
+      "attachment": "helium_whisper",
+      "opening": "top",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [
+        {
+          "mag_format": "ar15_stanag",
+          "count": 10,
+          "arrangement": "unspecified",
+          "note": "Deployed"
+        }
+      ],
+      "src": [
+        "b_dump"
+      ],
+      "listings": [
+        {
+          "retailer": "bfg_direct",
+          "url": "https://blueforcegear.com/ten-speed-ultralight-dump-pouch",
+          "price": 59.95,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "id": "bfg-micro-trauma-kit-now",
+      "model": "Micro Trauma Kit NOW! (MOLLE)",
+      "category": "pouch",
+      "pouch_type": "medical",
+      "sku": {
+        "value": "TKN-MTKN",
+        "src": [
+          "b_mtk"
+        ]
+      },
+      "msrp": {
+        "amount": 99.95,
+        "currency": "USD",
+        "src": [
+          "b_mtk"
+        ],
+        "note": "BFG list price 2026-12-06 (empty kit)"
+      },
+      "weight": {
+        "value": 103,
+        "unit": "g",
+        "kind": "net",
+        "src": [
+          "b_ss_mtk"
+        ],
+        "note": "Spec sheet 103 g; product page also says 108 g empty"
+      },
+      "dimensions_in": {
+        "h": 3.5,
+        "w": 6,
+        "d": 2.5,
+        "src": [
+          "b_mtk",
+          "b_ss_mtk"
+        ],
+        "confidence": "confirmed",
+        "note": "Spec sheet 'Size 6\" x 3.5\" x 2.5\"' and 'designed to be worn horizontally', so 6in wide x 3.5in tall"
+      },
+      "footprint": {
+        "columns": 4,
+        "height_rows": 4,
+        "strap_rows": null,
+        "src": [
+          "b_ss_mtk"
+        ],
+        "confidence": "derived",
+        "note": "Horizontal pouch, 6in wide = 4 columns; 3.5in tall"
+      },
+      "attachment": "helium_whisper",
+      "attachment_note": "MOLLE version; a belt version uses hook/loop tabs",
+      "opening": "front",
+      "orientations": [
+        "vertical"
+      ],
+      "capacity": [],
+      "src": [
+        "b_mtk"
+      ],
+      "listings": [
+        {
+          "retailer": "bfg_direct",
+          "url": "https://blueforcegear.com/micro-trauma-kit",
+          "price": 99.95,
+          "currency": "USD",
+          "in_stock": true
+        }
+      ],
+      "unknowns": []
     }
   ]
 }
